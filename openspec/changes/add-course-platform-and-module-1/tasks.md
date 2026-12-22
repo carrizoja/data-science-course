@@ -4,7 +4,7 @@
 
 - [x] 1.1 Update Node.js to 22.23.4 or later, add `.nvmrc` and the `engines` field, and verify `node -v` meets the requirement
 - [x] 1.2 Initialize Git with a `.gitignore` covering dependencies, build output, and copied Python runtime files, and verify `git status` lists only intended files
-- [ ] 1.3 Create the Astro project with React, MDX, Tailwind, and TypeScript 6 without overwriting existing OpenSpec and agent files, and verify the build and type check pass
+- [x] 1.3 Create the Astro project with React, MDX, Tailwind, and TypeScript 6 without overwriting existing OpenSpec and agent files, and verify the build and type check pass
 - [ ] 1.4 Set up Vitest and Playwright (Chromium and WebKit) with one smoke test each, and verify both commands pass
 - [ ] 1.5 Write a README with setup, development, test, and build commands, and verify each command runs as written
 

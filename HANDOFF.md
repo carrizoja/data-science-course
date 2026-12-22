@@ -1,6 +1,6 @@
 # Handoff: Data Science Course
 
-You are a coding agent taking over this project. Planning is finished and implementation has not started. This file tells you what to build, where the details are, and which rules to follow.
+You are a coding agent taking over this project. Planning is finished and implementation has started. This file tells you what to build, where the details are, and which rules to follow.
 
 ## Goal
 
@@ -10,9 +10,9 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 
 ## Current state
 
-- The folder contains OpenSpec planning files and agent configuration. There is no application code.
+- The Astro project is set up with a placeholder home page and smoke tests. No course features exist yet.
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
-- 2 of 47 tasks are done (1.1, Node.js, and 1.2, Git setup).
+- 3 of 47 tasks are done (1.1 to 1.3). Tasks 1.4 and 1.5 are written but not fully verified, because WebKit needs system libraries.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
 ## Read these first
@@ -44,6 +44,8 @@ Do not reopen these without asking the project owner:
 
 - **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The project uses 22.24.0 from `.nvmrc`. Run `nvm use` in the project folder before other commands.
 - **TypeScript:** stay on version 6. `@astrojs/check` 0.9.12 does not support version 7.
+- **Astro servers run in the background for agents.** Astro 7 detects coding agents and detaches `astro dev` and `astro preview`. Stop them with `npx astro dev stop` or `npx astro preview stop`, or add `--ignore-lock` to keep them in the foreground.
+- **`npm audit fix --force`:** do not run it. It downgrades Astro to version 5. The reported issues are in Astro's build-time SVG tooling.
 - **Pyodide 314.0.8:** needs a module-type worker (`{ type: "module" }`).
 - **`input()`:** has no usable default inside a worker. The specs require a clear explanation instead.
 - **Module 1 students have not learned functions.** Exercises must not require them. Checks change starting values with `rerun`, as described in `design.md`, decision 6.
@@ -118,5 +120,6 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-22, Claude Code:** Task 1.3 done. Build, type check, unit test, and the Chromium browser test pass. The WebKit test fails to launch until `sudo npx playwright install-deps webkit` is run, so 1.4 and 1.5 stay open. Next: finish 1.4 and 1.5, then 2.1.
 - **2026-12-22, Claude Code:** Task 1.1 done: Node.js 22.24.0 installed, `.nvmrc` and `engines` added. `node -v` checked from a fresh shell. Next: task 1.3.
 - **2026-12-22, Claude Code:** Planning completed and validated. Task 1.2 done: Git initialized and planning files committed. No application code. Next: task 1.1.
