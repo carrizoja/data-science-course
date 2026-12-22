@@ -14,7 +14,8 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 - There is no real course content yet, so the normal build shows an empty course. Browser tests build the small course in `tests/fixtures/content`.
 - Graded lab and quiz pages are placeholders that say "not ready yet". Exercises show their starter code but cannot run.
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
-- Groups 1 and 2 are done: 12 of 47 tasks. The work can now be split into tracks.
+- Groups 1 and 2 are done: 12 of 47 tasks.
+- **GitHub Copilot implements the remaining groups, 3 to 9, on its own.** Its instructions are in `.github/copilot-instructions.md`.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
 ## Read these first
@@ -122,6 +123,7 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-22, Claude Code:** Handed groups 3 to 9 to GitHub Copilot. No code changes. Next: task 3.1.
 - **2026-12-22, Claude Code:** Group 2 done. 43 unit tests and 60 browser tests (Chromium and WebKit, with axe and 320-pixel checks) pass. To see pages with content, run `CONTENT_ROOT=tests/fixtures/content npm run dev`. Next: group 3 or 4.
 - **2026-12-22, Claude Code:** Tasks 1.4 and 1.5 done. The system libraries are installed, and the browser test passes in Chromium and WebKit. Next: task 2.1.
 - **2026-12-22, Claude Code:** Task 1.3 done. Build, type check, unit test, and the Chromium browser test pass. The WebKit test fails to launch until `sudo npx playwright install-deps webkit` is run, so 1.4 and 1.5 stay open. Next: finish 1.4 and 1.5, then 2.1.
