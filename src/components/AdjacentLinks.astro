@@ -1,0 +1,36 @@
+---
+import { itemTitle, type Course } from "../course/load";
+import { courseItems, neighbors, type CourseItem } from "../course/order";
+import { localePath, ui, type Locale } from "../i18n";
+
+interface Props {
+  course: Course;
+  item: CourseItem;
+  locale: Locale;
+}
+
+const { course, item, locale } = Astro.props;
+const text = ui[locale];
+const { previous, next } = neighbors(courseItems(course.modules), item.path);
+const links = await Promise.all(
+  [
+    { item: previous, label: text.previous, rel: "prev", align: "" },
+    { item: next, label: text.next, rel: "next", align: "sm:col-start-2 sm:text-end" },
+  ].flatMap(({ item: target, ...link }) =>
+    target ? [itemTitle(course, target, locale).then((title) => ({ ...link, title, href: localePath(locale, target.path) }))] : [],
+  ),
+);
+---
+
+<nav aria-label={text.adjacentNavigation} class="mt-16 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+  {
+    links.map(({ href, rel, label, align, title }) => (
+      <a href={href} rel={rel} class={`group ${align}`}>
+        <span class="block text-base text-ink-soft">{label}</span>
+        <span class="link text-lg font-bold" lang={title.lang === locale ? undefined : title.lang}>
+          {title.text}
+        </span>
+      </a>
+    ))
+  }
+</nav>

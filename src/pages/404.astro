@@ -1,0 +1,27 @@
+---
+import { localePath, locales, ui } from "../i18n";
+import Layout from "../layouts/Layout.astro";
+
+// Static hosts serve one not-found page for every address, so it is written in both languages.
+---
+
+<Layout locale="en" path="/" title={ui.en.notFoundTitle} hasAlternates={false}>
+  <div class="mx-auto max-w-[46rem] space-y-12 px-5 py-16">
+    {
+      locales.map((locale) => {
+        const Heading = locale === "en" ? "h1" : "h2";
+        return (
+          <section lang={locale}>
+            <Heading class="text-title">{ui[locale].notFoundTitle}</Heading>
+            <p class="mt-4">{ui[locale].notFoundText}</p>
+            <p class="mt-4">
+              <a href={localePath(locale, "/course/")} class="link">
+                {ui[locale].goToOutline}
+              </a>
+            </p>
+          </section>
+        );
+      })
+    }
+  </div>
+</Layout>

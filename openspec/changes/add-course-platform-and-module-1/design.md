@@ -58,7 +58,9 @@ src/content/
     └── checks.py
 ```
 
-Astro content collections validate the structured files with schemas. Lessons embed exercises by ID, so both languages use the same starter code and checks. IDs never change once published, because saved progress refers to them.
+Astro content collections validate the structured files with schemas. Lessons embed exercises by ID, so both languages use the same starter code and checks. IDs never change once published, because saved progress refers to them. Durations live in the module file, so both languages always show the same time.
+
+Rules that span several files (complete translations, existing exercises, quiz coverage) are checked by `validateCourse`, which stops the build when it finds a problem. The content folder can be replaced with the `CONTENT_ROOT` variable. Browser tests use this to build a small fixture course that does not change when real lessons do.
 
 Lab and quiz text for both languages lives in one file, which makes a missing translation easy to detect. Lesson prose is separate per language because long text is easier to edit that way.
 

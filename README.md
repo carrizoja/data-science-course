@@ -31,14 +31,21 @@ sudo npx playwright install-deps chromium webkit
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site locally |
 
+To see the site with sample content before real lessons exist, run `CONTENT_ROOT=tests/fixtures/content npm run dev`.
+
+Before publishing, set `SITE_URL` to the public address when you build, for example `SITE_URL=https://example.com npm run build`. Links between languages need it.
+
 To run browser tests in one browser only, use `npm run test:e2e -- --project=chromium`.
 
 ## Project structure
 
 | Path | Contents |
 |---|---|
-| `src/` | Site source code |
+| `src/course/` | Course content rules, teaching order, and loading |
+| `src/i18n/` | Interface text in English and Spanish |
+| `src/pages/`, `src/layouts/`, `src/components/` | Pages and their parts |
 | `tests/unit/` | Unit tests (Vitest) |
 | `tests/e2e/` | Browser tests (Playwright) |
+| `tests/fixtures/content/` | Small sample course used by browser tests |
 | `openspec/` | Requirements, design, and task list |
 | `HANDOFF.md` | Guide for coding agents working on the project |

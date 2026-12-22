@@ -1,11 +1,51 @@
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
+
+const fontFile = (name) => `@fontsource-variable/atkinson-hyperlegible-${name}.woff2`;
 
 export default defineConfig({
   output: "static",
+  // Public address of the site. Needed before publishing, for links between languages.
+  site: process.env.SITE_URL,
+  trailingSlash: "always",
+  // Browser tests build a fixture course and keep its cache apart from the real one.
+  cacheDir: process.env.CONTENT_ROOT ? "node_modules/.astro-fixtures" : "node_modules/.astro",
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es"],
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [react(), mdx()],
+  markdown: {
+    shikiConfig: { theme: "github-light-high-contrast" },
+  },
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "Atkinson Hyperlegible Next",
+      cssVariable: "--font-atkinson",
+      fallbacks: ["sans-serif"],
+      options: {
+        variants: [
+          { weight: "200 800", style: "normal", src: [fontFile("next/files/atkinson-hyperlegible-next-latin-wght-normal")] },
+          { weight: "200 800", style: "italic", src: [fontFile("next/files/atkinson-hyperlegible-next-latin-wght-italic")] },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Atkinson Hyperlegible Mono",
+      cssVariable: "--font-atkinson-mono",
+      fallbacks: ["monospace"],
+      options: {
+        variants: [
+          { weight: "200 800", style: "normal", src: [fontFile("mono/files/atkinson-hyperlegible-mono-latin-wght-normal")] },
+        ],
+      },
+    },
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

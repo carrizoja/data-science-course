@@ -10,13 +10,13 @@
 
 ## 2. Content structure and pages
 
-- [ ] 2.1 Define content collections and schemas for modules, lessons, quizzes, and labs, and verify tests accept a valid fixture and reject invalid ones
-- [ ] 2.2 Implement teaching order and previous/next lookup, and verify unit tests cover the first, middle, and last items
-- [ ] 2.3 Add typed English and Spanish interface dictionaries and locale path helpers, and verify that removing a Spanish entry fails the type check
-- [ ] 2.4 Establish the visual design (type, color, spacing, page layout) for desktop and 320-pixel screens, and verify contrast meets WCAG AA
-- [ ] 2.5 Build the home, outline, lesson, and not-found pages in both languages, and verify browser tests cover navigation and reading with JavaScript disabled
-- [ ] 2.6 Add the language switch, page language declarations, and alternate-language links, and verify browser tests confirm the switch keeps the same page
-- [ ] 2.7 Add the English fallback with a notice for modules without Spanish, and verify it with a fixture module published only in English
+- [x] 2.1 Define content collections and schemas for modules, lessons, quizzes, and labs, and verify tests accept a valid fixture and reject invalid ones
+- [x] 2.2 Implement teaching order and previous/next lookup, and verify unit tests cover the first, middle, and last items
+- [x] 2.3 Add typed English and Spanish interface dictionaries and locale path helpers, and verify that removing a Spanish entry fails the type check
+- [x] 2.4 Establish the visual design (type, color, spacing, page layout) for desktop and 320-pixel screens, and verify contrast meets WCAG AA
+- [x] 2.5 Build the home, outline, lesson, and not-found pages in both languages, and verify browser tests cover navigation and reading with JavaScript disabled
+- [x] 2.6 Add the language switch, page language declarations, and alternate-language links, and verify browser tests confirm the switch keeps the same page
+- [x] 2.7 Add the English fallback with a notice for modules without Spanish, and verify it with a fixture module published only in English
 
 ## 3. Progress
 

@@ -1,0 +1,69 @@
+---
+import { Font } from "astro:assets";
+import { site } from "../config/site";
+import { localePath, locales, ui, type Locale } from "../i18n";
+import "../styles/global.css";
+
+interface Props {
+  locale: Locale;
+  /** Address of the page without a language prefix. */
+  path: string;
+  title?: string;
+  description?: string;
+  /** Set to false on pages that have no address of their own, such as the not-found page. */
+  hasAlternates?: boolean;
+}
+
+const { locale, path, title, description, hasAlternates = true } = Astro.props;
+const text = ui[locale];
+const other: Locale = locale === "en" ? "es" : "en";
+const absolute = (value: string) => (Astro.site ? new URL(value, Astro.site).href : value);
+const outlinePath = localePath(locale, "/course/");
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.title}` : site.title}</title>
+    {description && <meta name="description" content={description} />}
+    {
+      hasAlternates && (
+        <>
+          <link rel="canonical" href={absolute(localePath(locale, path))} />
+          {locales.map((code) => (
+            <link rel="alternate" hreflang={code} href={absolute(localePath(code, path))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute(path)} />
+        </>
+      )
+    }
+    <Font cssVariable="--font-atkinson" preload={[{ style: "normal" }]} />
+    <Font cssVariable="--font-atkinson-mono" />
+  </head>
+  <body class="flex min-h-dvh flex-col font-sans">
+    <a
+      href="#content"
+      class="button absolute start-4 top-4 z-10 -translate-y-24 focus:translate-y-0">{text.skipToContent}</a
+    >
+    <header class="bg-ink text-white">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-baseline gap-x-8 gap-y-1 px-5 py-4 [&_:focus-visible]:outline-white">
+        <a href={localePath(locale, "/")} class="me-auto font-bold hover:underline">{site.title}</a>
+        <nav aria-label={text.mainNavigation} class="flex flex-wrap gap-x-6 gap-y-1">
+          <a
+            href={outlinePath}
+            aria-current={path === "/course/" ? "page" : undefined}
+            class="underline-offset-4 hover:underline aria-[current=page]:underline">{text.courseOutline}</a
+          >
+          <a href={localePath(other, path)} lang={other} hreflang={other} class="underline-offset-4 hover:underline"
+            >{ui[other].languageName}</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="content" class="grow">
+      <slot />
+    </main>
+  </body>
+</html>
