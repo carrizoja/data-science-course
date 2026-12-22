@@ -1,0 +1,121 @@
+# Handoff: Data Science Course
+
+You are a coding agent taking over this project. Planning is finished and implementation has not started. This file tells you what to build, where the details are, and which rules to follow.
+
+## Goal
+
+Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
+
+Your job is only the first change, `add-course-platform-and-module-1`: the site itself plus one complete module, Python Basics. It proves the browser labs and the bilingual setup before 12 more modules are written.
+
+## Current state
+
+- The folder contains OpenSpec planning files and agent configuration. There is no application code.
+- It is a local Git repository on `main` with the planning files committed. There is no remote.
+- 1 of 47 tasks is done (1.2, Git setup).
+- The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
+
+## Read these first
+
+All paths are under `openspec/changes/add-course-platform-and-module-1/`.
+
+| Order | File | What it tells you |
+|---|---|---|
+| 1 | `proposal.md` | Why the change exists, what is in scope, and what is not |
+| 2 | `design.md` | Architecture, decisions with reasons, and risks |
+| 3 | `specs/*/spec.md` | Required behavior, with testable scenarios |
+| 4 | `tasks.md` | Ordered work, each task with its own verification |
+
+If this file disagrees with those files, those files win.
+
+## Decisions already made
+
+Do not reopen these without asking the project owner:
+
+- **Stack:** Astro (static output), React for interactive parts only, Tailwind CSS, MDX, TypeScript.
+- **Labs:** Python runs in the browser with Pyodide, inside a web worker. Notebooks are for later modules.
+- **Stopping code:** terminate the worker and create a new one on the next run. Do not use Pyodide's interrupt buffer, because it needs special server headers.
+- **Python files:** copied from the pinned `pyodide` npm package and served by the site, not by a CDN.
+- **Languages:** English at `/`, Spanish at `/es/`, with no automatic redirects.
+- **Progress:** saved in the browser only. No accounts, backend, database, or analytics.
+- **Course rules:** nothing is locked, the quiz passing score is 70 percent, and the sample solution appears after the first check.
+
+## Known traps
+
+- **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The development machine had 22.22.1 when this was written.
+- **TypeScript:** stay on version 6. `@astrojs/check` 0.9.12 does not support version 7.
+- **Pyodide 314.0.8:** needs a module-type worker (`{ type: "module" }`).
+- **`input()`:** has no usable default inside a worker. The specs require a clear explanation instead.
+- **Module 1 students have not learned functions.** Exercises must not require them. Checks change starting values with `rerun`, as described in `design.md`, decision 6.
+- **Content IDs are permanent.** Saved progress refers to them, so do not rename them after publishing.
+- **Existing files:** the project generator must not overwrite `openspec/`, `.agents/`, `.claude/`, `.github/`, or this file.
+- **`.atl/`:** contains paths from the owner's computer. It is ignored by Git and must stay that way.
+
+Library versions were checked in December 2026. Use current official documentation rather than memory for Astro 7, Tailwind 4, and Pyodide.
+
+## How to work
+
+1. Check the OpenSpec CLI with `openspec --version` (2.4.2 was used). If it is missing, install it with `npm install -g @fission-ai/openspec`.
+2. See the next work with:
+   ```bash
+   openspec instructions apply --change add-course-platform-and-module-1 --json
+   ```
+3. Work through `tasks.md` in order. For behavior changes, write a failing test first.
+4. Run the verification named in each task. Change `- [ ]` to `- [x]` only after it passes.
+5. If the plan turns out to be wrong, stop and ask the owner, then update the planning file together with the code.
+
+### Rules
+
+- Write code, comments, and documentation in English. Only course and interface translations are in Spanish.
+- Work on a feature branch. Use Conventional Commits (for example, `feat: add progress store`), and keep tests and documentation in the same commit as the behavior.
+- Do not add AI attribution or `Co-Authored-By` lines to commits.
+- Do not push, open pull requests, merge, deploy, or archive the change unless the owner asks.
+- Do not start on items listed as out of scope in `proposal.md`.
+- Report failed or skipped checks plainly. Do not mark a task as done if its verification did not run.
+
+## If more than one agent is working
+
+By default, **one agent works at a time**. The next agent continues from the first unchecked task and the notes at the end of this file.
+
+To work in parallel, first finish groups 1 and 2 with a single agent and commit them. Then give each agent its own Git branch and worktree:
+
+| Track | Task groups | Main area |
+|---|---|---|
+| A | 3, then 6 | Progress, then quizzes |
+| B | 4, then 5 | Python runtime, then exercises |
+| C | 7, then 8 | Module 1 content in English, then Spanish |
+
+- **Agree on the `ProgressStore` interface before splitting.** Task 5.4 needs track A's store, and so do quizzes.
+- **Track C depends on track B.** Lesson prose can start early, but exercises cannot be verified until tasks 4.2, 4.3, and 5.7 are done.
+- **Shared files:** interface dictionaries, content schemas, `package.json`, and `tasks.md` are likely to conflict. Keep edits small and merge often.
+- **Group 9** runs last, with one agent, after everything is merged.
+
+## Starting each tool
+
+Open the tool at the repository root and send this prompt:
+
+```text
+Read HANDOFF.md, then the files it lists under "Read these first".
+Implement the OpenSpec change add-course-platform-and-module-1, starting
+from the first unchecked task in tasks.md. Follow the rules in HANDOFF.md.
+Before you stop, update tasks.md and the session notes in HANDOFF.md.
+```
+
+For parallel work, add: `Work only on track <A, B, or C>.`
+
+OpenSpec workflow skills are in `.agents/skills/`. If your tool does not load them automatically, read `.agents/skills/openspec-apply-change/SKILL.md`. GitHub Copilot also has `.github/agents/openspec.agent.md`. Copilot's cloud agent can only work after the owner has pushed the project to GitHub.
+
+## Waiting on the owner
+
+None of these block implementation:
+
+- Course name (use a working title from one configuration file)
+- Hosting provider and domain
+- Spanish review by a fluent speaker
+- Trials on a real phone and with someone who has never programmed
+
+## Session notes
+
+Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-22, Claude Code:** Planning completed and validated. Task 1.2 done: Git initialized and planning files committed. No application code. Next: task 1.1.

@@ -1,0 +1,153 @@
+# Spec Delta
+
+## Purpose
+
+Lets students write, run, and check Python inside the course page without installing anything, with feedback suited to people who are new to programming.
+
+## ADDED Requirements
+
+### Requirement: Students can edit and run Python
+Each exercise SHALL provide an editor containing starter code and a control to run it. Running SHALL execute the current code on the student's device and show its printed output in order.
+
+#### Scenario: Student runs code
+- **WHEN** a student enters `print("Hello")` and runs it
+- **THEN** the output area shows `Hello`
+
+#### Scenario: Code prints nothing
+- **WHEN** a student runs code that finishes without printing
+- **THEN** a message says the code finished with no output
+
+### Requirement: Each run starts clean
+Each run SHALL start with no variables or definitions from earlier runs or other exercises.
+
+#### Scenario: Variable was removed from the code
+- **WHEN** a student runs code that defines `age`, replaces it with only `print(age)`, and runs again
+- **THEN** the second run reports that `age` is not defined
+
+### Requirement: Python loads only when needed
+The Python runtime SHALL NOT be downloaded until the student first runs or checks code. Loading status SHALL be shown while it loads.
+
+#### Scenario: Student only reads a lesson
+- **WHEN** a student reads a lesson without running or checking code
+- **THEN** the Python runtime is not downloaded
+
+#### Scenario: First run
+- **WHEN** a student runs code for the first time on a page
+- **THEN** a loading message appears until Python is ready
+- **AND** the code then runs without another action from the student
+
+### Requirement: Loading failures can be retried
+If the Python runtime fails to load, the system SHALL explain the problem, keep the student's code, and offer a retry.
+
+#### Scenario: Connection drops while loading
+- **WHEN** the runtime download fails
+- **THEN** an error message and a retry control are shown
+- **AND** the student's code is unchanged
+
+### Requirement: The page stays responsive while code runs
+Running code SHALL NOT block reading, scrolling, or using other controls. Only one exercise SHALL run at a time on a page.
+
+#### Scenario: Endless loop is running
+- **WHEN** a student runs `while True: pass`
+- **THEN** the page still scrolls and responds to controls
+
+#### Scenario: Another exercise is running
+- **WHEN** one exercise is running
+- **THEN** the run and check controls of other exercises on the page are unavailable until it finishes or is stopped
+
+### Requirement: Students can stop running code
+A stop control SHALL be available while code is running or being checked. After 10 seconds, the system SHALL suggest using it.
+
+#### Scenario: Student stops an endless loop
+- **WHEN** a student stops code that is in an endless loop
+- **THEN** execution ends and a message confirms it was stopped
+- **AND** the student can run code again
+
+#### Scenario: Code runs for a long time
+- **WHEN** code has been running for 10 seconds
+- **THEN** a message explains that it may contain an endless loop and points to the stop control
+
+### Requirement: Output size is limited
+The system SHALL show at most 10,000 characters of output per run and SHALL say when output was cut.
+
+#### Scenario: Endless printing
+- **WHEN** a student runs a loop that prints without end
+- **THEN** output stops growing at the limit with a message that it was cut
+- **AND** the student can still stop the code
+
+### Requirement: Errors are explained for beginners
+When code fails, the system SHALL show Python's error message and the line in the student's code. For syntax, indentation, name, type, value, index, and division-by-zero errors it SHALL add a plain explanation in the page language.
+
+#### Scenario: Misspelled variable
+- **WHEN** line 2 of the student's code uses a variable that does not exist
+- **THEN** Python's error message and line 2 are shown
+- **AND** a plain explanation suggests checking the spelling and whether the variable was created first
+
+#### Scenario: Output before an error
+- **WHEN** code prints text and then fails
+- **THEN** both the printed text and the error are shown
+
+### Requirement: Keyboard input is explained as unsupported
+When code asks for keyboard input, the system SHALL end the run and explain that exercises use variables instead of `input()`.
+
+#### Scenario: Student uses input
+- **WHEN** a student runs code that calls `input()`
+- **THEN** the run ends with an explanation instead of waiting
+
+### Requirement: Students can check their work
+Each exercise SHALL provide a check control that runs the current code and reports each check as passed or not passed. An exercise SHALL be passed only when every check passes.
+
+#### Scenario: All checks pass
+- **WHEN** a student checks a correct solution
+- **THEN** every check is shown as passed and the exercise is marked as passed
+
+#### Scenario: Some checks fail
+- **WHEN** a student checks a partly correct solution
+- **THEN** each failed check says what was expected in plain language
+- **AND** the exercise is not marked as passed
+
+#### Scenario: Code fails during a check
+- **WHEN** a student checks code that raises an error
+- **THEN** the error is explained as it would be for a run
+- **AND** the exercise is not marked as passed
+
+### Requirement: Checks accept different correct solutions
+Checks SHALL judge results rather than exact code, except where an exercise explicitly asks for a specific technique. Exercises about decisions or loops SHALL be checked with more than one set of values.
+
+#### Scenario: Different but correct approach
+- **WHEN** a student solves an exercise correctly with code that differs from the sample solution
+- **THEN** all checks pass
+
+#### Scenario: Answer is hard-coded
+- **WHEN** a student prints the expected text without making the decision the exercise asks for
+- **THEN** at least one check fails
+
+### Requirement: Hints are revealed gradually
+Each exercise SHALL offer hints one at a time, only when the student asks. The sample solution SHALL be available after the student has checked their code at least once.
+
+#### Scenario: Student asks for a hint
+- **WHEN** a student asks for a hint
+- **THEN** only the next hint is revealed
+
+#### Scenario: Student has not tried yet
+- **WHEN** a student has never checked their code in an exercise
+- **THEN** the sample solution is not offered
+
+### Requirement: Students can reset an exercise
+Each exercise SHALL provide a reset control that restores the starter code after confirmation. Reset SHALL NOT remove a pass already earned.
+
+#### Scenario: Student resets changed code
+- **WHEN** a student confirms a reset
+- **THEN** the starter code replaces the current code
+- **AND** an exercise passed earlier stays passed
+
+#### Scenario: Student cancels a reset
+- **WHEN** a student cancels the confirmation
+- **THEN** the current code is unchanged
+
+### Requirement: Results are announced
+Run, stop, and check results SHALL be announced to assistive technology, and SHALL NOT rely on color alone.
+
+#### Scenario: Screen reader user checks code
+- **WHEN** a check finishes
+- **THEN** a summary of passed and failed checks is announced without moving focus

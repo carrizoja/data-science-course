@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Python runtime copied from the pyodide package at build time
+public/pyodide/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Environment and local files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Machine-specific agent files
+.atl/
+.codegraph/
+.claude/settings.local.json
