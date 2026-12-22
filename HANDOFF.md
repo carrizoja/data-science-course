@@ -11,7 +11,7 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 ## Current state
 
 - The folder contains OpenSpec planning files and agent configuration. There is no application code.
-- It is a local Git repository on `main` with the planning files committed. There is no remote.
+- It is a Git repository on `main` with the planning files committed. The remote `origin` is a private GitHub repository.
 - 1 of 47 tasks is done (1.2, Git setup).
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
@@ -103,7 +103,7 @@ Before you stop, update tasks.md and the session notes in HANDOFF.md.
 
 For parallel work, add: `Work only on track <A, B, or C>.`
 
-OpenSpec workflow skills are in `.agents/skills/`. If your tool does not load them automatically, read `.agents/skills/openspec-apply-change/SKILL.md`. GitHub Copilot also has `.github/agents/openspec.agent.md`. Copilot's cloud agent can only work after the owner has pushed the project to GitHub.
+OpenSpec workflow skills are in `.agents/skills/`. If your tool does not load them automatically, read `.agents/skills/openspec-apply-change/SKILL.md`. GitHub Copilot also has `.github/agents/openspec.agent.md`. Copilot's cloud agent works from the GitHub repository, so it only sees commits that have been pushed.
 
 ## Waiting on the owner
 
