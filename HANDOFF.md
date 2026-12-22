@@ -11,8 +11,8 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 ## Current state
 
 - The folder contains OpenSpec planning files and agent configuration. There is no application code.
-- It is a Git repository on `main` with the planning files committed. The remote `origin` is a private GitHub repository.
-- 1 of 47 tasks is done (1.2, Git setup).
+- It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
+- 2 of 47 tasks are done (1.1, Node.js, and 1.2, Git setup).
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
 ## Read these first
@@ -42,7 +42,7 @@ Do not reopen these without asking the project owner:
 
 ## Known traps
 
-- **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The development machine had 22.22.1 when this was written.
+- **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The project uses 22.24.0 from `.nvmrc`. Run `nvm use` in the project folder before other commands.
 - **TypeScript:** stay on version 6. `@astrojs/check` 0.9.12 does not support version 7.
 - **Pyodide 314.0.8:** needs a module-type worker (`{ type: "module" }`).
 - **`input()`:** has no usable default inside a worker. The specs require a clear explanation instead.
@@ -118,4 +118,5 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-22, Claude Code:** Task 1.1 done: Node.js 22.24.0 installed, `.nvmrc` and `engines` added. `node -v` checked from a fresh shell. Next: task 1.3.
 - **2026-12-22, Claude Code:** Planning completed and validated. Task 1.2 done: Git initialized and planning files committed. No application code. Next: task 1.1.
