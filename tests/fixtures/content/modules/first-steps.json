@@ -1,0 +1,36 @@
+{
+  "order": 1,
+  "locales": [
+    "en",
+    "es"
+  ],
+  "title": {
+    "en": "First steps",
+    "es": "Primeros pasos"
+  },
+  "summary": {
+    "en": "A bilingual test module.",
+    "es": "Un módulo de prueba bilingüe."
+  },
+  "lessons": [
+    {
+      "id": "hello",
+      "minutes": 10
+    },
+    {
+      "id": "numbers",
+      "minutes": 25
+    },
+    {
+      "id": "lists",
+      "minutes": 15
+    }
+  ],
+  "gradedLab": {
+    "id": "first-steps-lab",
+    "minutes": 30
+  },
+  "quiz": {
+    "minutes": 10
+  }
+}

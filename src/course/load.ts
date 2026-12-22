@@ -1,0 +1,67 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { pick, ui, type Locale } from "../i18n";
+import { contentRoot } from "./content-root";
+import { sortModules, type CourseItem } from "./order";
+import { validateCourse, type CourseData, type CourseModule } from "./validate";
+
+export type Course = CourseData & { modules: CourseModule[] };
+
+/** Loads the whole course and stops the build if any content is incomplete. */
+export async function getCourse(): Promise<Course> {
+  const [modules, lessons, labs, quizzes] = await Promise.all([
+    getCollection("modules"),
+    getCollection("lessons"),
+    getCollection("labs"),
+    getCollection("quizzes"),
+  ]);
+  const withId = <T extends { id: string; data: object }>(entry: T) => ({ id: entry.id, ...entry.data }) as T["data"] & { id: string };
+
+  const course: Course = {
+    modules: sortModules(modules.map(withId)),
+    lessons: lessons.map((lesson) => {
+      const [locale, moduleId, lessonId] = lesson.id.split("/") as [Locale, string, string];
+      return { locale, moduleId, lessonId, body: lesson.body ?? "" };
+    }),
+    labs: labs.map(withId),
+    quizzes: quizzes.map(withId),
+  };
+
+  const problems = validateCourse(course);
+  if (problems.length > 0) throw new Error(`Course content has problems:\n- ${problems.join("\n- ")}`);
+  return course;
+}
+
+/** Language in which a module's text is shown: the page language if available, otherwise English. */
+export function contentLocale(module: CourseModule, locale: Locale): Locale {
+  return module.locales.includes(locale) ? locale : "en";
+}
+
+export function findModule(course: Course, id: string): CourseModule {
+  const module = course.modules.find((entry) => entry.id === id);
+  if (!module) throw new Error(`Module ${id} does not exist`);
+  return module;
+}
+
+export async function getLesson(item: CourseItem, locale: Locale): Promise<CollectionEntry<"lessons">> {
+  const id = `${locale}/${item.moduleId}/${item.id}`;
+  const lesson = await getEntry("lessons", id);
+  if (!lesson) throw new Error(`Lesson ${id} does not exist`);
+  return lesson;
+}
+
+export type ItemTitle = { text: string; lang: Locale };
+
+/** Title of a lesson, graded lab, or quiz, with the language it is written in. */
+export async function itemTitle(course: Course, item: CourseItem, locale: Locale): Promise<ItemTitle> {
+  if (item.kind === "quiz") return { text: ui[locale].quiz, lang: locale };
+  const lang = contentLocale(findModule(course, item.moduleId), locale);
+  if (item.kind === "lesson") return { text: (await getLesson(item, lang)).data.title, lang };
+  return { text: pick(course.labs.find((lab) => lab.id === item.id)!.title, lang), lang };
+}
+
+/** Code shown in the editor when a student opens an exercise. */
+export async function starterCode(labId: string): Promise<string> {
+  return (await readFile(join(contentRoot, "labs", labId, "starter.py"), "utf8")).trimEnd();
+}
