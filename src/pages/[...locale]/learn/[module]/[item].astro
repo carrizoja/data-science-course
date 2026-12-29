@@ -2,8 +2,9 @@
 import { render } from "astro:content";
 import AdjacentLinks from "../../../../components/AdjacentLinks.astro";
 import Exercise from "../../../../components/Exercise.astro";
+import ExerciseWorkspace from "../../../../components/exercise/Exercise";
 import LessonCompletion from "../../../../components/progress/LessonCompletion";
-import { contentLocale, findModule, getCourse, getLesson, itemTitle } from "../../../../course/load";
+import { contentLocale, exerciseData, findModule, getCourse, getLesson, itemTitle } from "../../../../course/load";
 import { courseItems } from "../../../../course/order";
 import { localePages } from "../../../../i18n/pages";
 import { localePath, pick, ui } from "../../../../i18n";
@@ -31,6 +32,7 @@ const title = await itemTitle(course, item, locale);
 const lesson = item.kind === "lesson" ? await getLesson(item, lang) : undefined;
 const Content = lesson && (await render(lesson)).Content;
 const lab = item.kind === "lab" ? course.labs.find((entry) => entry.id === item.id) : undefined;
+const labData = lab && (await exerciseData(lab, lang));
 const description = lesson?.data.description ?? pick(module.summary, lang);
 ---
 
@@ -66,7 +68,7 @@ const description = lesson?.data.description ?? pick(module.summary, lang);
       )
     }
     {
-      lab && (
+      lab && labData && (
         <>
           <p class="mt-8" lang={contentLang}>
             {pick(lab.instructions, lang)}
@@ -74,6 +76,7 @@ const description = lesson?.data.description ?? pick(module.summary, lang);
           <noscript>
             <p class="mt-4 font-bold">{text.exerciseNeedsScript}</p>
           </noscript>
+          <ExerciseWorkspace client:load locale={locale} contentLocale={lang} data={labData} />
         </>
       )
     }
@@ -84,7 +87,7 @@ const description = lesson?.data.description ?? pick(module.summary, lang);
         </noscript>
       )
     }
-    {item.kind !== "lesson" && <p class="mt-4">{text.notReady}</p>}
+    {item.kind === "quiz" && <p class="mt-4">{text.notReady}</p>}
 
     <AdjacentLinks course={course} item={item} locale={locale} />
   </article>

@@ -19,6 +19,8 @@ export type Outcome<Result> =
 
 export type PythonClient = {
   readonly busy: boolean;
+  /** Calls the listener when `busy` changes. Returns a function that unsubscribes. */
+  subscribe(listener: () => void): () => void;
   run(code: string, events?: RunEvents): Promise<Outcome<RunResult>>;
   check(code: string, checks: string, events?: RunEvents): Promise<Outcome<CheckResult>>;
   /** Ends the current run or check, even in an endless loop. Does nothing when idle. */
@@ -29,6 +31,8 @@ export type PythonClient = {
 export function createPythonClient(): PythonClient {
   let worker: Worker | undefined;
   let loaded = false;
+  const listeners = new Set<() => void>();
+  const notify = () => listeners.forEach((listener) => listener());
   let finish: ((outcome: Outcome<RunResult | CheckResult>) => void) | undefined;
 
   function start(request: WorkerRequest, events: RunEvents): Promise<Outcome<RunResult | CheckResult>> {
@@ -45,6 +49,7 @@ export function createPythonClient(): PythonClient {
           worker = undefined;
           loaded = false;
         }
+        notify();
         resolve(outcome);
       };
       current.onmessage = ({ data }: MessageEvent<WorkerMessage>) => {
@@ -62,6 +67,7 @@ export function createPythonClient(): PythonClient {
       };
       // The worker's own script did not load, or something failed outside its error handling.
       current.onerror = () => finish?.({ status: loaded ? "crashed" : "load-failed" });
+      notify();
       if (!loaded) events.onLoading?.();
       current.postMessage(request);
     });
@@ -70,6 +76,10 @@ export function createPythonClient(): PythonClient {
   return {
     get busy() {
       return finish !== undefined;
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
     },
     run: (code, events = {}) => start({ code }, events),
     check: (code, checks, events = {}) => start({ code, checks }, events) as Promise<Outcome<CheckResult>>,

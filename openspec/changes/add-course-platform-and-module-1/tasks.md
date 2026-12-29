@@ -36,12 +36,12 @@
 
 ## 5. Exercises
 
-- [ ] 5.1 Build the exercise component with editor, run, stop, output, and loading status, and verify component tests cover each state and that only one exercise runs at a time
-- [ ] 5.2 Add error explanations in both languages for the error types in the spec, and verify a test triggers each one with real Python code
-- [ ] 5.3 Add check results, gradual hints, and the sample solution after the first check, and verify component tests cover passing, failing, and error results
-- [ ] 5.4 Save code and passes to the progress store and add reset with confirmation, and verify a browser test covers reload, language switch, and reset
-- [ ] 5.5 Add result announcements and keyboard behavior, and verify a browser test completes an exercise by keyboard and axe reports no violations
-- [ ] 5.6 Build the graded lab page, and verify passing it updates the outline
+- [x] 5.1 Build the exercise component with editor, run, stop, output, and loading status, and verify component tests cover each state and that only one exercise runs at a time
+- [x] 5.2 Add error explanations in both languages for the error types in the spec, and verify a test triggers each one with real Python code
+- [x] 5.3 Add check results, gradual hints, and the sample solution after the first check, and verify component tests cover passing, failing, and error results
+- [x] 5.4 Save code and passes to the progress store and add reset with confirmation, and verify a browser test covers reload, language switch, and reset
+- [x] 5.5 Add result announcements and keyboard behavior, and verify a browser test completes an exercise by keyboard and axe reports no violations
+- [x] 5.6 Build the graded lab page, and verify passing it updates the outline
 - [x] 5.7 Add the automated lab test that checks solutions, starters, alternatives, and wrong answers, and verify it fails for a deliberately broken fixture
 
 ## 6. Quizzes

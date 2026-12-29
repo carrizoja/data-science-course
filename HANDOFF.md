@@ -13,10 +13,11 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
 - There is no real course content yet, so the normal build shows an empty course. Browser tests build the small course in `tests/fixtures/content`.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
-- Graded lab and quiz pages are placeholders that say "not ready yet". Exercises show their starter code but cannot run.
+- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
+- Quiz pages are placeholders that say "not ready yet".
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
-- Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. No page uses it yet. Browser tests reach it through `/test/python/`, which exists only in the fixture build.
-- Groups 1 to 4 are done: 22 of 47 tasks.
+- Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
+- Groups 1 to 5 are done: 29 of 47 tasks.
 - **Claude Code implements the remaining groups.** It took over from GitHub Copilot on 2026-12-29, before Copilot had pushed any work. The notes for each group in `.github/copilot-instructions.md` still apply.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
@@ -54,7 +55,7 @@ Do not reopen these without asking the project owner:
 - **Pyodide 314.0.8:** needs a module-type worker (`{ type: "module" }`).
 - **Pyodide load failures:** Pyodide never reports a failed download of its WebAssembly file, so `src/python/worker.ts` watches for it. Check that this still works when you update Pyodide.
 - **Static host settings:** the host must serve `.wasm` files as `application/wasm`, or Python does not load. Most do by default.
-- **Lab checks:** a check is a function in `checks.py` that takes `result` and returns `True` or `False`. `prints_hello` uses the message `prints-hello` in `lab.json`. Names that start with `_` are helpers.
+- **Lab checks:** a check is a function in `checks.py` that takes `result` and returns `True` or `False`. `prints_hello` uses the message `prints-hello` in `lab.json`. Names that start with `_` are helpers. Every lab also needs another correct solution in `accepted/` and a wrong answer in `rejected/`. `tests/unit/labs/` runs them all.
 - **`input()`:** has no usable default inside a worker. The specs require a clear explanation instead.
 - **Module 1 students have not learned functions.** Exercises must not require them. Checks change starting values with `rerun`, as described in `design.md`, decision 6.
 - **Content IDs are permanent.** Saved progress refers to them, so do not rename them after publishing.
@@ -128,6 +129,7 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-29, Claude Code:** Fixed the findings from the review of groups 3 and 4. Group 5 done. Type check, 162 unit tests, and 128 browser tests pass. The code editor adds about 124 KB of compressed JavaScript to lesson pages, so include it when measuring in task 9.3. Next: task 6.1.
 - **2026-12-29, Claude Code:** Group 4 done. Loading, stopping, and restarting Python work in Chromium and WebKit without special headers. Type check, 115 unit tests, and 112 browser tests pass. Found and handled a Pyodide problem: a failed WebAssembly download was never reported. Next: task 5.1.
 - **2026-12-29, Claude Code:** Took over from Copilot. Group 3 done. Type check, 80 unit tests, and 92 browser tests (Chromium and WebKit) pass. Lab and quiz results already count toward completion, but nothing saves them until groups 5 and 6. The outline page loads about 97 KB of compressed JavaScript, mostly React. Next: task 4.1.
 - **2026-12-22, Claude Code:** Handed groups 3 to 9 to GitHub Copilot. No code changes. Next: task 3.1.

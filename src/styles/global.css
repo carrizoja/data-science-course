@@ -78,8 +78,9 @@
     }
   }
 
-  .button:is(:disabled, :has(:disabled)) {
+  .button:is(:disabled, [aria-disabled="true"], :has(:disabled)) {
     opacity: 0.6;
+    cursor: not-allowed;
   }
 
   /* File inputs cover their label, so the label shows the focus */

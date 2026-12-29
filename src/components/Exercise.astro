@@ -1,7 +1,8 @@
 ---
 import { getEntry } from "astro:content";
-import { starterCode } from "../course/load";
+import { exerciseData } from "../course/load";
 import { pick, ui, type Locale } from "../i18n";
+import ExerciseWorkspace from "./exercise/Exercise";
 
 interface Props {
   id: string;
@@ -13,14 +14,18 @@ const contentLocale = Astro.locals.contentLocale ?? locale;
 const lab = await getEntry("labs", id);
 if (!lab) throw new Error(`Exercise ${id} does not exist`);
 const text = ui[locale];
-const code = await starterCode(id);
 ---
 
-<section class="exercise border-s-8 border-marigold ps-5" data-exercise={id}>
-  <h2 class="text-xl font-bold">
+<section class="exercise border-s-8 border-marigold ps-5" data-exercise={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="text-xl font-bold">
     <span lang={locale}>{text.practice}</span>: {pick(lab.data.title, contentLocale)}
   </h2>
   <p class="mt-3">{pick(lab.data.instructions, contentLocale)}</p>
-  <pre class="code mt-4" tabindex="0" role="region" lang={locale} aria-label={text.starterCode}><code>{code}</code></pre>
   <noscript><p class="mt-3 font-bold" lang={locale}>{text.exerciseNeedsScript}</p></noscript>
+  <ExerciseWorkspace
+    client:load
+    locale={locale}
+    contentLocale={contentLocale}
+    data={await exerciseData({ id, ...lab.data }, contentLocale)}
+  />
 </section>
