@@ -53,7 +53,16 @@ const server = createServer((request, response) => {
     return;
   }
 
-  let file = findFile(request.url ?? "/");
+  let file;
+  try {
+    file = findFile(request.url ?? "/");
+  } catch (error) {
+    // Thrown for addresses that cannot be decoded, such as "/%E0%A4%A" or "//".
+    if (!(error instanceof URIError || error instanceof TypeError)) throw error;
+    response.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    response.end("Bad request");
+    return;
+  }
   let status = 200;
   if (!file) {
     status = 404;
@@ -87,4 +96,4 @@ const server = createServer((request, response) => {
   else createReadStream(file).pipe(response);
 });
 
-server.listen(port, () => console.log(`Serving ${folder} on http://localhost:${port}/`));
+server.listen(port, () => console.log(`Serving ${folder} on http://localhost:${server.address().port}/`));
