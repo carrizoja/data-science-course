@@ -21,7 +21,7 @@
 ## 3. Progress
 
 - [x] 3.1 Implement the progress store with validation, versioning, memory fallback, and damaged-data backup, and verify unit tests cover each case and updates from two tabs
-- [ ] 3.2 Implement completion rules and the first-unfinished-item lookup, and verify unit tests cover every module completion scenario in the spec
+- [x] 3.2 Implement completion rules and the first-unfinished-item lookup, and verify unit tests cover every module completion scenario in the spec
 - [ ] 3.3 Add lesson completion controls, outline status, and the continue link, and verify a browser test sees progress after a reload and in the other language
 - [ ] 3.4 Add export, import, and erase with confirmation, and verify browser tests cover a round trip, an invalid file, and erasing
 - [ ] 3.5 Add notices for blocked storage and damaged data, and verify browser tests simulate both
