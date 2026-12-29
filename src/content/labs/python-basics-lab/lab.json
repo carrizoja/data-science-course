@@ -40,8 +40,8 @@
       "es": "Cuenta las puntuaciones que son 6 o más y guarda la cantidad en passed. Para esta lista passed es 3."
     },
     "prints-every-value": {
-      "en": "Print total, average, highest, and passed on separate lines, in that order.",
-      "es": "Muestra total, average, highest y passed en líneas separadas, en ese orden."
+      "en": "Print the variables total, average, highest, and passed on separate lines, in that order, instead of writing fixed numbers.",
+      "es": "Muestra las variables total, average, highest y passed en líneas separadas, en ese orden, en lugar de escribir números fijos."
     }
   }
 }

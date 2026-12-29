@@ -24,8 +24,8 @@
       "es": "Guarda el resultado en total y muéstralo. Debe ser 12."
     },
     "works-with-other-values": {
-      "en": "Calculate total from price and quantity instead of writing a fixed number.",
-      "es": "Calcula total a partir de price y quantity en lugar de escribir un número fijo."
+      "en": "Calculate total from price and quantity and print total, instead of writing a fixed number.",
+      "es": "Calcula total a partir de price y quantity y muestra total, en lugar de escribir un número fijo."
     }
   }
 }

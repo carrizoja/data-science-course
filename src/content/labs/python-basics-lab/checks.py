@@ -42,4 +42,9 @@ def counts_passing(result):
 
 
 def prints_every_value(result):
-    return result.output.strip().splitlines() == ["30", "7.5", "10", "3"]
+    other = _other(result)
+    return (
+        result.output.strip().splitlines() == ["30", "7.5", "10", "3"]
+        and other.error is None
+        and other.output.strip().splitlines() == ["25", "5.0", "8", "2"]
+    )
