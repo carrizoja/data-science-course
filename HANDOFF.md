@@ -11,14 +11,14 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 ## Current state
 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
-- Module 1 (Python Basics) is written in English in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Spanish is not added yet, so `/es/` module pages show the English fallback notice. Browser tests still build the small course in `tests/fixtures/content`.
+- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests still build the small course in `tests/fixtures/content`.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
-- Groups 1 to 7 are done: 40 of 47 tasks.
-- **The next agent continues from task 8.1**, with any tool. Only one agent works at a time.
+- Groups 1 to 8 are done: 43 of 47 tasks.
+- **The next agent continues from task 9.1**, with any tool. Only one agent works at a time.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
@@ -26,7 +26,6 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 
 | Group | Work | Tasks |
 |---|---|---|
-| 8 | Module 1 in Spanish | 3 |
 | 9 | Integration checks on the real content | 4 |
 
 Notes for each group are in `.github/copilot-instructions.md`. They apply to every tool.
@@ -124,6 +123,7 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-29, OpenCode:** Group 8 done: Spanish glossary (`src/content/GLOSSARY.md`) linked from the authoring guide, and Module 1 translated into Spanish (five lessons, all lab text, quiz). The content test passes with Spanish declared and reports no missing text. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages, Spanish pages use the Spanish content), and `openspec validate --strict` pass. Next: task 9.1.
 - **2026-12-29, OpenCode:** Group 7 done: authoring guide (`src/content/AUTHORING.md`), Module 1 in English (five lessons, ten practice labs, graded lab, 13-question quiz), content test (`tests/unit/course/content.test.ts`), and concept check recorded in the guide. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages), and `openspec validate --strict` pass. Next: task 8.1.
 - **2026-12-29, OpenCode:** Group 6 done: quiz scoring, best score, and the quiz page. Type check, 170 unit tests, and 136 browser tests pass. Next: task 7.1.
 - **2026-12-29, Claude Code:** Updated this file so OpenCode or Copilot can continue. No code changes. Next: task 6.1.

@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Convert text to a number"
+    "en": "Convert text to a number",
+    "es": "Convertir texto en número"
   },
   "instructions": {
-    "en": "number_text is text that looks like a number. Convert it with int() and store the result in number. Store number + 5 in later, then print later."
+    "en": "number_text is text that looks like a number. Convert it with int() and store the result in number. Store number + 5 in later, then print later.",
+    "es": "number_text es una cadena que parece un número. Conviértela con int() y guarda el resultado en number. Guarda number + 5 en later y después muestra later."
   },
   "hints": [
     {
-      "en": "Use int(number_text) to get a whole number."
+      "en": "Use int(number_text) to get a whole number.",
+      "es": "Usa int(number_text) para obtener un número entero."
     },
     {
-      "en": "Write number = int(number_text), then later = number + 5, then print(later)."
+      "en": "Write number = int(number_text), then later = number + 5, then print(later).",
+      "es": "Escribe number = int(number_text), después later = number + 5 y por último print(later)."
     }
   ],
   "messages": {
     "converts-text": {
-      "en": "Store the whole number from number_text in number."
+      "en": "Store the whole number from number_text in number.",
+      "es": "Guarda en number el número entero que contiene number_text."
     },
     "prints-later": {
-      "en": "Store number + 5 in later and print it. It should be 30."
+      "en": "Store number + 5 in later and print it. It should be 30.",
+      "es": "Guarda number + 5 en later y muéstralo. Debe ser 30."
     },
     "works-with-other-text": {
-      "en": "Convert number_text with int() so that other starting values work too."
+      "en": "Convert number_text with int() so that other starting values work too.",
+      "es": "Convierte number_text con int() para que otros valores iniciales también funcionen."
     }
   }
 }

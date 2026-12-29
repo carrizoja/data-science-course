@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Add up a list"
+    "en": "Add up a list",
+    "es": "Sumar una lista"
   },
   "instructions": {
-    "en": "numbers is a list set for you. Use a loop to add every number in numbers to total, starting from 0. Print total."
+    "en": "numbers is a list set for you. Use a loop to add every number in numbers to total, starting from 0. Print total.",
+    "es": "numbers es una lista con un valor asignado. Usa un bucle para sumar todos los números de numbers a total, empezando en 0. Muestra total."
   },
   "hints": [
     {
-      "en": "Keep total = 0 before the loop, then write for number in numbers:."
+      "en": "Keep total = 0 before the loop, then write for number in numbers:.",
+      "es": "Mantén total = 0 antes del bucle y después escribe for number in numbers:."
     },
     {
-      "en": "Inside the loop, write total = total + number on an indented line, then print(total) after the loop."
+      "en": "Inside the loop, write total = total + number on an indented line, then print(total) after the loop.",
+      "es": "Dentro del bucle, escribe total = total + number en una línea con sangría; después escribe print(total) fuera del bucle."
     }
   ],
   "messages": {
     "sums-the-list": {
-      "en": "Add every number in numbers to total and print it. For this list the total is 13."
+      "en": "Add every number in numbers to total and print it. For this list the total is 13.",
+      "es": "Suma todos los números de numbers a total y muéstralo. Para esta lista el total es 13."
     },
     "uses-a-loop": {
-      "en": "Use a for or while loop to add the numbers."
+      "en": "Use a for or while loop to add the numbers.",
+      "es": "Usa un bucle for o while para sumar los números."
     },
     "works-with-other-lists": {
-      "en": "Start total at 0 and add the numbers with a loop so other lists work too."
+      "en": "Start total at 0 and add the numbers with a loop so other lists work too.",
+      "es": "Empieza total en 0 y suma los números con un bucle para que también funcionen otras listas."
     }
   }
 }

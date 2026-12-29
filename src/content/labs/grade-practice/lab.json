@@ -1,25 +1,31 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Pass or fail"
+    "en": "Pass or fail",
+    "es": "Aprobar o no aprobar"
   },
   "instructions": {
-    "en": "score is set for you. Store Pass in message when score is 60 or more, and Fail otherwise. Then print message."
+    "en": "score is set for you. Store Pass in message when score is 60 or more, and Fail otherwise. Then print message.",
+    "es": "score ya tiene un valor asignado. Guarda Pass en message cuando score sea 60 o más, y Fail en caso contrario. Después muestra message."
   },
   "hints": [
     {
-      "en": "Use if score >= 60: and else:."
+      "en": "Use if score >= 60: and else:.",
+      "es": "Usa if score >= 60: y else:."
     },
     {
-      "en": "Indent the line that sets message inside each branch."
+      "en": "Indent the line that sets message inside each branch.",
+      "es": "Pon sangría en la línea que guarda message dentro de cada rama."
     }
   ],
   "messages": {
     "passes-at-sixty": {
-      "en": "When score is 60 or more, store Pass in message and print it."
+      "en": "When score is 60 or more, store Pass in message and print it.",
+      "es": "Cuando score es 60 o más, guarda Pass en message y muéstralo."
     },
     "fails-below-sixty": {
-      "en": "When score is less than 60, store Fail in message and print it."
+      "en": "When score is less than 60, store Fail in message and print it.",
+      "es": "Cuando score es menor que 60, guarda Fail en message y muéstralo."
     }
   }
 }

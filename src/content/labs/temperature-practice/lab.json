@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Describe the temperature"
+    "en": "Describe the temperature",
+    "es": "Describir la temperatura"
   },
   "instructions": {
-    "en": "temperature is set for you. Store Freezing in label when temperature is below 0, Cool when it is below 20, and Warm otherwise. Then print label."
+    "en": "temperature is set for you. Store Freezing in label when temperature is below 0, Cool when it is below 20, and Warm otherwise. Then print label.",
+    "es": "temperature ya tiene un valor asignado. Guarda Freezing en label cuando temperature sea menor que 0, Cool cuando sea menor que 20, y Warm en caso contrario. Después muestra label."
   },
   "hints": [
     {
-      "en": "Use if, elif, and else, in that order."
+      "en": "Use if, elif, and else, in that order.",
+      "es": "Usa if, elif y else, en ese orden."
     },
     {
-      "en": "Check temperature < 0 first, then temperature < 20."
+      "en": "Check temperature < 0 first, then temperature < 20.",
+      "es": "Comprueba temperature < 0 primero, y después temperature < 20."
     }
   ],
   "messages": {
     "freezing": {
-      "en": "When temperature is below 0, store Freezing in label and print it."
+      "en": "When temperature is below 0, store Freezing in label and print it.",
+      "es": "Cuando temperature es menor que 0, guarda Freezing en label y muéstralo."
     },
     "cool": {
-      "en": "When temperature is 0 or more and below 20, store Cool in label and print it."
+      "en": "When temperature is 0 or more and below 20, store Cool in label and print it.",
+      "es": "Cuando temperature es 0 o más y menor que 20, guarda Cool en label y muéstralo."
     },
     "warm": {
-      "en": "When temperature is 20 or more, store Warm in label and print it."
+      "en": "When temperature is 20 or more, store Warm in label and print it.",
+      "es": "Cuando temperature es 20 o más, guarda Warm en label y muéstralo."
     }
   }
 }

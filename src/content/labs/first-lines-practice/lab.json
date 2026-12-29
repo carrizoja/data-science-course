@@ -1,25 +1,31 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Print two lines"
+    "en": "Print two lines",
+    "es": "Mostrar dos líneas"
   },
   "instructions": {
-    "en": "Print Python on the first line and 3 on the second line."
+    "en": "Print Python on the first line and 3 on the second line.",
+    "es": "Muestra Python en la primera línea y 3 en la segunda línea."
   },
   "hints": [
     {
-      "en": "Use one print() for each line."
+      "en": "Use one print() for each line.",
+      "es": "Usa un print() para cada línea."
     },
     {
-      "en": "Write Python in quotes, but write 3 without quotes."
+      "en": "Write Python in quotes, but write 3 without quotes.",
+      "es": "Escribe Python entre comillas, pero escribe 3 sin comillas."
     }
   ],
   "messages": {
     "prints-python": {
-      "en": "Print Python on the first line."
+      "en": "Print Python on the first line.",
+      "es": "Muestra Python en la primera línea."
     },
     "prints-number": {
-      "en": "Print 3 on the second line, without quotes."
+      "en": "Print 3 on the second line, without quotes.",
+      "es": "Muestra 3 en la segunda línea, sin comillas."
     }
   }
 }

@@ -4,488 +4,566 @@
       "id": "q1",
       "lesson": "first-program",
       "prompt": {
-        "en": "What does print(\"Hello\") show on the screen?"
+        "en": "What does print(\"Hello\") show on the screen?",
+        "es": "¿Qué muestra print(\"Hello\") en la pantalla?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "Hello"
+            "en": "Hello",
+            "es": "Hello"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "\"Hello\" with the quotes"
+            "en": "\"Hello\" with the quotes",
+            "es": "\"Hello\" con las comillas"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "print"
+            "en": "print",
+            "es": "print"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Nothing"
+            "en": "Nothing",
+            "es": "Nada"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "print() shows the text inside the quotes. The quotes are not part of the text."
+        "en": "print() shows the text inside the quotes. The quotes are not part of the text.",
+        "es": "print() muestra el texto que está entre comillas. Las comillas no forman parte del texto."
       }
     },
     {
       "id": "q2",
       "lesson": "first-program",
       "prompt": {
-        "en": "Which line is a comment that Python ignores?"
+        "en": "Which line is a comment that Python ignores?",
+        "es": "¿Cuál de estas líneas es un comentario que Python ignora?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "# set the price"
+            "en": "# set the price",
+            "es": "# set the price"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "price = 3"
+            "en": "price = 3",
+            "es": "price = 3"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "print(3)"
+            "en": "print(3)",
+            "es": "print(3)"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "\"# set the price\""
+            "en": "\"# set the price\"",
+            "es": "\"# set the price\""
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "A line that starts with # is a comment. Python ignores it. Text in quotes is printed, not ignored."
+        "en": "A line that starts with # is a comment. Python ignores it. Text in quotes is printed, not ignored.",
+        "es": "Una línea que empieza con # es un comentario. Python la ignora. El texto entre comillas se muestra, no se ignora."
       }
     },
     {
       "id": "q3",
       "lesson": "variables-and-types",
       "prompt": {
-        "en": "After score = 5, what does score hold?"
+        "en": "After score = 5, what does score hold?",
+        "es": "Después de score = 5, ¿qué contiene score?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "The number 5"
+            "en": "The number 5",
+            "es": "El número 5"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "The text \"5\""
+            "en": "The text \"5\"",
+            "es": "El texto \"5\""
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "The word score"
+            "en": "The word score",
+            "es": "La palabra score"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Nothing until you print it"
+            "en": "Nothing until you print it",
+            "es": "Nada hasta que lo muestres"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The equals sign stores the value on the right in the variable on the left. The number 5 has no quotes, so it is an integer."
+        "en": "The equals sign stores the value on the right in the variable on the left. The number 5 has no quotes, so it is an integer.",
+        "es": "El signo igual guarda el valor de la derecha en la variable de la izquierda. El número 5 no tiene comillas, así que es un entero."
       }
     },
     {
       "id": "q4",
       "lesson": "variables-and-types",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "total = 4 + 3\nprint(total)",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "7"
+            "en": "7",
+            "es": "7"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "43"
+            "en": "43",
+            "es": "43"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "12"
+            "en": "12",
+            "es": "12"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "total"
+            "en": "total",
+            "es": "total"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The + sign adds the numbers, so total holds 7, and print(total) shows it."
+        "en": "The + sign adds the numbers, so total holds 7, and print(total) shows it.",
+        "es": "El signo + suma los números, así que total guarda 7 y print(total) lo muestra."
       }
     },
     {
       "id": "q5",
       "lesson": "variables-and-types",
       "prompt": {
-        "en": "Which expression turns the text \"5\" into the number 5?"
+        "en": "Which expression turns the text \"5\" into the number 5?",
+        "es": "¿Qué expresión convierte el texto \"5\" en el número 5?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "int(\"5\")"
+            "en": "int(\"5\")",
+            "es": "int(\"5\")"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "str(\"5\")"
+            "en": "str(\"5\")",
+            "es": "str(\"5\")"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "float(\"5\")"
+            "en": "float(\"5\")",
+            "es": "float(\"5\")"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "\"5\" + 1"
+            "en": "\"5\" + 1",
+            "es": "\"5\" + 1"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "int() converts text that looks like a whole number into an integer. str() does the opposite, float() gives 5.0, and adding a number to text is a TypeError."
+        "en": "int() converts text that looks like a whole number into an integer. str() does the opposite, float() gives 5.0, and adding a number to text is a TypeError.",
+        "es": "int() convierte en entero el texto que parece un número entero. str() hace lo contrario, float() da 5.0 y sumar un número a texto produce un TypeError."
       }
     },
     {
       "id": "q6",
       "lesson": "making-decisions",
       "prompt": {
-        "en": "When score is 60, what does this program print?"
+        "en": "When score is 60, what does this program print?",
+        "es": "Cuando score es 60, ¿qué muestra este programa?"
       },
       "code": "score = 60\nif score >= 60:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "Pass"
+            "en": "Pass",
+            "es": "Pass"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "Fail"
+            "en": "Fail",
+            "es": "Fail"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "Pass and then Fail"
+            "en": "Pass and then Fail",
+            "es": "Pass y después Fail"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Nothing"
+            "en": "Nothing",
+            "es": "Nada"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The >= comparison includes 60, so the condition is true and the if block runs. The else block is skipped."
+        "en": "The >= comparison includes 60, so the condition is true and the if block runs. The else block is skipped.",
+        "es": "La comparación >= incluye 60, así que la condición es verdadera y se ejecuta el bloque if. El bloque else se salta."
       }
     },
     {
       "id": "q7",
       "lesson": "making-decisions",
       "prompt": {
-        "en": "What is the difference between = and == in Python?"
+        "en": "What is the difference between = and == in Python?",
+        "es": "¿Cuál es la diferencia entre = y == en Python?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "= stores a value, and == compares two values"
+            "en": "= stores a value, and == compares two values",
+            "es": "= guarda un valor y == compara dos valores"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "They do the same thing"
+            "en": "They do the same thing",
+            "es": "Hacen lo mismo"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "= compares two values, and == stores a value"
+            "en": "= compares two values, and == stores a value",
+            "es": "= compara dos valores y == guarda un valor"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "== prints a value"
+            "en": "== prints a value",
+            "es": "== muestra un valor"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "One equals sign assigns a value to a variable. Two equals signs ask whether two values are equal."
+        "en": "One equals sign assigns a value to a variable. Two equals signs ask whether two values are equal.",
+        "es": "Un signo igual asigna un valor a una variable. Dos signos iguales preguntan si dos valores son iguales."
       }
     },
     {
       "id": "q8",
       "lesson": "making-decisions",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "temperature = 20\nif temperature < 0:\n    label = \"Freezing\"\nelif temperature < 20:\n    label = \"Cool\"\nelse:\n    label = \"Warm\"\nprint(label)",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "Warm"
+            "en": "Warm",
+            "es": "Warm"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "Cool"
+            "en": "Cool",
+            "es": "Cool"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "Freezing"
+            "en": "Freezing",
+            "es": "Freezing"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Freezing, Cool, and Warm"
+            "en": "Freezing, Cool, and Warm",
+            "es": "Freezing, Cool y Warm"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Both conditions are false for 20 because < does not include 20, so Python runs the else block."
+        "en": "Both conditions are false for 20 because < does not include 20, so Python runs the else block.",
+        "es": "Las dos condiciones son falsas para 20 porque < no incluye 20, así que Python ejecuta el bloque else."
       }
     },
     {
       "id": "q9",
       "lesson": "lists",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[1])",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "green"
+            "en": "green",
+            "es": "green"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "red"
+            "en": "red",
+            "es": "red"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "blue"
+            "en": "blue",
+            "es": "blue"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "1"
+            "en": "1",
+            "es": "1"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Indexing starts at 0, so colors[1] is the second item: green."
+        "en": "Indexing starts at 0, so colors[1] is the second item: green.",
+        "es": "Los índices empiezan en 0, así que colors[1] es el segundo elemento: green."
       }
     },
     {
       "id": "q10",
       "lesson": "lists",
       "prompt": {
-        "en": "Which line adds \"yellow\" to the end of colors?"
+        "en": "Which line adds \"yellow\" to the end of colors?",
+        "es": "¿Qué línea añade \"yellow\" al final de colors?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "colors.append(\"yellow\")"
+            "en": "colors.append(\"yellow\")",
+            "es": "colors.append(\"yellow\")"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "colors.add(\"yellow\")"
+            "en": "colors.add(\"yellow\")",
+            "es": "colors.add(\"yellow\")"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "colors[0] = \"yellow\""
+            "en": "colors[0] = \"yellow\"",
+            "es": "colors[0] = \"yellow\""
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "len(colors, \"yellow\")"
+            "en": "len(colors, \"yellow\")",
+            "es": "len(colors, \"yellow\")"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "append() adds an item to the end of a list. Setting colors[0] would replace the first item instead."
+        "en": "append() adds an item to the end of a list. Setting colors[0] would replace the first item instead.",
+        "es": "append() añade un elemento al final de una lista. Asignar colors[0] reemplazaría el primer elemento."
       }
     },
     {
       "id": "q11",
       "lesson": "loops",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "for number in [1, 2, 3]:\n    print(number)",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "1, 2, and 3 on separate lines"
+            "en": "1, 2, and 3 on separate lines",
+            "es": "1, 2 y 3 en líneas separadas"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "6"
+            "en": "6",
+            "es": "6"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "3"
+            "en": "3",
+            "es": "3"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "1 2 3 on one line"
+            "en": "1 2 3 on one line",
+            "es": "1 2 3 en una sola línea"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "A for loop runs the indented block once for each item in the list, in order. Each print is on its own line."
+        "en": "A for loop runs the indented block once for each item in the list, in order. Each print is on its own line.",
+        "es": "Un bucle for ejecuta el bloque con sangría una vez por cada elemento de la lista, en orden. Cada print aparece en su propia línea."
       }
     },
     {
       "id": "q12",
       "lesson": "loops",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "total = 0\nfor number in [2, 4, 6]:\n    total = total + number\nprint(total)",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "12"
+            "en": "12",
+            "es": "12"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "246"
+            "en": "246",
+            "es": "246"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "6"
+            "en": "6",
+            "es": "6"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "2"
+            "en": "2",
+            "es": "2"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "total starts at 0, and the loop adds each number: 0 + 2 + 4 + 6 = 12."
+        "en": "total starts at 0, and the loop adds each number: 0 + 2 + 4 + 6 = 12.",
+        "es": "total empieza en 0 y el bucle suma cada número: 0 + 2 + 4 + 6 = 12."
       }
     },
     {
       "id": "q13",
       "lesson": "loops",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "count = 2\nwhile count > 0:\n    print(count)\n    count = count - 1",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "2 and 1 on separate lines"
+            "en": "2 and 1 on separate lines",
+            "es": "2 y 1 en líneas separadas"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "2, 1, and 0 on separate lines"
+            "en": "2, 1, and 0 on separate lines",
+            "es": "2, 1 y 0 en líneas separadas"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "2 on one line"
+            "en": "2 on one line",
+            "es": "2 en una sola línea"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Nothing"
+            "en": "Nothing",
+            "es": "Nada"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The loop runs while count is greater than 0. Each pass prints count and lowers it by 1, so it prints 2 and then 1, and stops when count is 0."
+        "en": "The loop runs while count is greater than 0. Each pass prints count and lowers it by 1, so it prints 2 and then 1, and stops when count is 0.",
+        "es": "El bucle se ejecuta mientras count sea mayor que 0. En cada pasada muestra count y lo reduce en 1, así que muestra 2 y después 1, y se detiene cuando count es 0."
       }
     }
   ]

@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Countdown"
+    "en": "Countdown",
+    "es": "Cuenta atrás"
   },
   "instructions": {
-    "en": "count is set for you. Use a while loop to print count, then count - 1, down to 1. After the loop, print Go!"
+    "en": "count is set for you. Use a while loop to print count, then count - 1, down to 1. After the loop, print Go!",
+    "es": "count ya tiene un valor asignado. Usa un bucle while para mostrar count, después count - 1, hasta 1. Después del bucle, muestra Go!"
   },
   "hints": [
     {
-      "en": "Use while count > 0:."
+      "en": "Use while count > 0:.",
+      "es": "Usa while count > 0:."
     },
     {
-      "en": "Inside the loop, print count and then set count = count - 1."
+      "en": "Inside the loop, print count and then set count = count - 1.",
+      "es": "Dentro del bucle, muestra count y después asigna count = count - 1."
     }
   ],
   "messages": {
     "counts-down": {
-      "en": "Print 5, 4, 3, 2, 1 and then Go!, each on its own line."
+      "en": "Print 5, 4, 3, 2, 1 and then Go!, each on its own line.",
+      "es": "Muestra 5, 4, 3, 2, 1 y después Go!, cada uno en su propia línea."
     },
     "uses-a-while-loop": {
-      "en": "Use a while loop for the countdown."
+      "en": "Use a while loop for the countdown.",
+      "es": "Usa un bucle while para la cuenta atrás."
     },
     "works-with-other-starts": {
-      "en": "Change count inside the loop so other starting values work too."
+      "en": "Change count inside the loop so other starting values work too.",
+      "es": "Cambia count dentro del bucle para que también funcionen otros valores iniciales."
     }
   }
 }

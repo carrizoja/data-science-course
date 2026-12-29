@@ -1,25 +1,31 @@
 {
   "kind": "practice",
   "title": {
-    "en": "First, last, and count"
+    "en": "First, last, and count",
+    "es": "Primero, último y cantidad"
   },
   "instructions": {
-    "en": "colors is a list set for you. Store the first color in first, the last color in last, and the number of colors in count. Print first and last on separate lines."
+    "en": "colors is a list set for you. Store the first color in first, the last color in last, and the number of colors in count. Print first and last on separate lines.",
+    "es": "colors es una lista con un valor asignado. Guarda el primer color en first, el último color en last y la cantidad de colores en count. Muestra first y last en líneas separadas."
   },
   "hints": [
     {
-      "en": "Positions start at 0, so the first item is colors[0]."
+      "en": "Positions start at 0, so the first item is colors[0].",
+      "es": "Las posiciones empiezan en 0, así que el primer elemento es colors[0]."
     },
     {
-      "en": "The last item is colors[-1], and len(colors) gives the number of items."
+      "en": "The last item is colors[-1], and len(colors) gives the number of items.",
+      "es": "El último elemento es colors[-1], y len(colors) da la cantidad de elementos."
     }
   ],
   "messages": {
     "first-and-last": {
-      "en": "Store the first color in first, the last in last, and the number of colors in count. Print first, then last."
+      "en": "Store the first color in first, the last in last, and the number of colors in count. Print first, then last.",
+      "es": "Guarda el primer color en first, el último en last y la cantidad de colores en count. Muestra first y después last."
     },
     "works-with-other-lists": {
-      "en": "Use indexing and len() so the code works when colors has other items."
+      "en": "Use indexing and len() so the code works when colors has other items.",
+      "es": "Usa índices y len() para que el código funcione cuando colors tenga otros elementos."
     }
   }
 }

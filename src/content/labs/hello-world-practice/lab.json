@@ -1,22 +1,27 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Say hello"
+    "en": "Say hello",
+    "es": "Di hola"
   },
   "instructions": {
-    "en": "Print the words Hello, world! on one line, exactly as shown."
+    "en": "Print the words Hello, world! on one line, exactly as shown.",
+    "es": "Muestra las palabras Hello, world! en una línea, exactamente como aparecen."
   },
   "hints": [
     {
-      "en": "Put the text inside the parentheses after print."
+      "en": "Put the text inside the parentheses after print.",
+      "es": "Escribe el texto entre paréntesis después de print."
     },
     {
-      "en": "Use quotes around the text: print(\"Hello, world!\")."
+      "en": "Use quotes around the text: print(\"Hello, world!\").",
+      "es": "Usa comillas alrededor del texto: print(\"Hello, world!\")."
     }
   ],
   "messages": {
     "prints-hello-world": {
-      "en": "Print Hello, world! exactly, including the comma and the exclamation mark."
+      "en": "Print Hello, world! exactly, including the comma and the exclamation mark.",
+      "es": "Muestra Hello, world! exactamente, incluida la coma y el signo de exclamación."
     }
   }
 }
