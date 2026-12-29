@@ -9,17 +9,17 @@
       },
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "Hello",
-            "es": "Hello"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "\"Hello\" with the quotes",
             "es": "\"Hello\" con las comillas"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "Hello",
+            "es": "Hello"
           }
         },
         {
@@ -52,13 +52,6 @@
       },
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "# set the price",
-            "es": "# set the price"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "price = 3",
@@ -78,12 +71,19 @@
             "en": "\"# set the price\"",
             "es": "\"# set the price\""
           }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "# set the price",
+            "es": "# set the price"
+          }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "A line that starts with # is a comment. Python ignores it. Text in quotes is printed, not ignored.",
-        "es": "Una línea que empieza con # es un comentario. Python la ignora. El texto entre comillas se muestra, no se ignora."
+        "en": "A line that starts with # is a comment. Python ignores it. Inside quotes, # is part of the text and does not start a comment.",
+        "es": "Una línea que empieza con # es un comentario. Python la ignora. Entre comillas, # forma parte del texto y no inicia un comentario."
       }
     },
     {
@@ -139,13 +139,6 @@
       "code": "total = 4 + 3\nprint(total)",
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "7",
-            "es": "7"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "43",
@@ -157,6 +150,13 @@
           "text": {
             "en": "12",
             "es": "12"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "7",
+            "es": "7"
           }
         },
         {
@@ -177,22 +177,22 @@
       "id": "q5",
       "lesson": "variables-and-types",
       "prompt": {
-        "en": "Which expression turns the text \"5\" into the number 5?",
-        "es": "¿Qué expresión convierte el texto \"5\" en el número 5?"
+        "en": "Which expression turns the text \"5\" into the integer 5?",
+        "es": "¿Qué expresión convierte el texto \"5\" en el entero 5?"
       },
       "options": [
-        {
-          "id": "a",
-          "text": {
-            "en": "int(\"5\")",
-            "es": "int(\"5\")"
-          }
-        },
         {
           "id": "b",
           "text": {
             "en": "str(\"5\")",
             "es": "str(\"5\")"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "int(\"5\")",
+            "es": "int(\"5\")"
           }
         },
         {
@@ -269,13 +269,6 @@
       },
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "= stores a value, and == compares two values",
-            "es": "= guarda un valor y == compara dos valores"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "They do the same thing",
@@ -287,6 +280,13 @@
           "text": {
             "en": "= compares two values, and == stores a value",
             "es": "= compara dos valores y == guarda un valor"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "= stores a value, and == compares two values",
+            "es": "= guarda un valor y == compara dos valores"
           }
         },
         {
@@ -313,13 +313,6 @@
       "code": "temperature = 20\nif temperature < 0:\n    label = \"Freezing\"\nelif temperature < 20:\n    label = \"Cool\"\nelse:\n    label = \"Warm\"\nprint(label)",
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "Warm",
-            "es": "Warm"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "Cool",
@@ -339,6 +332,13 @@
             "en": "Freezing, Cool, and Warm",
             "es": "Freezing, Cool y Warm"
           }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "Warm",
+            "es": "Warm"
+          }
         }
       ],
       "answer": "a",
@@ -357,17 +357,17 @@
       "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[1])",
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "green",
-            "es": "green"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "red",
             "es": "red"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "green",
+            "es": "green"
           }
         },
         {
@@ -444,13 +444,6 @@
       "code": "for number in [1, 2, 3]:\n    print(number)",
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "1, 2, and 3 on separate lines",
-            "es": "1, 2 y 3 en líneas separadas"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "6",
@@ -470,6 +463,13 @@
             "en": "1 2 3 on one line",
             "es": "1 2 3 en una sola línea"
           }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "1, 2, and 3 on separate lines",
+            "es": "1, 2 y 3 en líneas separadas"
+          }
         }
       ],
       "answer": "a",
@@ -488,13 +488,6 @@
       "code": "total = 0\nfor number in [2, 4, 6]:\n    total = total + number\nprint(total)",
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "12",
-            "es": "12"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "246",
@@ -506,6 +499,13 @@
           "text": {
             "en": "6",
             "es": "6"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "12",
+            "es": "12"
           }
         },
         {
@@ -532,17 +532,17 @@
       "code": "count = 2\nwhile count > 0:\n    print(count)\n    count = count - 1",
       "options": [
         {
-          "id": "a",
-          "text": {
-            "en": "2 and 1 on separate lines",
-            "es": "2 y 1 en líneas separadas"
-          }
-        },
-        {
           "id": "b",
           "text": {
             "en": "2, 1, and 0 on separate lines",
             "es": "2, 1 y 0 en líneas separadas"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "2 and 1 on separate lines",
+            "es": "2 y 1 en líneas separadas"
           }
         },
         {

@@ -85,3 +85,15 @@ test("every lesson is covered by its module quiz", () => {
     }
   }
 });
+
+test("correct quiz answers are spread over the option positions", () => {
+  for (const quiz of loadCourse().quizzes) {
+    const counts = new Map<number, number>();
+    for (const { options, answer } of quiz.questions) {
+      const position = options.findIndex((option) => option.id === answer);
+      counts.set(position, (counts.get(position) ?? 0) + 1);
+    }
+    const most = Math.max(...counts.values());
+    expect(most / quiz.questions.length, `${quiz.id}: share of answers in the same position`).toBeLessThanOrEqual(0.4);
+  }
+});

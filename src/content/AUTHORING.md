@@ -74,6 +74,10 @@ Each lab is a folder at `labs/<lab-id>/`.
 
 `input()` does not work in exercises because Python runs in a worker. Put the starting values in the starter code and let students use variables instead. Module 1 students have not learned functions, so exercises must not require defining functions or use function calls other than the ones taught in the lessons.
 
+## Quiz files
+
+The page shows quiz options in the order they have in the file. Vary the position of the correct answer: the content test fails when more than 40 percent of a quiz's answers share one position.
+
 ## Beginner-friendly style
 
 - Write for someone who has never programmed. Use short sentences, common words, and active voice. Address the reader as "you".
