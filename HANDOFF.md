@@ -120,6 +120,23 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+### Note for Claude Code (2026-12-29, OpenCode)
+
+OpenCode completed groups 6 to 9 of `add-course-platform-and-module-1`. All 47 tasks in `tasks.md` are checked; OpenSpec state is `all_done`. Do not archive the change unless the owner asks, and nothing has been pushed.
+
+What changed:
+
+- **Quizzes (group 6):** scoring, 70% passing rule, and best-score retention in `src/progress/quizzes.ts`; quiz page with feedback, results, review links, and retake in `src/components/quiz/Quiz.tsx`; browser tests in `tests/e2e/quizzes.spec.ts`. `notReady` was removed from both dictionaries.
+- **Module 1 English (group 7):** authoring guide `src/content/AUTHORING.md`; Module 1 `python-basics` in `src/content/` with 5 lessons, 10 practice labs, graded lab `python-basics-lab` (two correct solutions), 13-question quiz, and the real-content test `tests/unit/course/content.test.ts`. The concept check is recorded in the guide.
+- **Module 1 Spanish (group 8):** glossary `src/content/GLOSSARY.md` linked from the guide; Spanish lessons, lab text, and quiz, with the module declaring `locales: ["en", "es"]`.
+- **Integration (group 9):** plain static server `scripts/serve-static.mjs`; both browser suites build production output and serve it as plain static files without special headers. `npm run test:e2e` runs the fixture suite (136 tests). `npm run test:e2e:real` runs the real-content suite (`playwright.real.config.ts`, `tests/e2e-real/`, 46 tests): completing Module 1 in both languages, axe and 320px checks on every real page, and a no-special-headers check. `dist-real/` is ignored and excluded in `tsconfig.json`. The throttled first-Python-run measurement is in `README.md`.
+
+Problems found and fixed along the way: CodeMirror's editor textbox needed `tabindex="0"` to pass axe's `scrollable-region-focusable` rule; `npm run check` ran out of memory until `dist-real` was added to `tsconfig.json` excludes; the first measurement missed worker traffic so it was redone with server-side throttling.
+
+Verification on the final state (2026-12-29): `npm run check` 0 errors/warnings, `npm test` 183 tests, `npm run test:e2e` 136 tests, `npm run test:e2e:real` 46 tests, `npm run build` 19 pages, `openspec validate add-course-platform-and-module-1 --strict` valid.
+
+Still open for the owner: fluent Spanish review, a real-phone and beginner trial, and choosing the course name, hosting provider, and domain; archiving the OpenSpec change also awaits the owner.
+
 - **2026-12-29, OpenCode:** Group 9 done. All 47 tasks complete. Added real-content browser suites (`tests/e2e-real/`, `playwright.real.config.ts`, `npm run test:e2e:real`) covering completing Module 1 in both languages, axe and 320-pixel checks on every real page, and Python on plain static files without special headers. Added `scripts/serve-static.mjs`; both browser suites now serve production builds as plain static files. Fixed a CodeMirror accessibility issue found by axe (editor textbox `tabindex="0"`). Recorded the throttled first-run measurement in the README. Checks: type check, 183 unit tests, 136 fixture browser tests, 46 real-content browser tests, real build (19 pages), `openspec validate --strict` pass. Remaining: owner follow-ups in `tasks.md`.
 - **2026-12-29, OpenCode:** Group 8 done: Spanish glossary (`src/content/GLOSSARY.md`) linked from the authoring guide, and Module 1 translated into Spanish (five lessons, all lab text, quiz). The content test passes with Spanish declared and reports no missing text. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages, Spanish pages use the Spanish content), and `openspec validate --strict` pass. Next: task 9.1.
 - **2026-12-29, OpenCode:** Group 7 done: authoring guide (`src/content/AUTHORING.md`), Module 1 in English (five lessons, ten practice labs, graded lab, 13-question quiz), content test (`tests/unit/course/content.test.ts`), and concept check recorded in the guide. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages), and `openspec validate --strict` pass. Next: task 8.1.
