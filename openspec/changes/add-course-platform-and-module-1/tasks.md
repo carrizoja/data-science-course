@@ -28,7 +28,7 @@
 
 ## 4. Python runtime
 
-- [ ] 4.1 Add the script that copies the pinned Pyodide core files into a versioned public folder, and verify a clean build includes them
+- [x] 4.1 Add the script that copies the pinned Pyodide core files into a versioned public folder, and verify a clean build includes them
 - [ ] 4.2 Implement the Python code that runs student code (new namespace, captured output, output limit, `input()` handling, error line), and verify tests run it with Pyodide in Node.js
 - [ ] 4.3 Implement the checks API with `output`, `variables`, `tree`, and `rerun`, and verify tests cover changed values, a missing variable, and code that fails
 - [ ] 4.4 Implement the worker and its client with load, run, check, stop, and retry, and verify browser tests in Chromium and WebKit cover a normal run, an endless loop, endless printing, and a failed download
