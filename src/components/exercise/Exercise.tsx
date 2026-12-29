@@ -1,0 +1,250 @@
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { ui, type Dictionary, type Locale } from "../../i18n";
+import { recordCheck, saveCode } from "../../progress/labs";
+import { progressStore, useProgress } from "../../progress/use-progress";
+import { python as sharedPython, type PythonClient } from "../../python/client";
+import { explainError } from "../../python/explain";
+import type { CheckReport, CheckResult, PythonError } from "../../python/runtime";
+import ConfirmDialog from "../progress/ConfirmDialog";
+import CodeEditor from "./CodeEditor";
+import { usePythonTask, type Action, type TaskResult } from "./usePythonTask";
+
+/** Text is already in the language of the content. */
+export type ExerciseData = {
+  id: string;
+  title: string;
+  starter: string;
+  solution: string;
+  checks: string;
+  hints: string[];
+  messages: Record<string, string>;
+};
+
+type Props = {
+  /** Language of the page. */
+  locale: Locale;
+  /** Language of the exercise, which is English when it has no translation. */
+  contentLocale: Locale;
+  data: ExerciseData;
+  python?: PythonClient;
+};
+
+export default function Exercise({ locale, contentLocale, data, python = sharedPython }: Props) {
+  const text = ui[locale];
+  const { progress, ready } = useProgress();
+  const lab = progress.labs[data.id];
+  const code = lab?.code ?? data.starter;
+  const { phase, busy, output, result, start } = usePythonTask(python, data.checks);
+  const [hintCount, setHintCount] = useState(0);
+  const [resetting, setResetting] = useState(false);
+  const helpId = useId();
+  // The editor needs a browser, so pages are built with plain starter code in its place.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const changeCode = (value: string) =>
+    progressStore.update((latest) => saveCode(latest, data.id, value, data.starter));
+
+  async function perform(action: Action) {
+    const finished = await start(action, code);
+    if (finished?.action !== "check" || finished.outcome.status !== "finished") return;
+    const passed = isPassed(finished);
+    progressStore.update((latest) => recordCheck(latest, data.id, passed, new Date().toISOString()));
+  }
+
+  const active = phase !== "idle";
+  const blocked = !ready || busy;
+  const outcome = result?.outcome;
+  const finished = outcome?.status === "finished" ? outcome.result : undefined;
+  const reports = result ? checkReports(result) : [];
+
+  return (
+    <div lang={locale} className="mt-4">
+      {mounted ? (
+        <CodeEditor
+          value={code}
+          onChange={changeCode}
+          label={`${text.codeEditor}: ${data.title}`}
+          describedBy={helpId}
+        />
+      ) : (
+        <pre className="code min-h-[10rem]" tabIndex={0} role="region" aria-label={`${text.starterCode}: ${data.title}`}>
+          <code>{data.starter}</code>
+        </pre>
+      )}
+      <p id={helpId} className="mt-2 text-base text-ink-soft">
+        {text.editorHelp}
+      </p>
+
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Control onClick={() => perform("run")} off={blocked} secondary>
+          {text.run}
+        </Control>
+        <Control onClick={() => perform("check")} off={blocked}>
+          {text.check}
+        </Control>
+        <Control onClick={() => python.stop()} off={!active} secondary>
+          {text.stop}
+        </Control>
+      </div>
+
+      <div role="status" className="mt-4 min-h-[1lh] font-bold">
+        {statusText(phase, result, output.text !== "", text)}
+      </div>
+      {outcome?.status === "load-failed" && (
+        <div className="mt-3">
+          <Control onClick={() => perform(result!.action)} off={blocked}>
+            {text.tryAgain}
+          </Control>
+        </div>
+      )}
+
+      {output.text && (
+        <div className="mt-3">
+          <p className="text-base">{text.sampleOutput}</p>
+          <pre
+            className="max-h-80 overflow-auto bg-ink px-5 py-3 font-mono text-base text-white"
+            tabIndex={0}
+            role="region"
+            aria-label={text.sampleOutput}
+          >
+            {output.text}
+          </pre>
+          {output.cut && <p className="mt-2">{text.outputCut}</p>}
+        </div>
+      )}
+      {finished?.error && <ErrorDetails error={finished.error} code={result!.code} text={text} />}
+      {reports.length > 0 && (
+        <ul role="list" className="mt-4 space-y-2">
+          {reports.map((report) => (
+            <Report key={report.id} report={report} message={data.messages[report.id]} lang={contentLocale} text={text} />
+          ))}
+        </ul>
+      )}
+      {lab?.passedAt && <p className="mt-4 font-bold">✓ {text.exercisePassed}</p>}
+
+      <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-4">
+        <Control onClick={() => setHintCount(hintCount + 1)} off={hintCount >= data.hints.length} secondary>
+          {hintCount < data.hints.length ? text.showHint(hintCount + 1, data.hints.length) : text.noMoreHints}
+        </Control>
+        <Control onClick={() => setResetting(true)} off={!ready || active || code === data.starter} secondary>
+          {text.resetCode}
+        </Control>
+      </div>
+      <ol lang={contentLocale} aria-live="polite" className="list-decimal ps-6">
+        {data.hints.slice(0, hintCount).map((hint) => (
+          <li key={hint} className="mt-3">
+            {hint}
+          </li>
+        ))}
+      </ol>
+      {lab?.attempted && (
+        <details className="mt-4">
+          <summary className="link cursor-pointer font-bold">{text.showSolution}</summary>
+          <p className="mt-2">{text.solutionNote}</p>
+          <pre className="code mt-2" tabIndex={0} role="region" aria-label={`${text.solution}: ${data.title}`}>
+            <code>{data.solution}</code>
+          </pre>
+        </details>
+      )}
+
+      {resetting && (
+        <ConfirmDialog
+          title={text.resetTitle}
+          message={text.resetText}
+          cancelLabel={text.cancel}
+          confirmLabel={text.resetConfirm}
+          onClose={(confirmed) => {
+            setResetting(false);
+            if (confirmed) changeCode(data.starter);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+type ControlProps = { onClick: () => void; off: boolean; secondary?: boolean; children: ReactNode };
+
+/** Uses `aria-disabled`, because a button that becomes `disabled` loses the keyboard focus. */
+function Control({ onClick, off, secondary = false, children }: ControlProps) {
+  return (
+    <button
+      type="button"
+      className={secondary ? "button button-secondary" : "button"}
+      aria-disabled={off}
+      onClick={() => {
+        if (!off) onClick();
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function ErrorDetails({ error, code, text }: { error: PythonError; code: string; text: Dictionary }) {
+  const explanation = explainError(error, text);
+  const line = error.line === null ? undefined : code.split("\n")[error.line - 1];
+  return (
+    <div className="mt-4 border-s-8 border-ink bg-mist px-5 py-4">
+      <p className="font-bold">{error.line === null ? text.error : text.errorOnLine(error.line)}</p>
+      {line !== undefined && (
+        <pre data-error-line className="mt-2 overflow-x-auto font-mono text-base" tabIndex={0} role="region" aria-label={text.errorOnLine(error.line!)}>
+          <code>{line}</code>
+        </pre>
+      )}
+      {error.type !== "InputNotSupported" && (
+        <p lang="en" className="mt-2 font-mono text-base">
+          {error.message ? `${error.type}: ${error.message}` : error.type}
+        </p>
+      )}
+      {explanation && <p className="mt-2">{explanation}</p>}
+    </div>
+  );
+}
+
+type ReportProps = { report: CheckReport; message: string | undefined; lang: Locale; text: Dictionary };
+
+function Report({ report, message, lang, text }: ReportProps) {
+  return (
+    <li className="flex gap-3">
+      <span aria-hidden="true" className="font-bold">
+        {report.passed ? "✓" : "✗"}
+      </span>
+      <div>
+        <span className="font-bold">{report.passed ? text.checkPassed : text.checkFailed}</span>{" "}
+        <span lang={lang}>{message}</span>
+        {report.problem?.type === "missing-variable" && <p>{text.missingVariable(report.problem.name)}</p>}
+      </div>
+    </li>
+  );
+}
+
+/** Empty after a run, and when the code failed before anything was checked. */
+function checkReports({ outcome }: TaskResult): CheckReport[] {
+  return outcome.status === "finished" && "checks" in outcome.result ? (outcome.result as CheckResult).checks : [];
+}
+
+function isPassed(result: TaskResult): boolean {
+  const reports = checkReports(result);
+  return reports.length > 0 && reports.every((report) => report.passed);
+}
+
+/** One short sentence, because screen readers announce it whenever it changes. */
+function statusText(phase: string, result: TaskResult | undefined, hasOutput: boolean, text: Dictionary): string {
+  if (phase === "loading") return text.loadingPython;
+  if (phase === "running") return text.running;
+  if (phase === "long") return text.runningLong;
+  if (!result) return "";
+  const { outcome } = result;
+  if (outcome.status === "stopped") return text.stopped;
+  if (outcome.status === "load-failed") return text.loadFailed;
+  if (outcome.status === "crashed") return text.crashed;
+  if (outcome.result.error) return text.finishedWithError;
+  if (result.action === "check") {
+    const reports = checkReports(result);
+    if (isPassed(result)) return text.allChecksPassed;
+    return text.checksPassed(reports.filter((report) => report.passed).length, reports.length);
+  }
+  return hasOutput ? text.finished : text.finishedWithoutOutput;
+}

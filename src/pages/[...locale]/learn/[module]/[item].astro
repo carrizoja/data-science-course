@@ -1,0 +1,107 @@
+---
+import { render } from "astro:content";
+import AdjacentLinks from "../../../../components/AdjacentLinks.astro";
+import Exercise from "../../../../components/Exercise.astro";
+import ExerciseWorkspace from "../../../../components/exercise/Exercise";
+import Quiz from "../../../../components/quiz/Quiz";
+import LessonCompletion from "../../../../components/progress/LessonCompletion";
+import {
+  contentLocale,
+  exerciseData,
+  findModule,
+  getCourse,
+  getLesson,
+  itemTitle,
+  quizData,
+} from "../../../../course/load";
+import { courseItems } from "../../../../course/order";
+import { localePages } from "../../../../i18n/pages";
+import { localePath, pick, ui } from "../../../../i18n";
+import Layout from "../../../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const items = courseItems((await getCourse()).modules);
+  return localePages.flatMap(({ params, props }) =>
+    items.map((item) => ({
+      params: { ...params, module: item.moduleId, item: item.path.split("/").at(-2)! },
+      props: { ...props, item },
+    })),
+  );
+}
+
+const { locale, item } = Astro.props;
+const text = ui[locale];
+const course = await getCourse();
+const module = findModule(course, item.moduleId);
+const lang = contentLocale(module, locale);
+Astro.locals.contentLocale = lang;
+const contentLang = lang === locale ? undefined : lang;
+
+const title = await itemTitle(course, item, locale);
+const lesson = item.kind === "lesson" ? await getLesson(item, lang) : undefined;
+const Content = lesson && (await render(lesson)).Content;
+const lab = item.kind === "lab" ? course.labs.find((entry) => entry.id === item.id) : undefined;
+const labData = lab && (await exerciseData(lab, lang));
+const quiz = item.kind === "quiz" ? course.quizzes.find((entry) => entry.id === item.moduleId) : undefined;
+const quizContent = quiz && (await quizData(quiz, lang));
+const description = lesson?.data.description ?? pick(module.summary, lang);
+---
+
+<Layout locale={locale} path={item.path} title={title.text} description={description}>
+  <article class="mx-auto max-w-[46rem] px-5 py-10">
+    {contentLang && <p class="mb-8 bg-marigold px-4 py-3">{text.notTranslated}</p>}
+    <header>
+      <p class="text-base">
+        <a href={localePath(locale, "/course/")} class="link" lang={contentLang}>{pick(module.title, lang)}</a>
+      </p>
+      <h1 class="mt-2 text-title" lang={title.lang === locale ? undefined : title.lang}>{title.text}</h1>
+      <p class="mt-3 text-base text-ink-soft">
+        {item.kind === "lab" && `${text.gradedLab}, `}{text.minutes(item.minutes)}
+      </p>
+    </header>
+
+    {
+      lesson && Content && (
+        <>
+          <section class="my-8 bg-mist px-5 py-4">
+            <h2 class="text-lg">{text.goalsTitle}</h2>
+            <ul class="mt-2 list-disc ps-5" lang={contentLang}>
+              {lesson.data.goals.map((goal) => (
+                <li>{goal}</li>
+              ))}
+            </ul>
+          </section>
+          <div class="lesson-text" lang={contentLang}>
+            <Content components={{ Exercise }} />
+          </div>
+          <LessonCompletion client:load locale={locale} moduleId={item.moduleId} lessonId={item.id} />
+        </>
+      )
+    }
+    {
+      lab && labData && (
+        <>
+          <p class="mt-8" lang={contentLang}>
+            {pick(lab.instructions, lang)}
+          </p>
+          <noscript>
+            <p class="mt-4 font-bold">{text.exerciseNeedsScript}</p>
+          </noscript>
+          <ExerciseWorkspace client:load locale={locale} contentLocale={lang} data={labData} />
+        </>
+      )
+    }
+    {
+      item.kind === "quiz" && (
+        <>
+          <noscript>
+            <p class="mt-8 font-bold">{text.quizNeedsScript}</p>
+          </noscript>
+          {quizContent && <Quiz client:load locale={locale} contentLocale={lang} data={quizContent} />}
+        </>
+      )
+    }
+
+    <AdjacentLinks course={course} item={item} locale={locale} />
+  </article>
+</Layout>

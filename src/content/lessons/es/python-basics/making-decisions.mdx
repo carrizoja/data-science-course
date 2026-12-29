@@ -1,0 +1,123 @@
+---
+title: Tomar decisiones
+description: Compara valores y ejecuta código diferente con if, elif y else.
+goals:
+  - Comparar valores y entender True y False.
+  - Ejecutar código solo cuando una condición es verdadera.
+  - Elegir entre varias opciones con if, elif y else.
+---
+
+A menudo los programas necesitan decidir qué hacer. En esta lección comparas valores y usas esas comparaciones para ejecutar líneas de código diferentes.
+
+## True y False
+
+Una comparación es una pregunta con respuesta sí o no. En Python las respuestas son `True` y `False`:
+
+```python
+print(5 > 3)
+print(5 < 3)
+```
+
+```text
+True
+False
+```
+
+Usa dos signos iguales `==` para comprobar si dos valores son iguales. Un solo signo igual `=` guarda un valor en una variable; dos signos iguales comparan valores:
+
+```python
+score = 10
+print(score == 10)
+print(score == 7)
+```
+
+```text
+True
+False
+```
+
+Estas comparaciones funcionan con números y cadenas:
+
+| Comparación | Significado |
+|---|---|
+| `==` | igual a |
+| `!=` | no es igual a |
+| `<` | menor que |
+| `>` | mayor que |
+| `<=` | menor o igual que |
+| `>=` | mayor o igual que |
+
+## Ejecutar código con if
+
+Una instrucción `if` ejecuta las líneas con sangría que están debajo solo cuando la condición es verdadera:
+
+```python
+score = 75
+if score >= 60:
+    print("You pass")
+```
+
+```text
+You pass
+```
+
+La línea con sangría pertenece al `if`. Python sabe que el bloque terminó cuando una línea vuelve a la misma sangría que el `if`. Usa cuatro espacios para cada nivel de sangría.
+
+Si la condición es falsa, Python se salta el bloque con sangría:
+
+```python
+score = 45
+if score >= 60:
+    print("You pass")
+```
+
+Este programa no muestra nada.
+
+## Elegir entre dos caminos con else
+
+Usa `else:` para ejecutar otro bloque cuando la condición es falsa:
+
+```python
+score = 45
+if score >= 60:
+    print("You pass")
+else:
+    print("Try again")
+```
+
+```text
+Try again
+```
+
+Se ejecuta exactamente uno de los dos bloques.
+
+## Elegir entre varias opciones con elif
+
+Usa `elif` para comprobar otra condición cuando las anteriores fueron falsas. Python comprueba las condiciones de arriba abajo y ejecuta el primer bloque cuya condición sea verdadera:
+
+```python
+temperature = 15
+if temperature < 0:
+    label = "Freezing"
+elif temperature < 20:
+    label = "Cool"
+else:
+    label = "Warm"
+print(label)
+```
+
+```text
+Cool
+```
+
+Cuando `temperature` es `-5`, la primera condición es verdadera y Python ejecuta solo ese bloque. Cuando es `25`, las dos primeras condiciones son falsas, así que Python ejecuta el bloque `else`. Para `0`, la primera condición es falsa y la segunda es verdadera, así que el resultado es `Cool`.
+
+Fíjate en la comparación en el límite: `< 20` es verdadera para `19` y falsa para `20`, mientras que `>= 60` incluye `60`.
+
+## Práctica
+
+Usa `if` y `else` para decidir un mensaje según la puntuación, y después usa `elif` para describir una temperatura.
+
+<Exercise id="grade-practice" />
+
+<Exercise id="temperature-practice" />

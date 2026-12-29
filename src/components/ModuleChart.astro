@@ -1,0 +1,40 @@
+---
+import { itemTitle, type Course } from "../course/load";
+import { moduleItems } from "../course/order";
+import type { CourseModule } from "../course/validate";
+import CompletionMark from "./progress/CompletionMark";
+import { localePath, ui, type Locale } from "../i18n";
+
+interface Props {
+  course: Course;
+  module: CourseModule;
+  locale: Locale;
+}
+
+/** The parts of a module as a bar chart. The length of each bar is the time the part takes. */
+const { course, module, locale } = Astro.props;
+const text = ui[locale];
+const items = await Promise.all(
+  moduleItems(module).map(async (item) => ({ ...item, title: await itemTitle(course, item, locale) })),
+);
+// All modules share one scale, so their bars can be compared.
+const longest = Math.max(...course.modules.flatMap(moduleItems).map((item) => item.minutes));
+---
+
+<ol role="list" class="space-y-1">
+  {
+    items.map((item) => (
+      <li class="relative grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_6.5rem_7.5rem]">
+        <a href={localePath(locale, item.path)} class="link after:absolute after:inset-0">
+          {item.kind === "lab" && `${text.gradedLab}: `}
+          <span lang={item.title.lang === locale ? undefined : item.title.lang}>{item.title.text}</span>
+        </a>
+        <span class="text-end text-base text-ink-soft tabular-nums sm:order-last">{text.minutes(item.minutes)}</span>
+        <span aria-hidden="true" class="block h-5">
+          <span class="block h-full bg-petrol" style={`width: ${(item.minutes / longest) * 100}%`} />
+        </span>
+        <CompletionMark client:load locale={locale} item={{ kind: item.kind, moduleId: item.moduleId, id: item.id }} />
+      </li>
+    ))
+  }
+</ol>

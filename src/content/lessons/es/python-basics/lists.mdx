@@ -1,0 +1,104 @@
+---
+title: Listas
+description: Guarda varios valores en una lista, lee elementos por su posición y añade elementos nuevos.
+goals:
+  - Guardar varios valores en una lista.
+  - Leer elementos según su posición.
+  - Cambiar un elemento y añadir elementos al final de una lista.
+---
+
+Una lista guarda varios valores juntos, en orden. Las listas permiten que un programa trabaje con un grupo de valores bajo un mismo nombre.
+
+## Crear una lista
+
+Escribe los valores entre corchetes `[` y `]`, separados por comas:
+
+```python
+colors = ["red", "green", "blue"]
+numbers = [4, 7, 2]
+```
+
+Una lista puede contener cadenas, números o una mezcla de ambos. Cuando puedas, usa un solo tipo de valor.
+
+## Leer elementos según su posición
+
+Cada elemento de una lista tiene una posición llamada **índice**. El primer elemento tiene índice `0`:
+
+```python
+colors = ["red", "green", "blue"]
+print(colors[0])
+print(colors[1])
+print(colors[2])
+```
+
+```text
+red
+green
+blue
+```
+
+El índice va entre corchetes después del nombre de la lista. Los índices empiezan en `0`, no en `1`, así que el último elemento tiene índice `2` en una lista de tres elementos.
+
+Usa `-1` para leer el último elemento sin contar:
+
+```python
+colors = ["red", "green", "blue"]
+print(colors[-1])
+```
+
+```text
+blue
+```
+
+`-2` da el elemento anterior al último, y así sucesivamente.
+
+La función `len()` devuelve cuántos elementos tiene una lista:
+
+```python
+colors = ["red", "green", "blue"]
+print(len(colors))
+```
+
+```text
+3
+```
+
+Como el primer índice es `0`, el último índice de una lista siempre es el número de elementos menos 1.
+
+## Cambiar un elemento
+
+Asigna un valor nuevo a una posición para reemplazar el elemento que está allí:
+
+```python
+numbers = [1, 2, 3]
+numbers[0] = 10
+print(numbers)
+```
+
+```text
+[10, 2, 3]
+```
+
+## Añadir un elemento al final
+
+Usa `append()` en una lista para añadir un elemento nuevo al final:
+
+```python
+colors = ["red", "green"]
+colors.append("blue")
+print(colors)
+```
+
+```text
+['red', 'green', 'blue']
+```
+
+`append()` modifica la lista directamente. No hace falta asignar el resultado de nuevo a la lista; escribe la instrucción en una línea por sí sola.
+
+## Práctica
+
+Lee elementos de una lista con índices y `len()`, y después añade elementos con `append()`.
+
+<Exercise id="list-index-practice" />
+
+<Exercise id="list-append-practice" />

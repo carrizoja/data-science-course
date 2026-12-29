@@ -1,0 +1,123 @@
+---
+title: Making Decisions
+description: Compare values and run different code with if, elif, and else.
+goals:
+  - Compare values and understand True and False.
+  - Run code only when a condition is true.
+  - Choose between several paths with if, elif, and else.
+---
+
+Programs often need to choose what to do. In this lesson you compare values and use those comparisons to run different lines of code.
+
+## True and False
+
+A comparison is a question with a yes or no answer. In Python the answers are `True` and `False`:
+
+```python
+print(5 > 3)
+print(5 < 3)
+```
+
+```text
+True
+False
+```
+
+Use two equals signs `==` to check whether two values are the same. One equals sign `=` stores a value in a variable; two equals signs compare values:
+
+```python
+score = 10
+print(score == 10)
+print(score == 7)
+```
+
+```text
+True
+False
+```
+
+These comparisons work with numbers and strings:
+
+| Comparison | Meaning |
+|---|---|
+| `==` | equal to |
+| `!=` | not equal to |
+| `<` | less than |
+| `>` | greater than |
+| `<=` | less than or equal to |
+| `>=` | greater than or equal to |
+
+## Run code with if
+
+An `if` statement runs the indented lines below it only when the condition is true:
+
+```python
+score = 75
+if score >= 60:
+    print("You pass")
+```
+
+```text
+You pass
+```
+
+The indented line belongs to the `if`. Python knows the block is finished when a line goes back to the same indentation as the `if`. Use four spaces for each level of indentation.
+
+If the condition is false, Python skips the indented block:
+
+```python
+score = 45
+if score >= 60:
+    print("You pass")
+```
+
+This program prints nothing.
+
+## Choose between two paths with else
+
+Add `else:` to run another block when the condition is false:
+
+```python
+score = 45
+if score >= 60:
+    print("You pass")
+else:
+    print("Try again")
+```
+
+```text
+Try again
+```
+
+Exactly one of the two blocks runs.
+
+## Choose among several paths with elif
+
+Use `elif` to check another condition when the earlier ones were false. Python checks the conditions from top to bottom and runs the first block whose condition is true:
+
+```python
+temperature = 15
+if temperature < 0:
+    label = "Freezing"
+elif temperature < 20:
+    label = "Cool"
+else:
+    label = "Warm"
+print(label)
+```
+
+```text
+Cool
+```
+
+When `temperature` is `-5`, the first condition is true and Python runs only that block. When it is `25`, the first two conditions are false, so Python runs the `else` block. For `0`, the first condition is false and the second is true, so the label is `Cool`.
+
+Pay attention to the comparison at the boundary: `< 20` is true for `19` and false for `20`, while `>= 60` includes `60`.
+
+## Practice
+
+Use `if` and `else` to decide a grade message, then use `elif` to describe a temperature.
+
+<Exercise id="grade-practice" />
+
+<Exercise id="temperature-practice" />

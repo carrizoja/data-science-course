@@ -58,7 +58,9 @@ src/content/
     └── checks.py
 ```
 
-Astro content collections validate the structured files with schemas. Lessons embed exercises by ID, so both languages use the same starter code and checks. IDs never change once published, because saved progress refers to them.
+Astro content collections validate the structured files with schemas. Lessons embed exercises by ID, so both languages use the same starter code and checks. IDs never change once published, because saved progress refers to them. Durations live in the module file, so both languages always show the same time.
+
+Rules that span several files (complete translations, existing exercises, quiz coverage) are checked by `validateCourse`, which stops the build when it finds a problem. The content folder can be replaced with the `CONTENT_ROOT` variable. Browser tests use this to build a small fixture course that does not change when real lessons do.
 
 Lab and quiz text for both languages lives in one file, which makes a missing translation easy to detect. Lesson prose is separate per language because long text is easier to edit that way.
 
@@ -100,7 +102,7 @@ Both execute student code in a new namespace with captured output. `input()` is 
 - `tree`: the parsed code, only for exercises that require a specific technique
 - `rerun(**values)`: runs the code again with different starting values for named top-level variables
 
-`rerun` is how decision and loop exercises reject hard-coded answers. Module 1 students have not learned functions, so the checks cannot call their code directly. It replaces the first top-level assignment of each named variable. If that assignment is missing, the check fails with a message asking the student to keep the variable.
+`rerun` is how decision and loop exercises reject hard-coded answers. Module 1 students have not learned functions, so the checks cannot call their code directly. It sets each named variable right after its first top-level assignment, which also covers assignments such as `a, b = 1, 2`. If that assignment is missing, the check fails with a message asking the student to keep the variable.
 
 Checks return a result and a message ID, never display text. The page looks up the message in its language.
 

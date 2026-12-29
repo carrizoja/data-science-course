@@ -1,0 +1,104 @@
+---
+title: Lists
+description: Store several values in a list, read items by position, and add new items.
+goals:
+  - Store several values in a list.
+  - Read items by their position.
+  - Change an item and add items to the end of a list.
+---
+
+A list stores several values together, in order. Lists let a program work with a group of values under one name.
+
+## Create a list
+
+Write the values between square brackets `[` and `]`, separated by commas:
+
+```python
+colors = ["red", "green", "blue"]
+numbers = [4, 7, 2]
+```
+
+A list can hold strings, numbers, or a mix of both. Keep it to one kind of value when you can.
+
+## Read items by position
+
+Each item in a list has a position, called its **index**. The first item has index `0`:
+
+```python
+colors = ["red", "green", "blue"]
+print(colors[0])
+print(colors[1])
+print(colors[2])
+```
+
+```text
+red
+green
+blue
+```
+
+The index goes inside square brackets after the list name. Indexing starts at `0`, not `1`, so the last item has index `2` in a list of three items.
+
+Use `-1` to read the last item without counting:
+
+```python
+colors = ["red", "green", "blue"]
+print(colors[-1])
+```
+
+```text
+blue
+```
+
+`-2` gives the item before the last one, and so on.
+
+The `len()` function returns how many items a list has:
+
+```python
+colors = ["red", "green", "blue"]
+print(len(colors))
+```
+
+```text
+3
+```
+
+Since the first index is `0`, the last index of a list is always `len(list) - 1`.
+
+## Change an item
+
+Assign a new value to a position to replace the item there:
+
+```python
+numbers = [1, 2, 3]
+numbers[0] = 10
+print(numbers)
+```
+
+```text
+[10, 2, 3]
+```
+
+## Add an item to the end
+
+Call `append()` on a list to add a new item at the end:
+
+```python
+colors = ["red", "green"]
+colors.append("blue")
+print(colors)
+```
+
+```text
+['red', 'green', 'blue']
+```
+
+`append()` changes the list directly. You do not need to assign its result back to the list; write the call on a line by itself.
+
+## Practice
+
+Read items from a list with indexing and `len()`, then add items with `append()`.
+
+<Exercise id="list-index-practice" />
+
+<Exercise id="list-append-practice" />

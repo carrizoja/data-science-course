@@ -1,0 +1,25 @@
+{
+  "order": 2,
+  "locales": [
+    "en"
+  ],
+  "title": {
+    "en": "English only"
+  },
+  "summary": {
+    "en": "A test module without Spanish."
+  },
+  "lessons": [
+    {
+      "id": "alone",
+      "minutes": 12
+    }
+  ],
+  "gradedLab": {
+    "id": "english-only-lab",
+    "minutes": 20
+  },
+  "quiz": {
+    "minutes": 8
+  }
+}

@@ -1,0 +1,4 @@
+price = 3
+quantity = 4
+total = 12
+print(total)

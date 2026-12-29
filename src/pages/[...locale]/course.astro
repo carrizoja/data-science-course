@@ -1,0 +1,60 @@
+---
+import ModuleChart from "../../components/ModuleChart.astro";
+import ContinueLink from "../../components/progress/ContinueLink";
+import ModuleStatus from "../../components/progress/ModuleStatus";
+import ProgressTools from "../../components/progress/ProgressTools";
+import { contentLocale, courseLinks, getCourse } from "../../course/load";
+import { localePages } from "../../i18n/pages";
+import { pick, ui } from "../../i18n";
+import Layout from "../../layouts/Layout.astro";
+
+export const getStaticPaths = () => localePages;
+
+const { locale } = Astro.props;
+const text = ui[locale];
+const course = await getCourse();
+const links = await courseLinks(course, locale);
+---
+
+<Layout locale={locale} path="/course/" title={text.courseOutline} description={text.outlineIntro}>
+  <div class="mx-auto max-w-6xl px-5 py-12">
+    <h1 class="text-title">{text.courseOutline}</h1>
+    <p class="mt-4">{course.modules.length > 0 ? text.outlineIntro : text.noModules}</p>
+    {
+      links.length > 0 && (
+        <div class="mt-6">
+          <ContinueLink client:load locale={locale} items={links} />
+        </div>
+      )
+    }
+    {
+      course.modules.map((module) => {
+        const lang = contentLocale(module, locale);
+        return (
+          <section class="mt-12" data-module={module.id}>
+            <div lang={lang === locale ? undefined : lang}>
+              <h2 class="text-2xl">{pick(module.title, lang)}</h2>
+              <p class="mt-2 max-w-[42rem]">{pick(module.summary, lang)}</p>
+            </div>
+            {lang !== locale && <p class="mt-2 text-ink-soft">{text.notTranslated}</p>}
+            <ModuleStatus
+              client:load
+              locale={locale}
+              items={links
+                .filter((link) => link.moduleId === module.id)
+                .map(({ kind, moduleId, id }) => ({ kind, moduleId, id }))}
+            />
+            <div class="mt-4">
+              <ModuleChart course={course} module={module} locale={locale} />
+            </div>
+          </section>
+        );
+      })
+    }
+    <section id="progress" class="mt-16 border-t border-line pt-8">
+      <h2 class="text-2xl">{text.progressTitle}</h2>
+      <p class="mt-2 max-w-[42rem]">{text.progressText}</p>
+      <ProgressTools client:load locale={locale} />
+    </section>
+  </div>
+</Layout>

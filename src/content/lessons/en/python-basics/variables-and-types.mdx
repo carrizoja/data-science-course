@@ -1,0 +1,179 @@
+---
+title: Variables and Types
+description: Store values in variables, work with numbers and text, and convert between types.
+goals:
+  - Store values in variables and change them.
+  - Work with whole numbers, decimal numbers, and text.
+  - Convert values from one type to another.
+---
+
+A program becomes useful when it can remember values and work with them. In this lesson you store values in variables, do arithmetic, work with text, and change values from one type to another.
+
+## Variables
+
+A variable is a name that stores a value. Write the name, an equals sign, and the value:
+
+```python
+age = 14
+name = "Ada"
+```
+
+Now the name `age` means `14`, and `name` means `"Ada"`. You can use them anywhere you could use the value:
+
+```python
+age = 14
+print(age)
+print(age + 1)
+```
+
+```text
+14
+15
+```
+
+The single equals sign `=` stores the value on the right in the variable on the left.
+
+A variable can hold a different value later. Python uses the newest value:
+
+```python
+score = 5
+score = 8
+print(score)
+```
+
+```text
+8
+```
+
+Choose clear names in lowercase letters, with underscores between words: `first_name`, `total_price`, `high_score`. Names can contain letters, digits, and underscores, and they are case sensitive: `Score` and `score` are different variables.
+
+## Numbers
+
+Python has two common number types:
+
+- An **integer** is a whole number, such as `3`, `0`, or `-7`.
+- A **float** is a number with a decimal point, such as `2.5` or `0.75`.
+
+Use `+` to add, `-` to subtract, `*` to multiply, and `/` to divide:
+
+```python
+price = 3
+quantity = 4
+total = price * quantity
+print(total)
+```
+
+```text
+12
+```
+
+Division always gives a float, even when the answer is a whole number:
+
+```python
+result = 10 / 5
+print(result)
+```
+
+```text
+2.0
+```
+
+Operations inside parentheses happen first:
+
+```python
+print((2 + 3) * 4)
+```
+
+```text
+20
+```
+
+## Text and strings
+
+Text is called a **string**. Strings are written between quotes, and you can join them with `+`:
+
+```python
+first = "Data"
+second = "science"
+phrase = first + " " + second
+print(phrase)
+```
+
+```text
+Data science
+```
+
+The `" "` in the middle is a string that contains one space.
+
+You cannot add a string and a number directly. Python does not know whether to treat the number as text or the text as a number:
+
+```python
+print("Number: " + 5)
+```
+
+This gives a `TypeError`. Convert one of the values first.
+
+## Types and conversions
+
+Every value has a type. The `type()` function tells you the type of a value:
+
+```python
+print(type(5))
+print(type(2.5))
+print(type("5"))
+```
+
+```text
+<class 'int'>
+<class 'float'>
+<class 'str'>
+```
+
+You can convert a value with `str()`, `int()`, and `float()`:
+
+```python
+age_text = "14"
+age = int(age_text)
+print(age + 1)
+```
+
+```text
+15
+```
+
+```python
+print("Age: " + str(14))
+```
+
+```text
+Age: 14
+```
+
+```python
+print(float("2.5") + 0.5)
+```
+
+```text
+3.0
+```
+
+`int("14")` turns the text `"14"` into the integer `14`. `str(14)` turns the number `14` into the text `"14"`. `float("2.5")` turns the text `"2.5"` into the float `2.5`.
+
+When you print several values, separate them with commas. Python puts a space between them:
+
+```python
+total = 12
+print("Total:", total)
+```
+
+```text
+Total: 12
+```
+
+## Practice
+
+Use variables to calculate a total, then convert text to a number.
+
+<Exercise id="variables-practice" />
+
+<Exercise id="conversions-practice" />

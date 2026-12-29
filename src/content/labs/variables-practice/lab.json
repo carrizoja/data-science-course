@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Calculate a total",
+    "es": "Calcular un total"
+  },
+  "instructions": {
+    "en": "Keep the lines that set price and quantity. Store price * quantity in total, then print total.",
+    "es": "price y quantity ya tienen un valor asignado. Guarda price * quantity en total y después muestra total."
+  },
+  "hints": [
+    {
+      "en": "Use * to multiply.",
+      "es": "Usa * para multiplicar."
+    },
+    {
+      "en": "Write total = price * quantity, then print(total).",
+      "es": "Escribe total = price * quantity y después print(total)."
+    }
+  ],
+  "messages": {
+    "prints-total": {
+      "en": "Store the result in total and print it. It should be 12.",
+      "es": "Guarda el resultado en total y muéstralo. Debe ser 12."
+    },
+    "works-with-other-values": {
+      "en": "Calculate total from price and quantity and print total, instead of writing a fixed number.",
+      "es": "Calcula total a partir de price y quantity y muestra total, en lugar de escribir un número fijo."
+    }
+  }
+}

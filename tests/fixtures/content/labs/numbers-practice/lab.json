@@ -1,0 +1,23 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Work with numbers",
+    "es": "Work with numbers (es)"
+  },
+  "instructions": {
+    "en": "Print the word Hello.",
+    "es": "Muestra la palabra Hello."
+  },
+  "hints": [
+    {
+      "en": "Use print.",
+      "es": "Usa print."
+    }
+  ],
+  "messages": {
+    "prints-hello": {
+      "en": "Print Hello.",
+      "es": "Muestra Hello."
+    }
+  }
+}

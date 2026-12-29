@@ -1,0 +1,71 @@
+# Data Science from Scratch
+
+A bilingual (English and Spanish) data science course for people who have never programmed. Students write and run Python in the browser, with nothing to install. The name is a working title.
+
+**Status:** early development. Module 1 (Python Basics) is available in English and Spanish.
+
+## Setup
+
+You need Node.js 22.23.4 or later. With [nvm](https://github.com/nvm-sh/nvm):
+
+```bash
+nvm install
+npm install
+npx playwright install chromium webkit
+```
+
+On Linux, the test browsers may also need system libraries. If Playwright reports missing dependencies, run:
+
+```bash
+sudo npx playwright install-deps chromium webkit
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server at `http://localhost:4321` |
+| `npm run check` | Checks types in Astro and TypeScript files |
+| `npm test` | Runs unit tests |
+| `npm run test:e2e` | Builds the fixture course and runs browser tests in Chromium and WebKit |
+| `npm run test:e2e:real` | Builds the real course and runs the real-content browser tests in Chromium and WebKit |
+| `npm run build` | Builds the static site into `dist/` |
+| `npm run preview` | Serves the built site locally |
+
+To see the small sample course used by browser tests, run `CONTENT_ROOT=tests/fixtures/content npm run dev`.
+
+Before publishing, set `SITE_URL` to the public address when you build, for example `SITE_URL=https://example.com npm run build`. Links between languages need it.
+
+Both browser test commands build production output and serve it as plain static files with no special headers.
+
+GitHub runs the type check, the unit tests, the build, and both browser suites on every pull request and on every push to `main` (`.github/workflows/tests.yml`). When a browser test fails, its trace is attached to the run for 7 days.
+
+To run browser tests in one browser only, use `npm run test:e2e -- --project=chromium` (or `npm run test:e2e:real -- --project=chromium`).
+
+## First Python run
+
+Measured on 2026-12-29 with Playwright Chromium (cold cache) against the production build served as static files with gzip compression. Network conditions were 1.6 Mbit/s download, 750 kbit/s upload, and 150 ms latency (the Chrome DevTools Fast 3G preset), applied to all requests including the Python worker. The test opened the English lesson `/learn/python-basics/first-program/`, typed `print("Hello, world!")` in the first exercise, and pressed Run.
+
+- **Time to first output:** 36.7 s from opening the lesson page. Of this, 2.3 s was needed for the page, React, and the code editor to become interactive, and 34.4 s from pressing Run until the output appeared.
+- **Transfer size:** 6.7 MB compressed (14.3 MB before compression).
+  - Page and editor assets: 290 KB compressed (796 KB before compression), including 124 KB for the code editor JavaScript chunk.
+  - Python runtime files: 6.4 MB compressed (13.5 MB before compression).
+
+These are first-visit numbers. On later visits the browser cache serves the files without downloading them again.
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `src/course/` | Course content rules, teaching order, and loading |
+| `src/progress/` | Saved progress and completion rules |
+| `src/python/` | Running and checking student code in a web worker |
+| `src/i18n/` | Interface text in English and Spanish |
+| `src/pages/`, `src/layouts/`, `src/components/` | Pages and their parts |
+| `scripts/` | Copies the Python runtime into `public/pyodide/` before `dev` and `build`, and serves static builds for tests |
+| `tests/unit/` | Unit tests (Vitest) |
+| `tests/e2e/` | Browser tests (Playwright) |
+| `src/content/` | Course modules, lessons, labs, and quizzes. See `src/content/AUTHORING.md` before writing or translating content |
+| `tests/fixtures/content/` | Small sample course used by browser tests |
+| `openspec/` | Requirements, design, and task list |
+| `HANDOFF.md` | Guide for coding agents working on the project |

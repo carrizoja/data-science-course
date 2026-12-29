@@ -1,0 +1,19 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Practice alone"
+  },
+  "instructions": {
+    "en": "Print the word Hello."
+  },
+  "hints": [
+    {
+      "en": "Use print."
+    }
+  ],
+  "messages": {
+    "prints-hello": {
+      "en": "Print Hello."
+    }
+  }
+}

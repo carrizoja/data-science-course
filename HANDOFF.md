@@ -1,6 +1,6 @@
 # Handoff: Data Science Course
 
-You are a coding agent taking over this project. Planning is finished and implementation has not started. This file tells you what to build, where the details are, and which rules to follow.
+You are a coding agent taking over this project. The platform and Module 1 are complete, and the rest of the course content comes next. This file tells you what to build, where the details are, and which rules to follow.
 
 ## Goal
 
@@ -10,10 +10,22 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 
 ## Current state
 
-- The folder contains OpenSpec planning files and agent configuration. There is no application code.
-- It is a Git repository on `main` with the planning files committed. The remote `origin` is a private GitHub repository.
-- 1 of 47 tasks is done (1.2, Git setup).
+- The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
+- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build Module 1. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
+- Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
+- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
+- Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
+- It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
+- Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
+- Groups 1 to 9 are done: 47 of 47 tasks. All tracked work is complete; the owner follow-ups remain under "Workflow follow-up" in `tasks.md`.
+- The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
+
+## What is left
+
+All tasks in `tasks.md` are done. The remaining owner follow-ups are under "Workflow follow-up" there: a fluent Spanish speaker reviews Module 1, try it on a real phone and with someone who has never programmed, and choose the course name, hosting provider, and domain before publishing.
+
+Notes for each group are in `.github/copilot-instructions.md`. They apply to every tool.
 
 ## Read these first
 
@@ -42,9 +54,16 @@ Do not reopen these without asking the project owner:
 
 ## Known traps
 
-- **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The development machine had 22.22.1 when this was written.
+- **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The project uses 22.24.0 from `.nvmrc`. Run `nvm use` in the project folder before other commands.
 - **TypeScript:** stay on version 6. `@astrojs/check` 0.9.12 does not support version 7.
+- **Astro servers run in the background for agents.** Astro 7 detects coding agents and detaches `astro dev` and `astro preview`. Stop them with `npx astro dev stop` or `npx astro preview stop`, or add `--ignore-lock` to keep them in the foreground.
+- **Leftover preview servers:** stopping `npx astro preview` can leave its Node.js process running. If port 4321 is busy, find the process that owns it, for example with `ss -ltnp`.
+- **Slow first load in tests:** loading Python can take more than 5 seconds when browser tests run in parallel. `tests/e2e/exercises.spec.ts` waits up to 20 seconds.
+- **`npm audit fix --force`:** do not run it. It downgrades Astro to version 5. The reported issues are in Astro's build-time SVG tooling.
 - **Pyodide 314.0.8:** needs a module-type worker (`{ type: "module" }`).
+- **Pyodide load failures:** Pyodide never reports a failed download of its WebAssembly file, so `src/python/worker.ts` watches for it. Check that this still works when you update Pyodide.
+- **Static host settings:** the host must serve `.wasm` files as `application/wasm`, or Python does not load. Most do by default.
+- **Lab checks:** a check is a function in `checks.py` that takes `result` and returns `True` or `False`. `prints_hello` uses the message `prints-hello` in `lab.json`. Names that start with `_` are helpers. Every lab also needs another correct solution in `accepted/` and a wrong answer in `rejected/`. `tests/unit/labs/` runs them all.
 - **`input()`:** has no usable default inside a worker. The specs require a clear explanation instead.
 - **Module 1 students have not learned functions.** Exercises must not require them. Checks change starting values with `rerun`, as described in `design.md`, decision 6.
 - **Content IDs are permanent.** Saved progress refers to them, so do not rename them after publishing.
@@ -73,24 +92,9 @@ Library versions were checked in December 2026. Use current official documentati
 - Do not start on items listed as out of scope in `proposal.md`.
 - Report failed or skipped checks plainly. Do not mark a task as done if its verification did not run.
 
-## If more than one agent is working
-
-By default, **one agent works at a time**. The next agent continues from the first unchecked task and the notes at the end of this file.
-
-To work in parallel, first finish groups 1 and 2 with a single agent and commit them. Then give each agent its own Git branch and worktree:
-
-| Track | Task groups | Main area |
-|---|---|---|
-| A | 3, then 6 | Progress, then quizzes |
-| B | 4, then 5 | Python runtime, then exercises |
-| C | 7, then 8 | Module 1 content in English, then Spanish |
-
-- **Agree on the `ProgressStore` interface before splitting.** Task 5.4 needs track A's store, and so do quizzes.
-- **Track C depends on track B.** Lesson prose can start early, but exercises cannot be verified until tasks 4.2, 4.3, and 5.7 are done.
-- **Shared files:** interface dictionaries, content schemas, `package.json`, and `tasks.md` are likely to conflict. Keep edits small and merge often.
-- **Group 9** runs last, with one agent, after everything is merged.
-
 ## Starting each tool
+
+OpenCode and Copilot in the editor or terminal work on the local folder, so they see every commit. Copilot's cloud agent sees only what is on GitHub.
 
 Open the tool at the repository root and send this prompt:
 
@@ -100,8 +104,6 @@ Implement the OpenSpec change add-course-platform-and-module-1, starting
 from the first unchecked task in tasks.md. Follow the rules in HANDOFF.md.
 Before you stop, update tasks.md and the session notes in HANDOFF.md.
 ```
-
-For parallel work, add: `Work only on track <A, B, or C>.`
 
 OpenSpec workflow skills are in `.agents/skills/`. If your tool does not load them automatically, read `.agents/skills/openspec-apply-change/SKILL.md`. GitHub Copilot also has `.github/agents/openspec.agent.md`. Copilot's cloud agent works from the GitHub repository, so it only sees commits that have been pushed.
 
@@ -118,4 +120,36 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+### Note for Claude Code (2026-12-29, OpenCode)
+
+OpenCode completed groups 6 to 9 of `add-course-platform-and-module-1`. All 47 tasks in `tasks.md` are checked; OpenSpec state is `all_done`. Do not archive the change unless the owner asks, and nothing has been pushed.
+
+What changed:
+
+- **Quizzes (group 6):** scoring, 70% passing rule, and best-score retention in `src/progress/quizzes.ts`; quiz page with feedback, results, review links, and retake in `src/components/quiz/Quiz.tsx`; browser tests in `tests/e2e/quizzes.spec.ts`. `notReady` was removed from both dictionaries.
+- **Module 1 English (group 7):** authoring guide `src/content/AUTHORING.md`; Module 1 `python-basics` in `src/content/` with 5 lessons, 10 practice labs, graded lab `python-basics-lab` (two correct solutions), 13-question quiz, and the real-content test `tests/unit/course/content.test.ts`. The concept check is recorded in the guide.
+- **Module 1 Spanish (group 8):** glossary `src/content/GLOSSARY.md` linked from the guide; Spanish lessons, lab text, and quiz, with the module declaring `locales: ["en", "es"]`.
+- **Integration (group 9):** plain static server `scripts/serve-static.mjs`; both browser suites build production output and serve it as plain static files without special headers. `npm run test:e2e` runs the fixture suite (136 tests). `npm run test:e2e:real` runs the real-content suite (`playwright.real.config.ts`, `tests/e2e-real/`, 46 tests): completing Module 1 in both languages, axe and 320px checks on every real page, and a no-special-headers check. `dist-real/` is ignored and excluded in `tsconfig.json`. The throttled first-Python-run measurement is in `README.md`.
+
+Problems found and fixed along the way: CodeMirror's editor textbox needed `tabindex="0"` to pass axe's `scrollable-region-focusable` rule; `npm run check` ran out of memory until `dist-real` was added to `tsconfig.json` excludes; the first measurement missed worker traffic so it was redone with server-side throttling.
+
+Verification on the final state (2026-12-29): `npm run check` 0 errors/warnings, `npm test` 183 tests, `npm run test:e2e` 136 tests, `npm run test:e2e:real` 46 tests, `npm run build` 19 pages, `openspec validate add-course-platform-and-module-1 --strict` valid.
+
+Still open for the owner: fluent Spanish review, a real-phone and beginner trial, and choosing the course name, hosting provider, and domain; archiving the OpenSpec change also awaits the owner.
+
+- **2026-12-29, Claude Code:** The rest of the branch passed native review up to `5f2e6cf`. Fixed its findings, except that the README measurement still has no saved script: measure again on the real host. Remaining: owner follow-ups in `tasks.md`.
+- **2026-12-29, Claude Code:** Reviewed groups 6 to 9 and fixed five findings: quiz answers were always the first option, the question 2 explanation was wrong, question 5 was ambiguous, two labs accepted hard-coded output, and the quiz lost keyboard focus between questions and at the results. Added tests for answer positions, hard-coded output, and focus. Remaining: owner follow-ups in `tasks.md`.
+- **2026-12-29, OpenCode:** Group 9 done. All 47 tasks complete. Added real-content browser suites (`tests/e2e-real/`, `playwright.real.config.ts`, `npm run test:e2e:real`) covering completing Module 1 in both languages, axe and 320-pixel checks on every real page, and Python on plain static files without special headers. Added `scripts/serve-static.mjs`; both browser suites now serve production builds as plain static files. Fixed a CodeMirror accessibility issue found by axe (editor textbox `tabindex="0"`). Recorded the throttled first-run measurement in the README. Checks: type check, 183 unit tests, 136 fixture browser tests, 46 real-content browser tests, real build (19 pages), `openspec validate --strict` pass. Remaining: owner follow-ups in `tasks.md`.
+- **2026-12-29, OpenCode:** Group 8 done: Spanish glossary (`src/content/GLOSSARY.md`) linked from the authoring guide, and Module 1 translated into Spanish (five lessons, all lab text, quiz). The content test passes with Spanish declared and reports no missing text. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages, Spanish pages use the Spanish content), and `openspec validate --strict` pass. Next: task 9.1.
+- **2026-12-29, OpenCode:** Group 7 done: authoring guide (`src/content/AUTHORING.md`), Module 1 in English (five lessons, ten practice labs, graded lab, 13-question quiz), content test (`tests/unit/course/content.test.ts`), and concept check recorded in the guide. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages), and `openspec validate --strict` pass. Next: task 8.1.
+- **2026-12-29, OpenCode:** Group 6 done: quiz scoring, best score, and the quiz page. Type check, 170 unit tests, and 136 browser tests pass. Next: task 7.1.
+- **2026-12-29, Claude Code:** Updated this file so OpenCode or Copilot can continue. No code changes. Next: task 6.1.
+- **2026-12-29, Claude Code:** Fixed the findings from the review of groups 3 and 4. Group 5 done. Type check, 162 unit tests, and 128 browser tests pass. The code editor adds about 124 KB of compressed JavaScript to lesson pages, so include it when measuring in task 9.3. Next: task 6.1.
+- **2026-12-29, Claude Code:** Group 4 done. Loading, stopping, and restarting Python work in Chromium and WebKit without special headers. Type check, 115 unit tests, and 112 browser tests pass. Found and handled a Pyodide problem: a failed WebAssembly download was never reported. Next: task 5.1.
+- **2026-12-29, Claude Code:** Took over from Copilot. Group 3 done. Type check, 80 unit tests, and 92 browser tests (Chromium and WebKit) pass. Lab and quiz results already count toward completion, but nothing saves them until groups 5 and 6. The outline page loads about 97 KB of compressed JavaScript, mostly React. Next: task 4.1.
+- **2026-12-22, Claude Code:** Handed groups 3 to 9 to GitHub Copilot. No code changes. Next: task 3.1.
+- **2026-12-22, Claude Code:** Group 2 done. 43 unit tests and 60 browser tests (Chromium and WebKit, with axe and 320-pixel checks) pass. To see pages with content, run `CONTENT_ROOT=tests/fixtures/content npm run dev`. Next: group 3 or 4.
+- **2026-12-22, Claude Code:** Tasks 1.4 and 1.5 done. The system libraries are installed, and the browser test passes in Chromium and WebKit. Next: task 2.1.
+- **2026-12-22, Claude Code:** Task 1.3 done. Build, type check, unit test, and the Chromium browser test pass. The WebKit test fails to launch until `sudo npx playwright install-deps webkit` is run, so 1.4 and 1.5 stay open. Next: finish 1.4 and 1.5, then 2.1.
+- **2026-12-22, Claude Code:** Task 1.1 done: Node.js 22.24.0 installed, `.nvmrc` and `engines` added. `node -v` checked from a fresh shell. Next: task 1.3.
 - **2026-12-22, Claude Code:** Planning completed and validated. Task 1.2 done: Git initialized and planning files committed. No application code. Next: task 1.1.

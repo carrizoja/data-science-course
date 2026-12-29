@@ -1,0 +1,41 @@
+{
+  "order": 1,
+  "locales": ["en", "es"],
+  "title": {
+    "en": "Python Basics",
+    "es": "Conceptos básicos de Python"
+  },
+  "summary": {
+    "en": "Write your first programs, store values, make decisions, work with lists, and repeat steps with loops.",
+    "es": "Escribe tus primeros programas, guarda valores, toma decisiones, trabaja con listas y repite pasos con bucles."
+  },
+  "lessons": [
+    {
+      "id": "first-program",
+      "minutes": 20
+    },
+    {
+      "id": "variables-and-types",
+      "minutes": 30
+    },
+    {
+      "id": "making-decisions",
+      "minutes": 30
+    },
+    {
+      "id": "lists",
+      "minutes": 30
+    },
+    {
+      "id": "loops",
+      "minutes": 35
+    }
+  ],
+  "gradedLab": {
+    "id": "python-basics-lab",
+    "minutes": 40
+  },
+  "quiz": {
+    "minutes": 15
+  }
+}

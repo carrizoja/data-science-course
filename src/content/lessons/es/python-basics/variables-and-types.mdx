@@ -1,0 +1,179 @@
+---
+title: Variables y tipos
+description: Guarda valores en variables, trabaja con números y texto, y convierte valores de un tipo a otro.
+goals:
+  - Guardar valores en variables y cambiarlos.
+  - Trabajar con números enteros, números decimales y texto.
+  - Convertir valores de un tipo a otro.
+---
+
+Un programa es más útil cuando puede recordar valores y trabajar con ellos. En esta lección guardas valores en variables, haces operaciones aritméticas, trabajas con texto y cambias valores de un tipo a otro.
+
+## Variables
+
+Una variable es un nombre que guarda un valor. Escribe el nombre, un signo igual y el valor:
+
+```python
+age = 14
+name = "Ada"
+```
+
+Ahora el nombre `age` significa `14`, y `name` significa `"Ada"`. Puedes usarlos en cualquier lugar donde usarías el valor:
+
+```python
+age = 14
+print(age)
+print(age + 1)
+```
+
+```text
+14
+15
+```
+
+El signo igual simple `=` guarda el valor de la derecha en la variable de la izquierda.
+
+Una variable puede guardar otro valor más adelante. Python usa el valor más reciente:
+
+```python
+score = 5
+score = 8
+print(score)
+```
+
+```text
+8
+```
+
+Elige nombres claros en minúsculas, con guiones bajos entre palabras: `first_name`, `total_price`, `high_score`. Los nombres pueden contener letras, dígitos y guiones bajos, y distinguen mayúsculas de minúsculas: `Score` y `score` son variables distintas.
+
+## Números
+
+Python tiene dos tipos de números comunes:
+
+- Un **entero** es un número sin parte decimal, como `3`, `0` o `-7`.
+- Un **número decimal** (o **flotante**) tiene punto decimal, como `2.5` o `0.75`.
+
+Usa `+` para sumar, `-` para restar, `*` para multiplicar y `/` para dividir:
+
+```python
+price = 3
+quantity = 4
+total = price * quantity
+print(total)
+```
+
+```text
+12
+```
+
+La división siempre da un número decimal, aunque la respuesta sea un número entero:
+
+```python
+result = 10 / 5
+print(result)
+```
+
+```text
+2.0
+```
+
+Las operaciones dentro de paréntesis se hacen primero:
+
+```python
+print((2 + 3) * 4)
+```
+
+```text
+20
+```
+
+## Texto y cadenas
+
+El texto se llama **cadena**. Las cadenas se escriben entre comillas y puedes unirlas con `+`:
+
+```python
+first = "Data"
+second = "science"
+phrase = first + " " + second
+print(phrase)
+```
+
+```text
+Data science
+```
+
+El `" "` del medio es una cadena que contiene un espacio.
+
+No puedes sumar una cadena y un número directamente. Python no sabe si debe tratar el número como texto o el texto como número:
+
+```python
+print("Number: " + 5)
+```
+
+Esto da un `TypeError`. Convierte uno de los valores primero.
+
+## Tipos y conversiones
+
+Cada valor tiene un tipo. La función `type()` te dice el tipo de un valor:
+
+```python
+print(type(5))
+print(type(2.5))
+print(type("5"))
+```
+
+```text
+<class 'int'>
+<class 'float'>
+<class 'str'>
+```
+
+Puedes convertir un valor con `str()`, `int()` y `float()`:
+
+```python
+age_text = "14"
+age = int(age_text)
+print(age + 1)
+```
+
+```text
+15
+```
+
+```python
+print("Age: " + str(14))
+```
+
+```text
+Age: 14
+```
+
+```python
+print(float("2.5") + 0.5)
+```
+
+```text
+3.0
+```
+
+`int("14")` convierte el texto `"14"` en el entero `14`. `str(14)` convierte el número `14` en el texto `"14"`. `float("2.5")` convierte el texto `"2.5"` en el número decimal `2.5`.
+
+Cuando muestras varios valores, sepáralos con comas. Python pone un espacio entre ellos:
+
+```python
+total = 12
+print("Total:", total)
+```
+
+```text
+Total: 12
+```
+
+## Práctica
+
+Usa variables para calcular un total y después convierte una cadena en un número.
+
+<Exercise id="variables-practice" />
+
+<Exercise id="conversions-practice" />

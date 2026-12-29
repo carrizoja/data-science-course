@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Add to a list",
+    "es": "Añadir a una lista"
+  },
+  "instructions": {
+    "en": "tasks is set for you. Use append to add practice and then rest to the end of tasks. Print len(tasks).",
+    "es": "tasks ya tiene un valor asignado. Usa append para añadir practice y después rest al final de tasks. Muestra len(tasks)."
+  },
+  "hints": [
+    {
+      "en": "Call tasks.append(\"practice\") on a line by itself.",
+      "es": "Escribe tasks.append(\"practice\") en una línea por sí sola."
+    },
+    {
+      "en": "Then call tasks.append(\"rest\") and print(len(tasks)).",
+      "es": "Después escribe tasks.append(\"rest\") y muestra print(len(tasks))."
+    }
+  ],
+  "messages": {
+    "appends-both": {
+      "en": "tasks should end with practice and rest, and printing len(tasks) should show 3.",
+      "es": "tasks debe terminar con practice y rest, y al mostrar len(tasks) debe aparecer 3."
+    },
+    "works-with-other-lists": {
+      "en": "Use append on the existing list so other starting lists work too.",
+      "es": "Usa append sobre la lista existente para que también funcionen otras listas iniciales."
+    }
+  }
+}

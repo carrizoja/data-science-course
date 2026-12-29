@@ -1,0 +1,64 @@
+---
+import ModuleChart from "../../components/ModuleChart.astro";
+import ContinueLink from "../../components/progress/ContinueLink";
+import { courseLinks, getCourse } from "../../course/load";
+import { localePages } from "../../i18n/pages";
+import { ui } from "../../i18n";
+import Layout from "../../layouts/Layout.astro";
+
+export const getStaticPaths = () => localePages;
+
+const { locale } = Astro.props;
+const text = ui[locale];
+const course = await getCourse();
+const links = await courseLinks(course, locale);
+const firstModule = course.modules[0];
+const sample = `temperatures = [18, 25, 21]\nprint(max(temperatures))`;
+---
+
+<Layout locale={locale} path="/" description={text.homeIntro}>
+  <div class="bg-marigold">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[7fr_5fr] lg:gap-16 lg:py-24">
+      <div>
+        <h1 class="text-display">{text.homeTitle}</h1>
+        <p class="mt-6 max-w-[38rem] text-xl">{text.homeIntro}</p>
+        <div class="mt-8">
+          {
+            links.length > 0 ? (
+              <ContinueLink client:load locale={locale} items={links} />
+            ) : (
+              <strong>{text.noModules}</strong>
+            )
+          }
+        </div>
+      </div>
+      <figure class="min-w-0">
+        <pre class="code bg-white" tabindex="0" role="region" aria-label="Python"><code>{sample}</code></pre>
+        <div class="flex items-baseline gap-4 bg-ink px-5 py-3 text-white">
+          <span class="text-base">{text.sampleOutput}</span>
+          <output class="font-mono text-2xl font-bold">25</output>
+        </div>
+        <figcaption class="mt-3 text-base">{text.sampleCaption}</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl space-y-16 px-5 py-16">
+    <section class="max-w-[42rem]">
+      <h2 class="text-title">{text.learnTitle}</h2>
+      <p class="mt-4">{text.learnNow}</p>
+      <p class="mt-4">{text.learnLater}</p>
+    </section>
+    {
+      firstModule && (
+        <section>
+          <h2 class="text-title" lang={firstModule.locales.includes(locale) ? undefined : "en"}>
+            {firstModule.title[locale] ?? firstModule.title.en}
+          </h2>
+          <p class="mt-4 mb-6">{text.outlineIntro}</p>
+          <ModuleChart course={course} module={firstModule} locale={locale} />
+        </section>
+      )
+    }
+  </div>
+</Layout>

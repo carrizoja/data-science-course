@@ -1,0 +1,110 @@
+---
+title: Bucles
+description: Repite pasos con bucles for, suma valores y repite hasta que cambie una condición con while.
+goals:
+  - Repetir los mismos pasos para cada elemento de una lista.
+  - Contar con range().
+  - Sumar valores con un acumulador.
+  - Repetir pasos con un bucle while.
+---
+
+Los programas son buenos para hacer lo mismo muchas veces. Un bucle repite un bloque de código sin que tengas que escribirlo otra vez para cada elemento. En esta lección usas bucles `for` para recorrer listas o rangos de números, y bucles `while` para repetir hasta que algo cambie.
+
+## Repetir pasos con for
+
+Un bucle `for` ejecuta un bloque con sangría una vez por cada elemento de una lista:
+
+```python
+colors = ["red", "green", "blue"]
+for color in colors:
+    print(color)
+```
+
+```text
+red
+green
+blue
+```
+
+Cada vez que el bucle se ejecuta, la variable `color` contiene el siguiente elemento. Tú eliges su nombre; `item` o `number` suelen ser buenos nombres. Todo lo que tiene sangría debajo de la línea `for` forma parte del bucle, igual que el bloque debajo de un `if`.
+
+## Contar con range
+
+La función `range()` produce una serie de números. `range(1, 4)` da los números del `1` hasta el `4`, pero sin incluir el `4`:
+
+```python
+for number in range(1, 4):
+    print(number)
+```
+
+```text
+1
+2
+3
+```
+
+El primer número se incluye y el último no. `range(4)` da `0, 1, 2, 3`.
+
+## Sumar valores
+
+Una tarea común es sumar todos los elementos de una lista. Empieza una variable en `0` antes del bucle y suma cada elemento dentro del bucle:
+
+```python
+numbers = [4, 7, 2]
+total = 0
+for number in numbers:
+    total = total + number
+print(total)
+```
+
+```text
+13
+```
+
+Una variable que reúne un resultado paso a paso, como `total`, se llama **acumulador**. Cuando termina el bucle, `total` contiene la suma. Muestra el valor fuera del bucle, con la misma sangría que `for`.
+
+Puedes combinar un bucle con un `if` para contar algunos elementos. Añade un nivel más de sangría al bloque `if`:
+
+```python
+scores = [8, 5, 10]
+passed = 0
+for score in scores:
+    if score >= 6:
+        passed = passed + 1
+print(passed)
+```
+
+```text
+2
+```
+
+## Repetir con while
+
+Un bucle `while` repite un bloque mientras una condición sea verdadera. Comprueba la condición antes de cada pasada:
+
+```python
+count = 3
+while count > 0:
+    print(count)
+    count = count - 1
+print("Go!")
+```
+
+```text
+3
+2
+1
+Go!
+```
+
+Algo dentro del bucle debe cambiar la condición, como `count = count - 1`. Si la condición sigue siendo verdadera, el bucle nunca termina. Si eso ocurre mientras ejecutas código en este curso, pulsa Detener y corrige el código.
+
+Usa `for` cuando tengas una lista o un rango de elementos. Usa `while` cuando necesites repetir hasta que cambie una condición.
+
+## Práctica
+
+Suma una lista con un bucle y después escribe una cuenta atrás con `while`.
+
+<Exercise id="loop-total-practice" />
+
+<Exercise id="countdown-practice" />
