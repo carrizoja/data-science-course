@@ -45,11 +45,10 @@ export default function ProgressTools({ locale }: { locale: Locale }) {
     setPending(undefined);
     if (!confirmed || !pending) return;
     if (pending.action === "erase") {
-      progressStore.erase();
-      show({ message: text.erased });
+      show(progressStore.erase() ? { message: text.erased } : { error: text.eraseFailed });
     } else {
-      progressStore.import(pending.file);
-      show({ message: text.imported });
+      const result = progressStore.import(pending.file);
+      show(result.ok && result.saved ? { message: text.imported } : { error: text.importNotSaved });
     }
   }
 

@@ -3,6 +3,7 @@ export class FakeBrowser {
   readonly entries = new Map<string, string>();
   failWrites = false;
   failReads = false;
+  failRemovals = false;
   private tabs: EventTarget[] = [];
 
   /** Options for a store in a new tab. Other tabs hear about its changes. */
@@ -34,6 +35,7 @@ export class FakeBrowser {
         announce(key);
       },
       removeItem: (key) => {
+        guard(this.failRemovals);
         if (entries.delete(key)) announce(key);
       },
     };

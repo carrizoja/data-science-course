@@ -9,7 +9,7 @@ export const progressStore = createProgressStore({
 });
 
 /** Pages are built without progress, so the first render must not show any. */
-const beforeLoad: ProgressSnapshot = { progress: emptyProgress(), persistent: true, damaged: false };
+const beforeLoad: ProgressSnapshot = { progress: emptyProgress(), persistent: true, damaged: false, otherVersion: false };
 
 export function useProgress(): ProgressSnapshot & { ready: boolean } {
   const snapshot = useSyncExternalStore(progressStore.subscribe, progressStore.read, () => beforeLoad);

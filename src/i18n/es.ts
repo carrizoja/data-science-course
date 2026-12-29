@@ -52,9 +52,13 @@ export const es: Dictionary = {
   erased: "Se borró tu progreso.",
   notSavedTitle: "Tu progreso no se guardará.",
   notSavedText: "Este navegador bloquea el almacenamiento o no tiene más espacio. Puedes usar todo el curso igualmente.",
+  importNotSaved: "El progreso se cargó, pero no se pudo guardar en este dispositivo. Se perderá cuando cierres la página.",
+  eraseFailed: "No se pudo borrar tu progreso de este dispositivo. Tu navegador rechazó el cambio.",
+  otherVersionTitle: "Tu progreso guardado es de otra versión del curso.",
+  otherVersionText: "Recarga la página para obtener la última versión. Hasta entonces, el progreso nuevo no se guardará.",
   damagedTitle: "No se pudo leer tu progreso guardado.",
   damagedText:
-    "El curso empezó de nuevo con el progreso vacío. Los datos ilegibles se conservan en este dispositivo hasta que borres o importes progreso.",
+    "Es posible que partes que ya completaste aparezcan sin empezar. Los datos ilegibles se conservan en este dispositivo hasta que borres o importes progreso.",
   manageProgress: "Administrar tu progreso",
 
   goalsTitle: "En esta lección vas a",

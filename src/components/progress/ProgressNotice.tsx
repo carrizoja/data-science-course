@@ -4,7 +4,7 @@ import { useProgress } from "../../progress/use-progress";
 /** Tells students when their progress is not being kept, or when saved progress was damaged. */
 export default function ProgressNotice({ locale }: { locale: Locale }) {
   const text = ui[locale];
-  const { persistent, damaged } = useProgress();
+  const { persistent, damaged, otherVersion } = useProgress();
   return (
     <div role="status" data-progress-notice>
       {(!persistent || damaged) && (
@@ -12,7 +12,8 @@ export default function ProgressNotice({ locale }: { locale: Locale }) {
           <div className="mx-auto max-w-6xl space-y-2 px-5 py-4">
             {!persistent && (
               <p>
-                <strong>{text.notSavedTitle}</strong> {text.notSavedText}
+                <strong>{otherVersion ? text.otherVersionTitle : text.notSavedTitle}</strong>{" "}
+                {otherVersion ? text.otherVersionText : text.notSavedText}
               </p>
             )}
             {damaged && (

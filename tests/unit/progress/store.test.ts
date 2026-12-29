@@ -23,7 +23,7 @@ const open = () => createProgressStore(browser.tab());
 
 describe("saving", () => {
   test("a new student starts with empty progress and nothing is written", () => {
-    expect(open().read()).toEqual({ progress: emptyProgress(), persistent: true, damaged: false });
+    expect(open().read()).toEqual({ progress: emptyProgress(), persistent: true, damaged: false, otherVersion: false });
     expect(browser.entries.size).toBe(0);
   });
 
@@ -91,7 +91,7 @@ describe("storage that does not work", () => {
     store.update(completeLesson("basics/one"));
     store.update(completeLesson("basics/two"));
     expect(Object.keys(store.read().progress.lessons)).toEqual(["basics/one", "basics/two"]);
-    expect(store.import(JSON.stringify(full))).toEqual({ ok: true });
+    expect(store.import(JSON.stringify(full))).toEqual({ ok: true, saved: false });
     expect(store.read().progress).toEqual(full);
     store.erase();
     expect(store.read().progress).toEqual(emptyProgress());
@@ -133,13 +133,12 @@ describe("damaged data", () => {
     ["a wrong shape", '{"version":1,"lessons":[]}'],
     ["a wrong date", JSON.stringify({ ...full, lessons: { "basics/one": "yesterday" } })],
     ["an impossible score", JSON.stringify({ ...full, quizzes: { basics: { bestScore: 101 } } })],
-    ["an unknown version", JSON.stringify({ ...full, version: 2 })],
   ] as const;
 
   test.each(damaged)("%s is backed up and progress starts empty", (_, value) => {
     browser.entries.set(storageKey, value);
     const store = open();
-    expect(store.read()).toEqual({ progress: emptyProgress(), persistent: true, damaged: true });
+    expect(store.read()).toEqual({ progress: emptyProgress(), persistent: true, damaged: true, otherVersion: false });
     store.update(completeLesson("basics/one"));
     expect(browser.backups(storageKey)).toEqual([value]);
     expect(open().read()).toMatchObject({ damaged: true, progress: { lessons: { "basics/one": when } } });
@@ -175,13 +174,95 @@ describe("damaged data", () => {
   });
 });
 
+describe("problems that appear while a page is open", () => {
+  test("progress on screen is kept when storage starts failing", () => {
+    const { storage, events } = browser.tab();
+    const store = createProgressStore({ storage, events });
+    store.update(() => full);
+    browser.failReads = true;
+    events.dispatchEvent(new Event("pageshow"));
+    expect(store.read()).toMatchObject({ progress: full, persistent: false });
+    expect(JSON.parse(store.export())).toEqual(full);
+  });
+
+  test("an update keeps known progress when the saved data was damaged meanwhile", () => {
+    const store = createProgressStore({ storage: browser.tab().storage });
+    store.update(completeLesson("basics/one"));
+    browser.entries.set(storageKey, "{oops");
+    store.update(completeLesson("basics/two"));
+    expect(Object.keys(store.read().progress.lessons)).toEqual(["basics/one", "basics/two"]);
+    expect(open().read().progress).toEqual(store.read().progress);
+    expect(browser.backups(storageKey)).toEqual(["{oops"]);
+  });
+
+  test("known progress is saved again when damaged data is noticed", () => {
+    const { storage, events } = browser.tab();
+    const store = createProgressStore({ storage, events });
+    store.update(() => full);
+    browser.entries.set(storageKey, "{oops");
+    events.dispatchEvent(new Event("pageshow"));
+    events.dispatchEvent(new Event("pageshow"));
+    expect(store.read()).toMatchObject({ progress: full, persistent: true, damaged: true });
+    expect(open().read().progress).toEqual(full);
+  });
+});
+
+describe("progress saved by another version of the course", () => {
+  const newer = JSON.stringify({ version: 2, anything: true });
+
+  test("it is left alone, and changes stay in memory", () => {
+    browser.entries.set(storageKey, newer);
+    const store = open();
+    expect(store.read()).toEqual({
+      progress: emptyProgress(),
+      persistent: false,
+      damaged: false,
+      otherVersion: true,
+    });
+    store.update(completeLesson("basics/one"));
+    expect(store.read().progress.lessons).toHaveProperty(["basics/one"]);
+    expect([...browser.entries]).toEqual([[storageKey, newer]]);
+  });
+
+  test("an open tab keeps its progress when a newer tab saves", () => {
+    const { storage, events } = browser.tab();
+    const store = createProgressStore({ storage, events });
+    store.update(() => full);
+    browser.entries.set(storageKey, newer);
+    store.update(completeLesson("basics/two"));
+    expect(store.read()).toMatchObject({ otherVersion: true, persistent: false });
+    expect(store.read().progress.lessons).toHaveProperty(["basics/one"]);
+    expect(browser.entries.get(storageKey)).toBe(newer);
+  });
+
+  test("erasing removes it and saving resumes", () => {
+    browser.entries.set(storageKey, newer);
+    const store = open();
+    expect(store.erase()).toBe(true);
+    expect(store.read()).toMatchObject({ persistent: true, otherVersion: false });
+    expect(browser.entries.size).toBe(0);
+  });
+});
+
+test("erase and import report whether the device was changed", () => {
+  const store = open();
+  store.update(() => full);
+  expect(store.import(JSON.stringify(full))).toEqual({ ok: true, saved: true });
+  browser.failWrites = true;
+  expect(store.import(JSON.stringify(emptyProgress()))).toEqual({ ok: true, saved: false });
+  browser.failRemovals = true;
+  expect(store.erase()).toBe(false);
+  browser.failRemovals = false;
+  expect(store.erase()).toBe(true);
+});
+
 describe("export, import, and erase", () => {
   test("an exported file restores the same progress on another device", () => {
     const store = open();
     store.update(() => full);
     const otherDevice = createProgressStore(new FakeBrowser().tab());
     otherDevice.update(completeLesson("basics/two"));
-    expect(otherDevice.import(store.export())).toEqual({ ok: true });
+    expect(otherDevice.import(store.export())).toEqual({ ok: true, saved: true });
     expect(otherDevice.read().progress).toEqual(full);
   });
 

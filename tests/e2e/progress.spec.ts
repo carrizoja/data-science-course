@@ -175,6 +175,35 @@ test.describe("moving and erasing progress", () => {
 });
 
 test.describe("when saving does not work", () => {
+  test("a failed erase or import is not reported as a success", async ({ page }) => {
+    await openWith(page, "/course/", progress({ lessons }));
+    await page.evaluate(() => {
+      Storage.prototype.setItem = Storage.prototype.removeItem = () => {
+        throw new DOMException("Failed", "QuotaExceededError");
+      };
+    });
+    await page.getByRole("button", { name: "Erase progress" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Erase" }).click();
+    await expect(page.getByRole("alert")).toContainText("could not be erased from this device");
+    await expect(page.getByText("Your progress was erased.")).toHaveCount(0);
+
+    await page.getByLabel("Import progress").setInputFiles({
+      name: "progress.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(progress({ lessons }))),
+    });
+    await page.getByRole("dialog").getByRole("button", { name: "Replace" }).click();
+    await expect(page.getByRole("alert")).toContainText("could not be saved on this device");
+    await expect(page.getByText("Your progress was imported.")).toHaveCount(0);
+  });
+
+  test("progress from another version is explained and left alone", async ({ page }) => {
+    await openWith(page, "/course/", '{"version":2}');
+    await expect(page.getByText("Your saved progress belongs to another version of the course.")).toBeVisible();
+    await expect(page.getByText("Your progress will not be saved.")).toHaveCount(0);
+    expect(await saved(page)).toBe('{"version":2}');
+  });
+
   test("blocked storage shows a notice and lessons still work", async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(window, "localStorage", {

@@ -50,9 +50,13 @@ export const en = {
   erased: "Your progress was erased.",
   notSavedTitle: "Your progress will not be saved.",
   notSavedText: "This browser is blocking storage or has no space left. You can still use the whole course.",
+  importNotSaved: "The progress was loaded, but it could not be saved on this device. It will be lost when you close the page.",
+  eraseFailed: "Your progress could not be erased from this device. Your browser refused the change.",
+  otherVersionTitle: "Your saved progress belongs to another version of the course.",
+  otherVersionText: "Reload the page to get the latest version. Until then, new progress will not be saved.",
   damagedTitle: "Your saved progress could not be read.",
   damagedText:
-    "The course started again with empty progress. The unreadable data stays on this device until you erase or import progress.",
+    "Parts you completed before may appear as not started. The unreadable data stays on this device until you erase or import progress.",
   manageProgress: "Manage your progress",
 
   goalsTitle: "In this lesson you will",

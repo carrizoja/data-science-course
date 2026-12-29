@@ -1,3 +1,4 @@
+import { hasProgress } from "./completion";
 import { emptyProgress, parseProgress, type Progress, type ProgressProblem } from "./schema";
 
 export type ProgressSnapshot = {
@@ -6,9 +7,12 @@ export type ProgressSnapshot = {
   persistent: boolean;
   /** True while unreadable data from an earlier visit is being kept. */
   damaged: boolean;
+  /** True when another version of the course saved the progress on this device. It is left untouched. */
+  otherVersion: boolean;
 };
 
-export type ImportResult = { ok: true } | { ok: false; reason: ProgressProblem };
+/** `saved` is false when the device refused the change and it only applies until the page closes. */
+export type ImportResult = { ok: true; saved: boolean } | { ok: false; reason: ProgressProblem };
 
 export type ProgressStore = {
   /** The same object is returned until something changes. */
@@ -21,7 +25,8 @@ export type ProgressStore = {
   export(): string;
   /** Replaces all progress, or changes nothing if the text is rejected. */
   import(text: string): ImportResult;
-  erase(): void;
+  /** Returns false when the device refused, so saved progress may still be there. */
+  erase(): boolean;
 };
 
 export const storageKey = "course-progress";
@@ -36,7 +41,7 @@ type StoreOptions = {
 
 export function createProgressStore({ storage, events }: StoreOptions): ProgressStore {
   const listeners = new Set<() => void>();
-  let snapshot = load();
+  let snapshot = load(emptyProgress());
 
   events?.addEventListener("storage", (event) => {
     const { key } = event as StorageEvent;
@@ -46,20 +51,27 @@ export function createProgressStore({ storage, events }: StoreOptions): Progress
   // Pages restored by the back button do not receive the events they missed.
   events?.addEventListener("pageshow", refresh);
 
-  /** Reads saved progress, setting aside data that cannot be used. */
-  function load(): ProgressSnapshot {
+  /**
+   * Reads saved progress. If it cannot be used, continues with `known`, which is
+   * what this tab already had, and keeps the unusable data.
+   */
+  function load(known: Progress): ProgressSnapshot {
     let damaged = false;
     try {
       const saved = storage().getItem(storageKey);
       damaged = storage().getItem(backupKey(0)) !== null;
-      const result = saved === null ? undefined : parseProgress(saved);
-      if (saved !== null && !result?.ok) {
-        damaged = true;
-        backUp(saved);
+      const result = saved === null ? { ok: true as const, progress: emptyProgress() } : parseProgress(saved);
+      if (result.ok) return { progress: result.progress, persistent: true, damaged, otherVersion: false };
+      // Another version of the course can still read this, so it must stay where it is.
+      if (result.reason === "unsupported") {
+        return { progress: known, persistent: false, damaged, otherVersion: true };
       }
-      return { progress: result?.ok ? result.progress : emptyProgress(), persistent: true, damaged };
+      damaged = true;
+      backUp(saved!);
+      if (hasProgress(known)) storage().setItem(storageKey, JSON.stringify(known));
+      return { progress: known, persistent: true, damaged, otherVersion: false };
     } catch {
-      return { progress: emptyProgress(), persistent: false, damaged };
+      return { progress: known, persistent: false, damaged, otherVersion: false };
     }
   }
 
@@ -86,7 +98,7 @@ export function createProgressStore({ storage, events }: StoreOptions): Progress
 
   function refresh() {
     // Unsaved progress exists only in this tab, so saved data must not replace it.
-    if (snapshot.persistent) publish(load());
+    if (snapshot.persistent) publish(load(snapshot.progress));
   }
 
   /** Runs a storage change and reports whether it worked. */
@@ -104,9 +116,7 @@ export function createProgressStore({ storage, events }: StoreOptions): Progress
 
     update(change) {
       // Another tab may have saved something since this one last looked.
-      const latest = snapshot.persistent ? load() : snapshot;
-      // If saved data just became unreadable, keep what this tab already knows.
-      const base = latest.persistent ? latest : { ...latest, progress: snapshot.progress };
+      const base = snapshot.persistent ? load(snapshot.progress) : snapshot;
       const progress = change(base.progress);
       const persistent =
         base.persistent && attempt(() => storage().setItem(storageKey, JSON.stringify(progress)));
@@ -127,8 +137,8 @@ export function createProgressStore({ storage, events }: StoreOptions): Progress
         storage().setItem(storageKey, JSON.stringify(result.progress));
         removeBackups();
       });
-      publish({ progress: result.progress, persistent, damaged: false });
-      return { ok: true };
+      publish({ progress: result.progress, persistent, damaged: false, otherVersion: false });
+      return { ok: true, saved: persistent };
     },
 
     erase() {
@@ -136,7 +146,8 @@ export function createProgressStore({ storage, events }: StoreOptions): Progress
         storage().removeItem(storageKey);
         removeBackups();
       });
-      publish({ progress: emptyProgress(), persistent, damaged: false });
+      publish({ progress: emptyProgress(), persistent, damaged: false, otherVersion: false });
+      return persistent;
     },
   };
 }
