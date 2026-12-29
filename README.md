@@ -38,6 +38,8 @@ Before publishing, set `SITE_URL` to the public address when you build, for exam
 
 Both browser test commands build production output and serve it as plain static files with no special headers.
 
+GitHub runs the type check, the unit tests, the build, and both browser suites on every pull request and on every push to `main` (`.github/workflows/tests.yml`). When a browser test fails, its trace is attached to the run for 7 days.
+
 To run browser tests in one browser only, use `npm run test:e2e -- --project=chromium` (or `npm run test:e2e:real -- --project=chromium`).
 
 ## First Python run
