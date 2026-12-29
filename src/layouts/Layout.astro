@@ -2,7 +2,7 @@
 import { Font } from "astro:assets";
 import ProgressNotice from "../components/progress/ProgressNotice";
 import { site } from "../config/site";
-import { localePath, locales, ui, type Locale } from "../i18n";
+import { defaultLocale, localePath, locales, ui, type Locale } from "../i18n";
 import "../styles/global.css";
 
 interface Props {
@@ -36,7 +36,7 @@ const outlinePath = localePath(locale, "/course/");
           {locales.map((code) => (
             <link rel="alternate" hreflang={code} href={absolute(localePath(code, path))} />
           ))}
-          <link rel="alternate" hreflang="x-default" href={absolute(path)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(localePath(defaultLocale, path))} />
         </>
       )
     }

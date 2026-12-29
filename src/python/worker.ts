@@ -16,7 +16,7 @@ const send = (message: WorkerMessage) => self.postMessage(message);
 let runner: PythonRunner | undefined;
 
 async function load(): Promise<PythonRunner> {
-  const indexURL = new URL(`/pyodide/${version}/`, self.location.origin).href;
+  const indexURL = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/pyodide/${version}/`, self.location.origin).href;
   const { loadPyodide }: typeof import("pyodide") = await import(/* @vite-ignore */ `${indexURL}pyodide.mjs`);
   return createRunner(await Promise.race([wasmFailure(), loadPyodide({ indexURL })]));
 }
