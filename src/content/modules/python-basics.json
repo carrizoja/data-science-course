@@ -1,0 +1,39 @@
+{
+  "order": 1,
+  "locales": ["en"],
+  "title": {
+    "en": "Python Basics"
+  },
+  "summary": {
+    "en": "Write your first programs, store values, make decisions, work with lists, and repeat steps with loops."
+  },
+  "lessons": [
+    {
+      "id": "first-program",
+      "minutes": 20
+    },
+    {
+      "id": "variables-and-types",
+      "minutes": 30
+    },
+    {
+      "id": "making-decisions",
+      "minutes": 30
+    },
+    {
+      "id": "lists",
+      "minutes": 30
+    },
+    {
+      "id": "loops",
+      "minutes": 35
+    }
+  ],
+  "gradedLab": {
+    "id": "python-basics-lab",
+    "minutes": 40
+  },
+  "quiz": {
+    "minutes": 15
+  }
+}

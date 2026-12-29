@@ -1,0 +1,492 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "lesson": "first-program",
+      "prompt": {
+        "en": "What does print(\"Hello\") show on the screen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Hello"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "\"Hello\" with the quotes"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "print"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "print() shows the text inside the quotes. The quotes are not part of the text."
+      }
+    },
+    {
+      "id": "q2",
+      "lesson": "first-program",
+      "prompt": {
+        "en": "Which line is a comment that Python ignores?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "# set the price"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "price = 3"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "print(3)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "\"# set the price\""
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "A line that starts with # is a comment. Python ignores it. Text in quotes is printed, not ignored."
+      }
+    },
+    {
+      "id": "q3",
+      "lesson": "variables-and-types",
+      "prompt": {
+        "en": "After score = 5, what does score hold?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The number 5"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The text \"5\""
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The word score"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing until you print it"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The equals sign stores the value on the right in the variable on the left. The number 5 has no quotes, so it is an integer."
+      }
+    },
+    {
+      "id": "q4",
+      "lesson": "variables-and-types",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "total = 4 + 3\nprint(total)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "7"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "43"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "12"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "total"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The + sign adds the numbers, so total holds 7, and print(total) shows it."
+      }
+    },
+    {
+      "id": "q5",
+      "lesson": "variables-and-types",
+      "prompt": {
+        "en": "Which expression turns the text \"5\" into the number 5?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "int(\"5\")"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "str(\"5\")"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "float(\"5\")"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "\"5\" + 1"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "int() converts text that looks like a whole number into an integer. str() does the opposite, float() gives 5.0, and adding a number to text is a TypeError."
+      }
+    },
+    {
+      "id": "q6",
+      "lesson": "making-decisions",
+      "prompt": {
+        "en": "When score is 60, what does this program print?"
+      },
+      "code": "score = 60\nif score >= 60:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Pass"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Fail"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Pass and then Fail"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The >= comparison includes 60, so the condition is true and the if block runs. The else block is skipped."
+      }
+    },
+    {
+      "id": "q7",
+      "lesson": "making-decisions",
+      "prompt": {
+        "en": "What is the difference between = and == in Python?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "= stores a value, and == compares two values"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They do the same thing"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "= compares two values, and == stores a value"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "== prints a value"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "One equals sign assigns a value to a variable. Two equals signs ask whether two values are equal."
+      }
+    },
+    {
+      "id": "q8",
+      "lesson": "making-decisions",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "temperature = 20\nif temperature < 0:\n    label = \"Freezing\"\nelif temperature < 20:\n    label = \"Cool\"\nelse:\n    label = \"Warm\"\nprint(label)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Warm"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Cool"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Freezing"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Freezing, Cool, and Warm"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Both conditions are false for 20 because < does not include 20, so Python runs the else block."
+      }
+    },
+    {
+      "id": "q9",
+      "lesson": "lists",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[1])",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "green"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "red"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "blue"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Indexing starts at 0, so colors[1] is the second item: green."
+      }
+    },
+    {
+      "id": "q10",
+      "lesson": "lists",
+      "prompt": {
+        "en": "Which line adds \"yellow\" to the end of colors?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "colors.append(\"yellow\")"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "colors.add(\"yellow\")"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "colors[0] = \"yellow\""
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "len(colors, \"yellow\")"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "append() adds an item to the end of a list. Setting colors[0] would replace the first item instead."
+      }
+    },
+    {
+      "id": "q11",
+      "lesson": "loops",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "for number in [1, 2, 3]:\n    print(number)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1, 2, and 3 on separate lines"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "6"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "3"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1 2 3 on one line"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "A for loop runs the indented block once for each item in the list, in order. Each print is on its own line."
+      }
+    },
+    {
+      "id": "q12",
+      "lesson": "loops",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "total = 0\nfor number in [2, 4, 6]:\n    total = total + number\nprint(total)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "12"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "246"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "6"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "2"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "total starts at 0, and the loop adds each number: 0 + 2 + 4 + 6 = 12."
+      }
+    },
+    {
+      "id": "q13",
+      "lesson": "loops",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "count = 2\nwhile count > 0:\n    print(count)\n    count = count - 1",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "2 and 1 on separate lines"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2, 1, and 0 on separate lines"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "2 on one line"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The loop runs while count is greater than 0. Each pass prints count and lowers it by 1, so it prints 2 and then 1, and stops when count is 0."
+      }
+    }
+  ]
+}
