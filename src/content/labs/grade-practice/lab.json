@@ -1,0 +1,25 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Pass or fail"
+  },
+  "instructions": {
+    "en": "score is set for you. Store Pass in message when score is 60 or more, and Fail otherwise. Then print message."
+  },
+  "hints": [
+    {
+      "en": "Use if score >= 60: and else:."
+    },
+    {
+      "en": "Indent the line that sets message inside each branch."
+    }
+  ],
+  "messages": {
+    "passes-at-sixty": {
+      "en": "When score is 60 or more, store Pass in message and print it."
+    },
+    "fails-below-sixty": {
+      "en": "When score is less than 60, store Fail in message and print it."
+    }
+  }
+}

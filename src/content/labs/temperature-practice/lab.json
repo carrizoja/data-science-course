@@ -1,0 +1,28 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Describe the temperature"
+  },
+  "instructions": {
+    "en": "temperature is set for you. Store Freezing in label when temperature is below 0, Cool when it is below 20, and Warm otherwise. Then print label."
+  },
+  "hints": [
+    {
+      "en": "Use if, elif, and else, in that order."
+    },
+    {
+      "en": "Check temperature < 0 first, then temperature < 20."
+    }
+  ],
+  "messages": {
+    "freezing": {
+      "en": "When temperature is below 0, store Freezing in label and print it."
+    },
+    "cool": {
+      "en": "When temperature is 0 or more and below 20, store Cool in label and print it."
+    },
+    "warm": {
+      "en": "When temperature is 20 or more, store Warm in label and print it."
+    }
+  }
+}
