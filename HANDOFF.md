@@ -23,7 +23,7 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 
 ## What is left
 
-All tasks in `tasks.md` are done. The remaining owner follow-ups are under "Workflow follow-up" there: a fluent Spanish speaker reviews Module 1, try it on a real phone and with someone who has never programmed, and choose the course name, hosting provider, and domain before publishing.
+All tasks in `tasks.md` are done. The remaining owner follow-ups are under "Workflow follow-up" there: a fluent Spanish speaker reviews Module 1, try it on a real phone and with someone who has never programmed, and choose the course name. The site is published on GitHub Pages; the owner may choose a custom domain later.
 
 Notes for each group are in `.github/copilot-instructions.md`. They apply to every tool.
 
@@ -112,7 +112,7 @@ OpenSpec workflow skills are in `.agents/skills/`. If your tool does not load th
 None of these block implementation:
 
 - Course name (use a working title from one configuration file)
-- Hosting provider and domain
+- Custom domain (optional). The current host is GitHub Pages, at `https://carrizoja.github.io/data-science-course/`
 - Spanish review by a fluent speaker
 - Trials on a real phone and with someone who has never programmed
 

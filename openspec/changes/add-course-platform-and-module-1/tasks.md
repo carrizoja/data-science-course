@@ -78,4 +78,4 @@
 
 - Have a fluent Spanish speaker review Module 1 before it is announced.
 - Try Module 1 on at least one real phone, and with someone who has never programmed.
-- Choose the course name, hosting provider, and domain before publishing.
+- Choose the course name, and decide whether to use a custom domain. The current host is GitHub Pages.
