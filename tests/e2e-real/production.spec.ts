@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { waitUntilInteractive } from "../e2e/ready";
 
 const pyodideVersion = (
   JSON.parse(readFileSync("node_modules/pyodide/package.json", "utf8")) as { version: string }
@@ -26,6 +27,8 @@ test("the production build runs Python on plain static files without special hea
     expect(wasm.headers()[header], header).toBeUndefined();
   }
 
+  // The editors load in any order, so the first one found could belong to the second exercise.
+  await waitUntilInteractive(page, "/learn/");
   const editor = page.getByRole("textbox", { name: /^Code editor/ }).first();
   await editor.click();
   await page.keyboard.press("ControlOrMeta+a");

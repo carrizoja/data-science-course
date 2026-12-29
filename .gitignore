@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-fixtures/
 dist-real/
+dist-base/
 .astro/
 
 # Python runtime copied from the pyodide package at build time

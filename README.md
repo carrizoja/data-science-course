@@ -29,16 +29,19 @@ sudo npx playwright install-deps chromium webkit
 | `npm test` | Runs unit tests |
 | `npm run test:e2e` | Builds the fixture course and runs browser tests in Chromium and WebKit |
 | `npm run test:e2e:real` | Builds the real course and runs the real-content browser tests in Chromium and WebKit |
+| `npm run test:e2e:base` | Builds the real course under a folder, as on GitHub Pages, and checks links, files, and Python |
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site locally |
 
 To see the small sample course used by browser tests, run `CONTENT_ROOT=tests/fixtures/content npm run dev`.
 
-Before publishing, set `SITE_URL` to the public address when you build, for example `SITE_URL=https://example.com npm run build`. Links between languages need it.
+Before publishing, set `SITE_URL` to the public address when you build, for example `SITE_URL=https://example.com npm run build`. Links between languages need it. If the site is not at the top level of its address, also set `BASE_PATH` to its folder, for example `BASE_PATH=/data-science-course`.
 
-Both browser test commands build production output and serve it as plain static files with no special headers.
+`main` is published to GitHub Pages after every test passes. The workflow reads both values from the repository's Pages settings.
 
-GitHub runs the type check, the unit tests, the build, and both browser suites on every pull request and on every push to `main` (`.github/workflows/tests.yml`). When a browser test fails, its trace is attached to the run for 7 days.
+All browser test commands build production output and serve it as plain static files with no special headers.
+
+GitHub runs the type check, the unit tests, the build, and all three browser suites on every pull request and on every push to `main` (`.github/workflows/tests.yml`). When a browser test fails, its trace is attached to the run for 7 days.
 
 To run browser tests in one browser only, use `npm run test:e2e -- --project=chromium` (or `npm run test:e2e:real -- --project=chromium`).
 

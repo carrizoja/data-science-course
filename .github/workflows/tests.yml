@@ -1,4 +1,4 @@
-name: Tests
+name: Tests and deployment
 
 on:
   pull_request:
@@ -8,9 +8,10 @@ on:
 permissions:
   contents: read
 
-# A new push to the same pull request replaces the run that is still in progress.
+# A new push to the same pull request or to `main` replaces the run that is still in progress,
+# so an older commit cannot be published after a newer one.
 concurrency:
-  group: tests-${{ github.event.pull_request.number || github.sha }}
+  group: tests-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,7 +33,7 @@ jobs:
       - run: npm run build
 
   browser:
-    name: Browser tests (${{ matrix.course }} course)
+    name: Browser tests (${{ matrix.course }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -40,10 +41,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - course: sample
+          - course: sample course
             script: test:e2e
-          - course: real
+          - course: real course
             script: test:e2e:real
+          - course: base path
+            script: test:e2e:base
     steps:
       - uses: actions/checkout@v7
         with:
@@ -63,3 +66,51 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # Publishes to GitHub Pages, only from `main` and only after every test passes.
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [unit, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Gives the site's address, so a custom domain needs no change here.
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      # Running an old workflow again must not publish an old version.
+      - id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [ "$tip" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not published, because main has a newer commit."
+          fi
+      - id: deployment
+        if: steps.latest.outputs.current == 'true'
+        uses: actions/deploy-pages@v5

@@ -20,6 +20,8 @@ export default defineConfig({
   output: "static",
   // Public address of the site. Needed before publishing, for links between languages.
   site: process.env.SITE_URL,
+  // Folder of the site within its address, such as "/data-science-course" on GitHub Pages. Empty at the top level.
+  base: process.env.BASE_PATH || "/",
   trailingSlash: "always",
   // Browser tests build a fixture course and keep its cache apart from the real one.
   cacheDir: process.env.CONTENT_ROOT ? "node_modules/.astro-fixtures" : "node_modules/.astro",

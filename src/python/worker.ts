@@ -1,4 +1,5 @@
 import { version } from "pyodide/package.json";
+import { basePath } from "../config/base-path";
 import { createRunner, type CheckResult, type PythonRunner, type RunResult } from "./runtime";
 
 /** `checks` is the source of the lab's checks. Without it, the code only runs. */
@@ -16,7 +17,7 @@ const send = (message: WorkerMessage) => self.postMessage(message);
 let runner: PythonRunner | undefined;
 
 async function load(): Promise<PythonRunner> {
-  const indexURL = new URL(`/pyodide/${version}/`, self.location.origin).href;
+  const indexURL = new URL(`${basePath}/pyodide/${version}/`, self.location.origin).href;
   const { loadPyodide }: typeof import("pyodide") = await import(/* @vite-ignore */ `${indexURL}pyodide.mjs`);
   return createRunner(await Promise.race([wasmFailure(), loadPyodide({ indexURL })]));
 }
