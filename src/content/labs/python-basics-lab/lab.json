@@ -1,0 +1,37 @@
+{
+  "kind": "graded",
+  "title": {
+    "en": "Analyze a list of scores"
+  },
+  "instructions": {
+    "en": "scores is a list of numbers set for you. Store the sum of all scores in total, the average in average (total divided by the number of scores), the largest score in highest, and how many scores are 6 or more in passed. Print total, average, highest, and passed on separate lines, in that order."
+  },
+  "hints": [
+    {
+      "en": "Start total at 0 and passed at 0 before the loop. highest can start as scores[0]."
+    },
+    {
+      "en": "Inside the loop, add each score to total, update highest when the score is larger, and add 1 to passed when the score is 6 or more."
+    },
+    {
+      "en": "After the loop, set average = total / len(scores). Then print total, average, highest, and passed on separate lines."
+    }
+  ],
+  "messages": {
+    "computes-total": {
+      "en": "Add every score to total. For this list total is 30."
+    },
+    "computes-average": {
+      "en": "Divide total by len(scores) to get average. For this list average is 7.5."
+    },
+    "finds-highest": {
+      "en": "Find the largest score and store it in highest. For this list highest is 10."
+    },
+    "counts-passing": {
+      "en": "Count the scores that are 6 or more and store the count in passed. For this list passed is 3."
+    },
+    "prints-every-value": {
+      "en": "Print total, average, highest, and passed on separate lines, in that order."
+    }
+  }
+}
