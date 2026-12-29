@@ -38,6 +38,17 @@ Before publishing, set `SITE_URL` to the public address when you build, for exam
 
 To run browser tests in one browser only, use `npm run test:e2e -- --project=chromium`.
 
+## First Python run
+
+Measured on 2026-12-29 with Playwright Chromium (cold cache) against the production build served as static files with gzip compression. Network conditions were 1.6 Mbit/s download, 750 kbit/s upload, and 150 ms latency (the Chrome DevTools Fast 3G preset), applied to all requests including the Python worker. The test opened the English lesson `/learn/python-basics/first-program/`, typed `print("Hello, world!")` in the first exercise, and pressed Run.
+
+- **Time to first output:** 36.7 s from opening the lesson page. Of this, 2.3 s was needed for the page, React, and the code editor to become interactive, and 34.4 s from pressing Run until the output appeared.
+- **Transfer size:** 6.7 MB compressed (14.3 MB before compression).
+  - Page and editor assets: 290 KB compressed (796 KB before compression), including 124 KB for the code editor JavaScript chunk.
+  - Python runtime files: 6.4 MB compressed (13.5 MB before compression).
+
+These are first-visit numbers. On later visits the browser cache serves the files without downloading them again.
+
 ## Project structure
 
 | Path | Contents |
