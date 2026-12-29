@@ -3,8 +3,17 @@ import { render } from "astro:content";
 import AdjacentLinks from "../../../../components/AdjacentLinks.astro";
 import Exercise from "../../../../components/Exercise.astro";
 import ExerciseWorkspace from "../../../../components/exercise/Exercise";
+import Quiz from "../../../../components/quiz/Quiz";
 import LessonCompletion from "../../../../components/progress/LessonCompletion";
-import { contentLocale, exerciseData, findModule, getCourse, getLesson, itemTitle } from "../../../../course/load";
+import {
+  contentLocale,
+  exerciseData,
+  findModule,
+  getCourse,
+  getLesson,
+  itemTitle,
+  quizData,
+} from "../../../../course/load";
 import { courseItems } from "../../../../course/order";
 import { localePages } from "../../../../i18n/pages";
 import { localePath, pick, ui } from "../../../../i18n";
@@ -33,6 +42,8 @@ const lesson = item.kind === "lesson" ? await getLesson(item, lang) : undefined;
 const Content = lesson && (await render(lesson)).Content;
 const lab = item.kind === "lab" ? course.labs.find((entry) => entry.id === item.id) : undefined;
 const labData = lab && (await exerciseData(lab, lang));
+const quiz = item.kind === "quiz" ? course.quizzes.find((entry) => entry.id === item.moduleId) : undefined;
+const quizContent = quiz && (await quizData(quiz, lang));
 const description = lesson?.data.description ?? pick(module.summary, lang);
 ---
 
@@ -82,12 +93,14 @@ const description = lesson?.data.description ?? pick(module.summary, lang);
     }
     {
       item.kind === "quiz" && (
-        <noscript>
-          <p class="mt-8 font-bold">{text.quizNeedsScript}</p>
-        </noscript>
+        <>
+          <noscript>
+            <p class="mt-8 font-bold">{text.quizNeedsScript}</p>
+          </noscript>
+          {quizContent && <Quiz client:load locale={locale} contentLocale={lang} data={quizContent} />}
+        </>
       )
     }
-    {item.kind === "quiz" && <p class="mt-4">{text.notReady}</p>}
 
     <AdjacentLinks course={course} item={item} locale={locale} />
   </article>

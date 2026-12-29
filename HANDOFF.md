@@ -14,11 +14,11 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 - There is no real course content yet, so the normal build shows an empty course. Browser tests build the small course in `tests/fixtures/content`.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
-- Quiz pages are placeholders that say "not ready yet".
+- Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
-- Groups 1 to 5 are done: 29 of 47 tasks.
-- **The next agent continues from task 6.1**, with any tool. Only one agent works at a time.
+- Groups 1 to 6 are done: 31 of 47 tasks.
+- **The next agent continues from task 7.1**, with any tool. Only one agent works at a time.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
@@ -26,7 +26,6 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 
 | Group | Work | Tasks |
 |---|---|---|
-| 6 | Quizzes: scoring and the quiz page | 2 |
 | 7 | Module 1 in English: authoring guide, five lessons, graded lab, quiz | 9 |
 | 8 | Module 1 in Spanish | 3 |
 | 9 | Integration checks on the real content | 4 |
@@ -126,6 +125,7 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-29, OpenCode:** Group 6 done: quiz scoring, best score, and the quiz page. Type check, 170 unit tests, and 136 browser tests pass. Next: task 7.1.
 - **2026-12-29, Claude Code:** Updated this file so OpenCode or Copilot can continue. No code changes. Next: task 6.1.
 - **2026-12-29, Claude Code:** Fixed the findings from the review of groups 3 and 4. Group 5 done. Type check, 162 unit tests, and 128 browser tests pass. The code editor adds about 124 KB of compressed JavaScript to lesson pages, so include it when measuring in task 9.3. Next: task 6.1.
 - **2026-12-29, Claude Code:** Group 4 done. Loading, stopping, and restarting Python work in Chromium and WebKit without special headers. Type check, 115 unit tests, and 112 browser tests pass. Found and handled a Pyodide problem: a failed WebAssembly download was never reported. Next: task 5.1.

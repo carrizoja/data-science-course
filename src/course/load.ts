@@ -3,9 +3,10 @@ import { join } from "node:path";
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 import { localePath, pick, ui, type Locale } from "../i18n";
 import type { ExerciseData } from "../components/exercise/Exercise";
+import type { QuizData } from "../components/quiz/Quiz";
 import { contentRoot } from "./content-root";
 import { courseItems, sortModules, type CourseItem, type ItemLink } from "./order";
-import type { LabData } from "./schema";
+import type { LabData, QuizData as QuizContent } from "./schema";
 import { validateCourse, type CourseData, type CourseModule } from "./validate";
 
 export type Course = CourseData & { modules: CourseModule[] };
@@ -85,5 +86,27 @@ export async function exerciseData(lab: LabData & { id: string }, locale: Locale
     checks: checks!,
     hints: lab.hints.map((hint) => pick(hint, locale)),
     messages: Object.fromEntries(Object.entries(lab.messages).map(([id, message]) => [id, pick(message, locale)])),
+  };
+}
+
+/** Everything the quiz component needs, with text in one language. */
+export async function quizData(quiz: QuizContent & { id: string }, locale: Locale): Promise<QuizData> {
+  return {
+    moduleId: quiz.id,
+    questions: await Promise.all(
+      quiz.questions.map(async (question) => {
+        const lesson = await getEntry("lessons", `${locale}/${quiz.id}/${question.lesson}`);
+        return {
+          id: question.id,
+          lesson: question.lesson,
+          lessonTitle: lesson?.data.title ?? question.lesson,
+          prompt: pick(question.prompt, locale),
+          ...(question.code === undefined ? {} : { code: question.code }),
+          options: question.options.map((option) => ({ id: option.id, text: pick(option.text, locale) })),
+          answer: question.answer,
+          explanation: pick(question.explanation, locale),
+        };
+      }),
+    ),
   };
 }

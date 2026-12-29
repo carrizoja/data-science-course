@@ -47,7 +47,7 @@
 ## 6. Quizzes
 
 - [x] 6.1 Implement scoring, the 70 percent passing rule, and best score, and verify unit tests cover the boundary and a lower later attempt
-- [ ] 6.2 Build the quiz page with feedback, results, review links, and retake, and verify a browser test covers passing, failing, no selection, and leaving midway
+- [x] 6.2 Build the quiz page with feedback, results, review links, and retake, and verify a browser test covers passing, failing, no selection, and leaving midway
 
 ## 7. Module 1 in English
 
