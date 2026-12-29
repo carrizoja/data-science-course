@@ -1,0 +1,25 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "First, last, and count"
+  },
+  "instructions": {
+    "en": "colors is a list set for you. Store the first color in first, the last color in last, and the number of colors in count. Print first and last on separate lines."
+  },
+  "hints": [
+    {
+      "en": "Positions start at 0, so the first item is colors[0]."
+    },
+    {
+      "en": "The last item is colors[-1], and len(colors) gives the number of items."
+    }
+  ],
+  "messages": {
+    "first-and-last": {
+      "en": "Store the first color in first, the last in last, and the number of colors in count. Print first, then last."
+    },
+    "works-with-other-lists": {
+      "en": "Use indexing and len() so the code works when colors has other items."
+    }
+  }
+}

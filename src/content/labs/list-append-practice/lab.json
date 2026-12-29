@@ -1,0 +1,25 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Add to a list"
+  },
+  "instructions": {
+    "en": "tasks is set for you. Use append to add practice and then rest to the end of tasks. Print len(tasks)."
+  },
+  "hints": [
+    {
+      "en": "Call tasks.append(\"practice\") on a line by itself."
+    },
+    {
+      "en": "Then call tasks.append(\"rest\") and print(len(tasks))."
+    }
+  ],
+  "messages": {
+    "appends-both": {
+      "en": "tasks should end with practice and rest, and printing len(tasks) should show 3."
+    },
+    "works-with-other-lists": {
+      "en": "Use append on the existing list so other starting lists work too."
+    }
+  }
+}
