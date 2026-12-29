@@ -54,8 +54,8 @@
         {
           "id": "b",
           "text": {
-            "en": "price = 3",
-            "es": "price = 3"
+            "en": "print(\"# 3\")",
+            "es": "print(\"# 3\")"
           }
         },
         {
