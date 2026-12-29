@@ -54,7 +54,7 @@ export default function CodeEditor({ value, onChange, label, describedBy }: Prop
         python(),
         syntaxHighlighting(highlighting),
         keymap.of([...defaultKeymap, ...historyKeymap]),
-        EditorView.contentAttributes.of({ "aria-label": label, "aria-describedby": describedBy }),
+        EditorView.contentAttributes.of({ "aria-label": label, "aria-describedby": describedBy, tabindex: "0" }),
         theme,
         EditorView.updateListener.of((update) => {
           if (update.docChanged && !update.transactions.some((change) => change.annotation(fromPage))) {
