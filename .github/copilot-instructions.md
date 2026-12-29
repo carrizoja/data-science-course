@@ -1,5 +1,7 @@
 # Instructions for GitHub Copilot
 
+> **On hold since 2026-12-29:** Claude Code took over the implementation. Do not start work unless the owner asks. See `HANDOFF.md` for the current state.
+
 You are implementing the OpenSpec change `add-course-platform-and-module-1`: a bilingual data science course site for people who have never programmed. You are the only agent working on it.
 
 Groups 1 and 2 are done. Your work is **groups 3 to 9 in `tasks.md`**, 35 tasks, in order.

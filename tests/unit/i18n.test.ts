@@ -25,7 +25,7 @@ test("content text falls back to English when Spanish is missing", () => {
 test("no interface text is empty", () => {
   for (const dictionary of Object.values(ui)) {
     for (const [key, value] of Object.entries(dictionary)) {
-      const text = typeof value === "function" ? value(5) : value;
+      const text = typeof value === "function" ? value(5, 5) : value;
       expect(text.trim(), key).not.toBe("");
     }
   }

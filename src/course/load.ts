@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
-import { pick, ui, type Locale } from "../i18n";
+import { localePath, pick, ui, type Locale } from "../i18n";
 import { contentRoot } from "./content-root";
-import { sortModules, type CourseItem } from "./order";
+import { courseItems, sortModules, type CourseItem, type ItemLink } from "./order";
 import { validateCourse, type CourseData, type CourseModule } from "./validate";
 
 export type Course = CourseData & { modules: CourseModule[] };
@@ -59,6 +59,16 @@ export async function itemTitle(course: Course, item: CourseItem, locale: Locale
   const lang = contentLocale(findModule(course, item.moduleId), locale);
   if (item.kind === "lesson") return { text: (await getLesson(item, lang)).data.title, lang };
   return { text: pick(course.labs.find((lab) => lab.id === item.id)!.title, lang), lang };
+}
+
+/** Links to every item in teaching order, for components that run in the browser. */
+export async function courseLinks(course: Course, locale: Locale): Promise<ItemLink[]> {
+  return Promise.all(
+    courseItems(course.modules).map(async (item) => {
+      const { text: title, lang } = await itemTitle(course, item, locale);
+      return { kind: item.kind, moduleId: item.moduleId, id: item.id, href: localePath(locale, item.path), title, lang };
+    }),
+  );
 }
 
 /** Code shown in the editor when a student opens an exercise. */

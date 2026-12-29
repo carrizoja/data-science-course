@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import AdjacentLinks from "../../../../components/AdjacentLinks.astro";
 import Exercise from "../../../../components/Exercise.astro";
+import LessonCompletion from "../../../../components/progress/LessonCompletion";
 import { contentLocale, findModule, getCourse, getLesson, itemTitle } from "../../../../course/load";
 import { courseItems } from "../../../../course/order";
 import { localePages } from "../../../../i18n/pages";
@@ -60,6 +61,7 @@ const description = lesson?.data.description ?? pick(module.summary, lang);
           <div class="lesson-text" lang={contentLang}>
             <Content components={{ Exercise }} />
           </div>
+          <LessonCompletion client:load locale={locale} moduleId={item.moduleId} lessonId={item.id} />
         </>
       )
     }

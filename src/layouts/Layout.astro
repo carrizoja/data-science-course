@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import ProgressNotice from "../components/progress/ProgressNotice";
 import { site } from "../config/site";
 import { localePath, locales, ui, type Locale } from "../i18n";
 import "../styles/global.css";
@@ -63,6 +64,7 @@ const outlinePath = localePath(locale, "/course/");
       </div>
     </header>
     <main id="content" class="grow">
+      <ProgressNotice client:load locale={locale} />
       <slot />
     </main>
   </body>

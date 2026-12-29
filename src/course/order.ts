@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/locale";
 import type { CourseModule } from "./validate";
 
 export type CourseItem = {
@@ -9,6 +10,9 @@ export type CourseItem = {
   path: string;
   minutes: number;
 };
+
+/** What a component in the browser needs to refer to an item and link to it. */
+export type ItemLink = Pick<CourseItem, "kind" | "moduleId" | "id"> & { href: string; title: string; lang: Locale };
 
 export function sortModules<T extends { order: number }>(modules: T[]): T[] {
   return modules.toSorted((a, b) => a.order - b.order);

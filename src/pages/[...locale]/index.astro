@@ -1,9 +1,9 @@
 ---
 import ModuleChart from "../../components/ModuleChart.astro";
-import { getCourse } from "../../course/load";
-import { courseItems } from "../../course/order";
+import ContinueLink from "../../components/progress/ContinueLink";
+import { courseLinks, getCourse } from "../../course/load";
 import { localePages } from "../../i18n/pages";
-import { localePath, ui } from "../../i18n";
+import { ui } from "../../i18n";
 import Layout from "../../layouts/Layout.astro";
 
 export const getStaticPaths = () => localePages;
@@ -11,7 +11,7 @@ export const getStaticPaths = () => localePages;
 const { locale } = Astro.props;
 const text = ui[locale];
 const course = await getCourse();
-const first = courseItems(course.modules)[0];
+const links = await courseLinks(course, locale);
 const firstModule = course.modules[0];
 const sample = `temperatures = [18, 25, 21]\nprint(max(temperatures))`;
 ---
@@ -22,17 +22,15 @@ const sample = `temperatures = [18, 25, 21]\nprint(max(temperatures))`;
       <div>
         <h1 class="text-display">{text.homeTitle}</h1>
         <p class="mt-6 max-w-[38rem] text-xl">{text.homeIntro}</p>
-        <p class="mt-8">
+        <div class="mt-8">
           {
-            first ? (
-              <a href={localePath(locale, first.path)} class="button">
-                {text.startCourse}
-              </a>
+            links.length > 0 ? (
+              <ContinueLink client:load locale={locale} items={links} />
             ) : (
               <strong>{text.noModules}</strong>
             )
           }
-        </p>
+        </div>
       </div>
       <figure class="min-w-0">
         <pre class="code bg-white" tabindex="0" role="region" aria-label="Python"><code>{sample}</code></pre>

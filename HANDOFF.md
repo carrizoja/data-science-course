@@ -12,10 +12,11 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
 - There is no real course content yet, so the normal build shows an empty course. Browser tests build the small course in `tests/fixtures/content`.
+- Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Graded lab and quiz pages are placeholders that say "not ready yet". Exercises show their starter code but cannot run.
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
-- Groups 1 and 2 are done: 12 of 47 tasks.
-- **GitHub Copilot implements the remaining groups, 3 to 9, on its own.** Its instructions are in `.github/copilot-instructions.md`.
+- Groups 1 to 3 are done: 17 of 47 tasks.
+- **Claude Code implements the remaining groups.** It took over from GitHub Copilot on 2026-12-29, before Copilot had pushed any work. The notes for each group in `.github/copilot-instructions.md` still apply.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
 ## Read these first
@@ -123,6 +124,7 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-29, Claude Code:** Took over from Copilot. Group 3 done. Type check, 80 unit tests, and 92 browser tests (Chromium and WebKit) pass. Lab and quiz results already count toward completion, but nothing saves them until groups 5 and 6. The outline page loads about 97 KB of compressed JavaScript, mostly React. Next: task 4.1.
 - **2026-12-22, Claude Code:** Handed groups 3 to 9 to GitHub Copilot. No code changes. Next: task 3.1.
 - **2026-12-22, Claude Code:** Group 2 done. 43 unit tests and 60 browser tests (Chromium and WebKit, with axe and 320-pixel checks) pass. To see pages with content, run `CONTENT_ROOT=tests/fixtures/content npm run dev`. Next: group 3 or 4.
 - **2026-12-22, Claude Code:** Tasks 1.4 and 1.5 done. The system libraries are installed, and the browser test passes in Chromium and WebKit. Next: task 2.1.
