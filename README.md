@@ -27,7 +27,8 @@ sudo npx playwright install-deps chromium webkit
 | `npm run dev` | Starts the development server at `http://localhost:4321` |
 | `npm run check` | Checks types in Astro and TypeScript files |
 | `npm test` | Runs unit tests |
-| `npm run test:e2e` | Builds the site and runs browser tests in Chromium and WebKit |
+| `npm run test:e2e` | Builds the fixture course and runs browser tests in Chromium and WebKit |
+| `npm run test:e2e:real` | Builds the real course and runs the real-content browser tests in Chromium and WebKit |
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site locally |
 
