@@ -1,6 +1,6 @@
 # Handoff: Data Science Course
 
-You are a coding agent taking over this project. Planning is finished and implementation has started. This file tells you what to build, where the details are, and which rules to follow.
+You are a coding agent taking over this project. The platform is nearly complete, and the course content is next. This file tells you what to build, where the details are, and which rules to follow.
 
 ## Goal
 
@@ -18,8 +18,20 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
 - Groups 1 to 5 are done: 29 of 47 tasks.
-- **Claude Code implements the remaining groups.** It took over from GitHub Copilot on 2026-12-29, before Copilot had pushed any work. The notes for each group in `.github/copilot-instructions.md` still apply.
+- **The next agent continues from task 6.1**, with any tool. Only one agent works at a time.
+- The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
+
+## What is left
+
+| Group | Work | Tasks |
+|---|---|---|
+| 6 | Quizzes: scoring and the quiz page | 2 |
+| 7 | Module 1 in English: authoring guide, five lessons, graded lab, quiz | 9 |
+| 8 | Module 1 in Spanish | 3 |
+| 9 | Integration checks on the real content | 4 |
+
+Notes for each group are in `.github/copilot-instructions.md`. They apply to every tool.
 
 ## Read these first
 
@@ -51,6 +63,8 @@ Do not reopen these without asking the project owner:
 - **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The project uses 22.24.0 from `.nvmrc`. Run `nvm use` in the project folder before other commands.
 - **TypeScript:** stay on version 6. `@astrojs/check` 0.9.12 does not support version 7.
 - **Astro servers run in the background for agents.** Astro 7 detects coding agents and detaches `astro dev` and `astro preview`. Stop them with `npx astro dev stop` or `npx astro preview stop`, or add `--ignore-lock` to keep them in the foreground.
+- **Leftover preview servers:** stopping `npx astro preview` can leave its Node.js process running. If port 4321 is busy, find the process that owns it, for example with `ss -ltnp`.
+- **Slow first load in tests:** loading Python can take more than 5 seconds when browser tests run in parallel. `tests/e2e/exercises.spec.ts` waits up to 20 seconds.
 - **`npm audit fix --force`:** do not run it. It downgrades Astro to version 5. The reported issues are in Astro's build-time SVG tooling.
 - **Pyodide 314.0.8:** needs a module-type worker (`{ type: "module" }`).
 - **Pyodide load failures:** Pyodide never reports a failed download of its WebAssembly file, so `src/python/worker.ts` watches for it. Check that this still works when you update Pyodide.
@@ -84,24 +98,9 @@ Library versions were checked in December 2026. Use current official documentati
 - Do not start on items listed as out of scope in `proposal.md`.
 - Report failed or skipped checks plainly. Do not mark a task as done if its verification did not run.
 
-## If more than one agent is working
-
-By default, **one agent works at a time**. The next agent continues from the first unchecked task and the notes at the end of this file.
-
-To work in parallel, first finish groups 1 and 2 with a single agent and commit them. Then give each agent its own Git branch and worktree:
-
-| Track | Task groups | Main area |
-|---|---|---|
-| A | 3, then 6 | Progress, then quizzes |
-| B | 4, then 5 | Python runtime, then exercises |
-| C | 7, then 8 | Module 1 content in English, then Spanish |
-
-- **Agree on the `ProgressStore` interface before splitting.** Task 5.4 needs track A's store, and so do quizzes.
-- **Track C depends on track B.** Lesson prose can start early, but exercises cannot be verified until tasks 4.2, 4.3, and 5.7 are done.
-- **Shared files:** interface dictionaries, content schemas, `package.json`, and `tasks.md` are likely to conflict. Keep edits small and merge often.
-- **Group 9** runs last, with one agent, after everything is merged.
-
 ## Starting each tool
+
+OpenCode and Copilot in the editor or terminal work on the local folder, so they see every commit. Copilot's cloud agent sees only what is on GitHub.
 
 Open the tool at the repository root and send this prompt:
 
@@ -111,8 +110,6 @@ Implement the OpenSpec change add-course-platform-and-module-1, starting
 from the first unchecked task in tasks.md. Follow the rules in HANDOFF.md.
 Before you stop, update tasks.md and the session notes in HANDOFF.md.
 ```
-
-For parallel work, add: `Work only on track <A, B, or C>.`
 
 OpenSpec workflow skills are in `.agents/skills/`. If your tool does not load them automatically, read `.agents/skills/openspec-apply-change/SKILL.md`. GitHub Copilot also has `.github/agents/openspec.agent.md`. Copilot's cloud agent works from the GitHub repository, so it only sees commits that have been pushed.
 
@@ -129,6 +126,7 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-29, Claude Code:** Updated this file so OpenCode or Copilot can continue. No code changes. Next: task 6.1.
 - **2026-12-29, Claude Code:** Fixed the findings from the review of groups 3 and 4. Group 5 done. Type check, 162 unit tests, and 128 browser tests pass. The code editor adds about 124 KB of compressed JavaScript to lesson pages, so include it when measuring in task 9.3. Next: task 6.1.
 - **2026-12-29, Claude Code:** Group 4 done. Loading, stopping, and restarting Python work in Chromium and WebKit without special headers. Type check, 115 unit tests, and 112 browser tests pass. Found and handled a Pyodide problem: a failed WebAssembly download was never reported. Next: task 5.1.
 - **2026-12-29, Claude Code:** Took over from Copilot. Group 3 done. Type check, 80 unit tests, and 92 browser tests (Chromium and WebKit) pass. Lab and quiz results already count toward completion, but nothing saves them until groups 5 and 6. The outline page loads about 97 KB of compressed JavaScript, mostly React. Next: task 4.1.

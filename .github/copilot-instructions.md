@@ -1,15 +1,13 @@
 # Instructions for GitHub Copilot
 
-> **On hold since 2026-12-29:** Claude Code took over the implementation. Do not start work unless the owner asks. See `HANDOFF.md` for the current state.
+You are implementing the OpenSpec change `add-course-platform-and-module-1`: a bilingual data science course site for people who have never programmed. You are the only agent working on it. Other tools, such as OpenCode, can follow these instructions too.
 
-You are implementing the OpenSpec change `add-course-platform-and-module-1`: a bilingual data science course site for people who have never programmed. You are the only agent working on it.
-
-Groups 1 and 2 are done. Your work is **groups 3 to 9 in `tasks.md`**, 35 tasks, in order.
+Groups 1 to 5 are done. Your work is **groups 6 to 9 in `tasks.md`**, 18 tasks, in order, starting with task 6.1.
 
 ## Before you write code
 
-1. Start from the branch `feat/course-platform-module-1`. `main` has only early planning files.
-2. Read `HANDOFF.md`, then the files it lists under "Read these first". Ignore its section about several agents.
+1. Start from the branch `feat/course-platform-module-1`. `main` has only early planning files. The branch must contain the commit `feat: let students run, check, and reset exercises and graded labs`. If it does not, stop and ask the owner to push.
+2. Read `HANDOFF.md`, then the files it lists under "Read these first".
 3. Set up and confirm that everything passes before you change anything:
 
    ```bash
@@ -57,31 +55,29 @@ Groups 1 and 2 are done. Your work is **groups 3 to 9 in `tasks.md`**, 35 tasks,
 | Interface text | `src/i18n/en.ts` and `es.ts`. Add every entry to both |
 | Links in the right language | `localePath` in `src/i18n/locale.ts` |
 | Course text with English fallback | `pick(text, contentLocale)`, not the page language |
+| Read progress in a component | `useProgress` in `src/progress/use-progress.ts` |
+| Change progress | `progressStore.update`, with a pure function like those in `src/progress/labs.ts` |
+| What counts as completed | `src/progress/completion.ts` |
+| Confirmation dialog | `src/components/progress/ConfirmDialog.tsx` |
+| Run or check Python | The shared `python` client in `src/python/client.ts` |
+| Exercise in a lesson | `<Exercise id="lab-id" />` in the MDX file |
 | Colors, type, buttons, code areas | `src/styles/global.css`. Do not add new colors without a reason |
 
 ## Notes for each group
 
-**Group 3, progress**
-- Lesson IDs are unique only inside a module. Save lessons as `<module>/<lesson>`, labs by lab ID, and quizzes by module ID.
-- The bars in the outline show duration. Do not turn them into progress bars. Show completion with a mark and text, not with color alone.
-- Pages are static, so reserve space for completion marks to avoid layout shifts.
-
-**Group 4, Python runtime**
-- This is the riskiest group. If something in `design.md` does not work in WebKit, stop and report it before building on top of it.
-- The step that copies Pyodide must run before `dev`, `build`, and the browser tests. `public/pyodide/` is ignored by Git.
-- Labs in `tests/fixtures/content/labs/` have no `checks.py` yet. Add them here.
-- Stop code by terminating the worker. Do not add COOP or COEP headers.
-
-**Group 5, exercises**
-- `src/components/Exercise.astro` currently shows only the starter code. Keep its server-rendered text and its `<noscript>` message when you add the React component.
-- Pass text from Astro to React as props. Do not import `src/course/load.ts` in browser code.
-- Remove the "not ready yet" message from the graded lab page when it works.
-
 **Group 6, quizzes**
-- Remove the "not ready yet" message from the quiz page, and delete `notReady` from both dictionaries.
+- Save results under the module ID: `quizzes[moduleId] = { bestScore, passedAt }`. `bestScore` is a percentage from 0 to 100 that is not rounded, so compare it with 70 directly.
+- Put the update in a pure function next to `src/progress/labs.ts`. A lower later score must not change `bestScore` or `passedAt`. Completion and the outline already read these values.
+- Pass the quiz text from Astro as props in one language, as `exerciseData` in `src/course/load.ts` does for exercises. Do not import `load.ts` in browser code.
+- A button that becomes `disabled` loses the keyboard focus. Use `aria-disabled`, like `Control` in `src/components/exercise/Exercise.tsx`. Announce results with `role="status"`.
+- Remove the "not ready yet" message from the quiz page, and delete `notReady` from both dictionaries. Keep the `<noscript>` message.
 
 **Group 7, Module 1 in English**
-- Real content goes in `src/content/`, with the same structure as `tests/fixtures/content/`. Use the module ID `python-basics`.
+- Real content goes in `src/content/`, with the same structure as `tests/fixtures/content/`. Use the module ID `python-basics`. The folder does not exist yet.
+- Each lab folder needs `lab.json`, `starter.py`, `solution.py`, `checks.py`, another correct solution in `accepted/`, and a wrong answer in `rejected/`. `npm test` runs them all with real Python.
+- A check is a function that takes `result` and returns `True` or `False`. `prints_total` uses the message `prints-total`. `result` has `output`, `variables`, `tree`, `error`, and `rerun(name=value)`. See decision 6 in `design.md`.
+- For decisions and loops, use `rerun` with other values, and put a hard-coded answer in `rejected/`.
+- `input()` does not work in exercises. Use variables with starting values.
 - Start with `"locales": ["en"]`. Add `"es"` in group 8, when the translation is complete.
 - Readers have never programmed. Use short sentences, explain each new term when it first appears, and never use an idea before it is taught. Functions are not part of this module.
 
@@ -90,6 +86,7 @@ Groups 1 and 2 are done. Your work is **groups 3 to 9 in `tasks.md`**, 35 tasks,
 
 **Group 9, integration**
 - The existing browser tests use the fixture course. The tests for tasks 9.1 and 9.4 need a build of the real content, so give them their own output folder and port.
+- Lesson pages load about 124 KB of compressed JavaScript for the code editor, besides React. Include it in the measurements for task 9.3.
 
 ## When you finish
 
