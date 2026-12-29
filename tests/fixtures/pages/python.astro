@@ -1,0 +1,14 @@
+---
+/** Gives browser tests direct access to the Python client. Only part of the fixture build. */
+---
+
+<!doctype html>
+<html lang="en">
+  <head><title>Python client</title></head>
+  <body style="height: 5000px">
+    <script>
+      import { python } from "../../../src/python/client";
+      Object.assign(window, { python });
+    </script>
+  </body>
+</html>

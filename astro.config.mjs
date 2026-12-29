@@ -5,6 +5,17 @@ import { defineConfig, fontProviders } from "astro/config";
 
 const fontFile = (name) => `@fontsource-variable/atkinson-hyperlegible-${name}.woff2`;
 
+/** Adds pages that only browser tests need, and only when they build the fixture course. */
+const testPages = {
+  name: "test-pages",
+  hooks: {
+    "astro:config:setup": ({ injectRoute }) => {
+      if (process.env.CONTENT_ROOT !== "tests/fixtures/content") return;
+      injectRoute({ pattern: "/test/python", entrypoint: "./tests/fixtures/pages/python.astro" });
+    },
+  },
+};
+
 export default defineConfig({
   output: "static",
   // Public address of the site. Needed before publishing, for links between languages.
@@ -17,7 +28,7 @@ export default defineConfig({
     locales: ["en", "es"],
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [react(), mdx()],
+  integrations: [react(), mdx(), testPages],
   markdown: {
     shikiConfig: { theme: "github-light-high-contrast" },
   },
@@ -48,5 +59,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    worker: { format: "es" },
   },
 });
