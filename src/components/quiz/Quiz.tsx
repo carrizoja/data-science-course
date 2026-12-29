@@ -192,7 +192,17 @@ export default function Quiz({ locale, contentLocale, data }: Props) {
         )}
       </div>
       <div className="mt-6">
-        <button type="button" className="button" onClick={advance}>
+        {/* The same button submits and moves on, so a double click or a held key must not skip the feedback. */}
+        <button
+          type="button"
+          className="button"
+          onClick={(event) => {
+            if (event.detail <= 1) advance();
+          }}
+          onKeyDown={(event) => {
+            if (event.repeat && event.key === "Enter") event.preventDefault();
+          }}
+        >
           {!submitted ? text.quizSubmitAnswer : index === total - 1 ? text.quizSeeResults : text.quizNextQuestion}
         </button>
       </div>

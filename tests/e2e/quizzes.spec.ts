@@ -137,3 +137,28 @@ test("keyboard focus follows the student to the next question, the results, and 
   await expect(question).toBeFocused();
   await expectAccessible(page);
 });
+
+test("a double click on Submit answer does not skip the feedback", async ({ page }) => {
+  await page.goto(quiz);
+  await page.getByRole("radio", { name: "Right", exact: true }).check();
+  // The feedback usually moves the button away from the pointer. These events cover the case where it stays in place.
+  await button(page, "Submit answer").dispatchEvent("click", { detail: 1 });
+  await button(page, "Next question").dispatchEvent("click", { detail: 2 });
+  await expect(progressText(page, 1)).toBeVisible();
+  await expect(page.getByText("Because.")).toBeVisible();
+  await button(page, "Next question").click();
+  await expect(progressText(page, 2)).toBeVisible();
+});
+
+test("holding Enter on Submit answer does not skip the feedback", async ({ page }) => {
+  await page.goto(quiz);
+  await page.getByRole("radio", { name: "Right", exact: true }).check();
+  await button(page, "Submit answer").focus();
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(progressText(page, 1)).toBeVisible();
+  await expect(page.getByText("Because.")).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(progressText(page, 2)).toBeVisible();
+});
