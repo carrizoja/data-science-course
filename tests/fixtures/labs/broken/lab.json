@@ -1,0 +1,27 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Broken",
+    "es": "Broken"
+  },
+  "instructions": {
+    "en": "Deliberately broken, to test the lab test.",
+    "es": "Deliberately broken, to test the lab test."
+  },
+  "hints": [
+    {
+      "en": "None",
+      "es": "None"
+    }
+  ],
+  "messages": {
+    "says-pass": {
+      "en": "Pass",
+      "es": "Pass"
+    },
+    "says-pass-twice": {
+      "en": "Twice",
+      "es": "Twice"
+    }
+  }
+}

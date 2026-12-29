@@ -1,0 +1,45 @@
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { labSchema } from "../../../src/course/schema";
+import type { PythonRunner } from "../../../src/python/runtime";
+
+/**
+ * Proves that a lab can be solved and that its checks work. Returns one message per
+ * problem. Next to `solution.py` and `starter.py`, each lab needs other correct
+ * solutions in `accepted/` and wrong answers in `rejected/`.
+ */
+export async function verifyLab(python: PythonRunner, folder: string): Promise<string[]> {
+  const problems: string[] = [];
+  const read = (path: string) => readFile(join(folder, path), "utf8");
+  const checks = await read("checks.py");
+  const ids = new Set<string>();
+
+  const expectPass = async (path: string) => {
+    const result = python.check(await read(path), checks, () => {});
+    if (result.error) return problems.push(`${path} fails: ${result.error.type}: ${result.error.message}`);
+    for (const { id, passed, problem } of result.checks) {
+      ids.add(id);
+      if (!passed) problems.push(`${path} does not pass ${id}${problem ? ` (${problem.type}: ${problem.name})` : ""}`);
+    }
+  };
+  const expectFailure = async (path: string) => {
+    const result = python.check(await read(path), checks, () => {});
+    if (!result.error && result.checks.every(({ passed }) => passed)) problems.push(`${path} passes every check`);
+  };
+
+  await expectPass("solution.py");
+  await expectFailure("starter.py");
+  for (const [name, verify] of [
+    ["accepted", expectPass],
+    ["rejected", expectFailure],
+  ] as const) {
+    const files = (await readdir(join(folder, name)).catch(() => [])).filter((file) => file.endsWith(".py"));
+    if (files.length === 0) problems.push(`${name}/ has no Python files`);
+    for (const file of files.toSorted()) await verify(`${name}/${file}`);
+  }
+
+  const messages = Object.keys(labSchema.parse(JSON.parse(await read("lab.json"))).messages);
+  for (const id of ids) if (!messages.includes(id)) problems.push(`lab.json has no message for ${id}`);
+  for (const id of messages) if (!ids.has(id)) problems.push(`the message ${id} has no check`);
+  return problems;
+}
