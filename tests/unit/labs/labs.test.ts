@@ -23,6 +23,7 @@ test("a broken lab is reported", async () => {
     "solution.py does not pass says-fail",
     "accepted/other.py fails: NameError: name 'scre' is not defined. Did you mean: 'score'?",
     "rejected/correct.py passes every check",
+    "rejected/crashes.py fails before its checks run: NameError: name 'scre' is not defined",
     "lab.json has no message for says-fail",
     "the message says-pass-twice has no check",
   ]);

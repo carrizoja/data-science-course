@@ -70,7 +70,7 @@ Each lab is a folder at `labs/<lab-id>/`.
   - `rerun(name=value)` runs the student's code again with a different starting value for a top-level variable. Use it in decision and loop exercises so a hard-coded answer fails. The variable must be assigned at the top level of the code, such as in the starter.
   - Checks judge results, not the exact code. Return a boolean; the page shows the matching message from `lab.json` in the student's language.
 - `accepted/`: at least one more correct solution that passes every check. It should use a different approach from `solution.py`.
-- `rejected/`: at least one wrong solution that fails at least one check. For decision and loop exercises, include a hard-coded answer. When a check reruns the code, compare the printed output too, and include an answer that calculates the variables but prints fixed values.
+- `rejected/`: at least one wrong solution that runs without errors but fails at least one check. For decision and loop exercises, include a hard-coded answer. When a check reruns the code, compare the printed output too, and include an answer that calculates the variables but prints fixed values.
 
 `input()` does not work in exercises because Python runs in a worker. Put the starting values in the starter code and let students use variables instead. Module 1 students have not learned functions, so exercises must not require defining functions or use function calls other than the ones taught in the lessons.
 

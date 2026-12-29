@@ -24,6 +24,9 @@ export async function verifyLab(python: PythonRunner, folder: string): Promise<s
   };
   const expectFailure = async (path: string) => {
     const result = python.check(await read(path), checks, () => {});
+    if (result.error && path !== "starter.py") {
+      return problems.push(`${path} fails before its checks run: ${result.error.type}: ${result.error.message}`);
+    }
     if (!result.error && result.checks.every(({ passed }) => passed)) problems.push(`${path} passes every check`);
   };
 
