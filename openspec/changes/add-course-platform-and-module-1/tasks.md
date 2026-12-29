@@ -56,7 +56,7 @@
 - [x] 7.3 Write lesson 2, Variables and Types, with its exercises, and verify the content and lab tests pass
 - [x] 7.4 Write lesson 3, Making Decisions, with its exercises, and verify hard-coded answers fail the lab tests
 - [x] 7.5 Write lesson 4, Lists, with its exercises, and verify the content and lab tests pass
-- [ ] 7.6 Write lesson 5, Loops, with its exercises, and verify hard-coded answers fail the lab tests
+- [x] 7.6 Write lesson 5, Loops, with its exercises, and verify hard-coded answers fail the lab tests
 - [ ] 7.7 Write the graded lab, which analyzes a small list of values using only Module 1 concepts, and verify at least two different correct solutions pass
 - [ ] 7.8 Write the module quiz with at least 8 questions, and verify the content test confirms every lesson is covered
 - [ ] 7.9 Check that no lesson, lab, or quiz uses a concept before it is taught, and record the result in the authoring guide's concept list

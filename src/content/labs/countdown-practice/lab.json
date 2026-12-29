@@ -1,0 +1,28 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Countdown"
+  },
+  "instructions": {
+    "en": "count is set for you. Use a while loop to print count, then count - 1, down to 1. After the loop, print Go!"
+  },
+  "hints": [
+    {
+      "en": "Use while count > 0:."
+    },
+    {
+      "en": "Inside the loop, print count and then set count = count - 1."
+    }
+  ],
+  "messages": {
+    "counts-down": {
+      "en": "Print 5, 4, 3, 2, 1 and then Go!, each on its own line."
+    },
+    "uses-a-while-loop": {
+      "en": "Use a while loop for the countdown."
+    },
+    "works-with-other-starts": {
+      "en": "Change count inside the loop so other starting values work too."
+    }
+  }
+}
