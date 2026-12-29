@@ -1,0 +1,28 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Convert text to a number"
+  },
+  "instructions": {
+    "en": "number_text is text that looks like a number. Convert it with int() and store the result in number. Store number + 5 in later, then print later."
+  },
+  "hints": [
+    {
+      "en": "Use int(number_text) to get a whole number."
+    },
+    {
+      "en": "Write number = int(number_text), then later = number + 5, then print(later)."
+    }
+  ],
+  "messages": {
+    "converts-text": {
+      "en": "Store the whole number from number_text in number."
+    },
+    "prints-later": {
+      "en": "Store number + 5 in later and print it. It should be 30."
+    },
+    "works-with-other-text": {
+      "en": "Convert number_text with int() so that other starting values work too."
+    }
+  }
+}

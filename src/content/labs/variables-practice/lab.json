@@ -1,0 +1,25 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Calculate a total"
+  },
+  "instructions": {
+    "en": "Keep the lines that set price and quantity. Store price * quantity in total, then print total."
+  },
+  "hints": [
+    {
+      "en": "Use * to multiply."
+    },
+    {
+      "en": "Write total = price * quantity, then print(total)."
+    }
+  ],
+  "messages": {
+    "prints-total": {
+      "en": "Store the result in total and print it. It should be 12."
+    },
+    "works-with-other-values": {
+      "en": "Calculate total from price and quantity instead of writing a fixed number."
+    }
+  }
+}

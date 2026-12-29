@@ -53,7 +53,7 @@
 
 - [x] 7.1 Write the authoring guide covering lesson structure, beginner-friendly style, lab files, and updating both languages, and verify it by following it for lesson 1
 - [x] 7.2 Write lesson 1, Your First Program, with its exercises, and verify the content and lab tests pass
-- [ ] 7.3 Write lesson 2, Variables and Types, with its exercises, and verify the content and lab tests pass
+- [x] 7.3 Write lesson 2, Variables and Types, with its exercises, and verify the content and lab tests pass
 - [ ] 7.4 Write lesson 3, Making Decisions, with its exercises, and verify hard-coded answers fail the lab tests
 - [ ] 7.5 Write lesson 4, Lists, with its exercises, and verify the content and lab tests pass
 - [ ] 7.6 Write lesson 5, Loops, with its exercises, and verify hard-coded answers fail the lab tests
