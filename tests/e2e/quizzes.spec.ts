@@ -113,3 +113,27 @@ test("leaving midway discards the attempt and keeps an earlier best score", asyn
     "first-steps": { bestScore: 90, passedAt: when },
   });
 });
+
+test("keyboard focus follows the student to the next question, the results, and a new attempt", async ({ page }) => {
+  await page.goto(quiz);
+  const question = page.getByRole("group");
+  await expect(progressText(page, 1)).toBeVisible();
+  await expect(question).not.toBeFocused();
+  for (let current = 1; current <= 8; current++) {
+    await answer(page, true);
+    await button(page, current === 8 ? "See results" : "Next question").press("Enter");
+    if (current < 8) {
+      await expect(progressText(page, current + 1)).toBeVisible();
+      await expect(question).toBeFocused();
+    }
+  }
+  await expect(
+    page.getByRole("group", { name: "You answered 8 of 8 questions correctly. You passed the quiz." }),
+  ).toBeFocused();
+  await expectAccessible(page);
+
+  await button(page, "Try again").press("Enter");
+  await expect(progressText(page, 1)).toBeVisible();
+  await expect(question).toBeFocused();
+  await expectAccessible(page);
+});

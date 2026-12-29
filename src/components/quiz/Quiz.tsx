@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { localePath, ui, type Locale } from "../../i18n";
 import { passesQuiz, passingScore, recordQuiz, scoreQuiz } from "../../progress/quizzes";
 import { progressStore } from "../../progress/use-progress";
@@ -36,6 +36,16 @@ export default function Quiz({ locale, contentLocale, data }: Props) {
   const [attempt, setAttempt] = useState<Attempt[]>([]);
   const [notice, setNotice] = useState("");
   const [finished, setFinished] = useState(false);
+  const questionRef = useRef<HTMLFieldSetElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const moveFocus = useRef(false);
+
+  // Keyboard and screen reader users continue at the new content, but opening the page does not move focus.
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    (finished ? resultRef : questionRef).current?.focus();
+  }, [index, finished]);
 
   const total = data.questions.length;
   const question = data.questions[index]!;
@@ -62,6 +72,7 @@ export default function Quiz({ locale, contentLocale, data }: Props) {
       submit();
       return;
     }
+    moveFocus.current = true;
     if (index < total - 1) {
       setIndex(index + 1);
       setSelected(null);
@@ -73,6 +84,7 @@ export default function Quiz({ locale, contentLocale, data }: Props) {
   }
 
   function retake() {
+    moveFocus.current = true;
     setIndex(0);
     setSelected(null);
     setSubmitted(false);
@@ -92,9 +104,9 @@ export default function Quiz({ locale, contentLocale, data }: Props) {
       .filter((lesson, position, all) => all.findIndex((entry) => entry.id === lesson.id) === position);
     return (
       <div lang={locale} className="mt-4">
-        <div role="status">
-          <p className="text-lg font-bold">{text.quizScore(correctCount, total)}</p>
-          <p className="mt-2 font-bold">{passed ? text.quizPassed : text.quizFailed(passingScore)}</p>
+        <div ref={resultRef} tabIndex={-1} role="group" aria-labelledby="quiz-score quiz-verdict">
+          <p id="quiz-score" className="text-lg font-bold">{text.quizScore(correctCount, total)}</p>
+          <p id="quiz-verdict" className="mt-2 font-bold">{passed ? text.quizPassed : text.quizFailed(passingScore)}</p>
         </div>
         {lessons.length > 0 && (
           <div className="mt-6">
@@ -121,8 +133,8 @@ export default function Quiz({ locale, contentLocale, data }: Props) {
 
   return (
     <div lang={locale} className="mt-4">
-      <p className="text-base font-bold">{text.quizQuestion(index + 1, total)}</p>
-      <fieldset className="mt-4">
+      <p id="quiz-progress" className="text-base font-bold">{text.quizQuestion(index + 1, total)}</p>
+      <fieldset ref={questionRef} tabIndex={-1} aria-describedby="quiz-progress" className="mt-4">
         <legend className="text-xl font-bold" lang={contentLocale}>
           {question.prompt}
         </legend>
