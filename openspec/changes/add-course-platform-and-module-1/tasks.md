@@ -63,7 +63,7 @@
 
 ## 8. Module 1 in Spanish
 
-- [ ] 8.1 Create a short glossary of technical terms for consistent translation, and verify the authoring guide links to it
+- [x] 8.1 Create a short glossary of technical terms for consistent translation, and verify the authoring guide links to it
 - [ ] 8.2 Translate the five lessons, and verify the content test passes with Spanish declared for the module
 - [ ] 8.3 Translate lab and quiz text, including hints, messages, and explanations, and verify the content test reports no missing text
 

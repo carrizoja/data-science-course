@@ -94,7 +94,7 @@ Each lab is a folder at `labs/<lab-id>/`.
    - Spanish text in every `lab.json` (`title`, `instructions`, `hints`, `messages`).
    - Spanish text in `quizzes/<module-id>.json` (`prompt`, option `text`, `explanation`).
 3. Do not translate code, file names, IDs, variable names used by checks, or Python output. Starter code, solutions, and checks are shared by all languages, so an exercise behaves the same in both.
-4. Use neutral Spanish and address the reader as "tú", as `src/i18n/es.ts` does. Keep terms consistent with the Spanish glossary (`GLOSSARY.md`).
+4. Use neutral Spanish and address the reader as "tú", as `src/i18n/es.ts` does. Keep terms consistent with the [Spanish glossary](GLOSSARY.md).
 5. Run `npm test` and `npm run build`. A declared language with missing text fails the content test and the build.
 6. Until a module is complete in Spanish, keep it out of `locales`: Spanish addresses then show the English content with a notice.
 
