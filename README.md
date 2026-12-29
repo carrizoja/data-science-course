@@ -49,6 +49,7 @@ To run browser tests in one browser only, use `npm run test:e2e -- --project=chr
 | `scripts/` | Copies the Python runtime into `public/pyodide/` before `dev` and `build` |
 | `tests/unit/` | Unit tests (Vitest) |
 | `tests/e2e/` | Browser tests (Playwright) |
+| `src/content/` | Course modules, lessons, labs, and quizzes. See `src/content/AUTHORING.md` before writing or translating content |
 | `tests/fixtures/content/` | Small sample course used by browser tests |
 | `openspec/` | Requirements, design, and task list |
 | `HANDOFF.md` | Guide for coding agents working on the project |

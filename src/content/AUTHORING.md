@@ -1,0 +1,111 @@
+# Course content authoring guide
+
+Course content lives in `src/content/`. Browser tests use a separate sample course in `tests/fixtures/content/`, so editing real lessons does not break them.
+
+Rules that span several files (complete translations, listed exercises, quiz coverage, used labs) are checked by `validateCourse` in `src/course/validate.ts`. `npm test` runs the content test for the real course (`tests/unit/course/content.test.ts`) and the lab tests (`tests/unit/labs/labs.test.ts`). `npm run build` stops when the content is incomplete.
+
+## Folder layout
+
+```
+src/content/
+├── modules/<module-id>.json
+├── lessons/<locale>/<module-id>/<lesson-id>.mdx
+├── labs/<lab-id>/
+│   ├── lab.json
+│   ├── starter.py
+│   ├── solution.py
+│   ├── checks.py
+│   ├── accepted/<alternative>.py
+│   └── rejected/<wrong>.py
+└── quizzes/<module-id>.json
+```
+
+IDs are lowercase words joined with hyphens. Content IDs are permanent: saved progress refers to them, so never rename a module, lesson, lab, exercise, or quiz ID after publishing it.
+
+## Module file
+
+`modules/<module-id>.json` defines one module. Its fields:
+
+- `order`: position in the course. Must be unique.
+- `locales`: languages in which the whole module is published. `"en"` is required. Start a new module with `["en"]` and add `"es"` only when every text is translated.
+- `title` and `summary`: `{ "en": "...", "es": "..." }`. Start with `en` only.
+- `lessons`: ordered list of `{ "id", "minutes" }`. Lesson IDs must not be `lab` or `quiz`.
+- `gradedLab`: `{ "id", "minutes" }`. The lab's `kind` must be `"graded"`.
+- `quiz`: `{ "minutes" }`. Duration lives in the module file so both languages show the same time.
+
+## Lesson files
+
+One MDX file per lesson and language at `lessons/<locale>/<module-id>/<lesson-id>.mdx`.
+
+Front matter:
+
+```mdx
+---
+title: Variables and Types
+description: Store values in names and work with numbers and text.
+goals:
+  - Store values in variables.
+  - Add, subtract, multiply, and divide numbers.
+---
+```
+
+- `title`, `description`, and at least one goal are required. The page shows them before the lesson body.
+- Write the lesson body as short sections with headings, small examples, and expected output.
+- Use fenced code blocks with `python` as the language.
+- Embed practice exercises with `<Exercise id="lab-id" />`. Every lesson needs at least one, and every language of the lesson must embed the same exercise IDs.
+- A graded lab must not be embedded in a lesson.
+
+## Lab files
+
+Each lab is a folder at `labs/<lab-id>/`.
+
+- `lab.json`: `kind` is `"practice"` or `"graded"`; `title`, `instructions`, `hints` (at least one), and `messages` are localized text. Every message key must match a check ID.
+- `starter.py`: the code in the editor. It must fail at least one check.
+- `solution.py`: one correct solution that passes every check.
+- `checks.py`: Python functions, one per check:
+  - A check takes `result` and returns `True` or `False`.
+  - The check ID is the function name with underscores changed to hyphens: `prints_total` becomes `prints-total`.
+  - Names that start with `_` are helpers and are not checks.
+  - `result` has `output` (printed text), `variables` (the student's variables), `tree` (the parsed syntax tree, for exercises that require a specific technique), `error`, and `rerun(**values)`.
+  - `rerun(name=value)` runs the student's code again with a different starting value for a top-level variable. Use it in decision and loop exercises so a hard-coded answer fails. The variable must be assigned at the top level of the code, such as in the starter.
+  - Checks judge results, not the exact code. Return a boolean; the page shows the matching message from `lab.json` in the student's language.
+- `accepted/`: at least one more correct solution that passes every check. It should use a different approach from `solution.py`.
+- `rejected/`: at least one wrong solution that fails at least one check. For decision and loop exercises, include a hard-coded answer.
+
+`input()` does not work in exercises because Python runs in a worker. Put the starting values in the starter code and let students use variables instead. Module 1 students have not learned functions, so exercises must not require defining functions or use function calls other than the ones taught in the lessons.
+
+## Beginner-friendly style
+
+- Write for someone who has never programmed. Use short sentences, common words, and active voice. Address the reader as "you".
+- Introduce one idea at a time. Explain every new term the first time it appears.
+- Never use a concept before the lesson that teaches it. Keep the concept list below up to date.
+- Show complete, small examples with the output the student will see.
+- Keep code short and readable. Use lowercase variable names with underscores.
+- Explain errors in plain language when they first appear; tell the student what to look for.
+- Avoid idioms, jokes, and cultural references that are hard to translate.
+- Code is not translated. Keywords, identifiers, printed values used by checks, and comments in code examples stay in English.
+
+## Updating both languages
+
+1. Write the English lesson, labs, and quiz first with `"locales": ["en"]`.
+2. To publish Spanish, add `"es"` to the module's `locales` and add:
+   - Spanish files at `lessons/es/<module-id>/<lesson-id>.mdx`, with the same `<Exercise>` IDs and code examples.
+   - Spanish text in `modules/<module-id>.json` (`title`, `summary`).
+   - Spanish text in every `lab.json` (`title`, `instructions`, `hints`, `messages`).
+   - Spanish text in `quizzes/<module-id>.json` (`prompt`, option `text`, `explanation`).
+3. Do not translate code, file names, IDs, variable names used by checks, or Python output. Starter code, solutions, and checks are shared by all languages, so an exercise behaves the same in both.
+4. Use neutral Spanish and address the reader as "tú", as `src/i18n/es.ts` does. Keep terms consistent with the Spanish glossary (`GLOSSARY.md`).
+5. Run `npm test` and `npm run build`. A declared language with missing text fails the content test and the build.
+6. Until a module is complete in Spanish, keep it out of `locales`: Spanish addresses then show the English content with a notice.
+
+## Concept list
+
+Concepts introduced in each lesson, in teaching order. Content may use a concept only in the lesson where it appears or a later one.
+
+| Lesson | Concepts introduced |
+|---|---|
+| 1. Your First Program (`first-program`) | program, running code, `print()` with one value, strings and quotes, numbers, comments `#`, reading an error message |
+| 2. Variables and Types (`variables-and-types`) | variables and assignment `=`, integers, floats, strings, arithmetic `+ - * /`, `print()` with several values, `type()`, converting with `str()`, `int()`, `float()` |
+| 3. Making Decisions (`making-decisions`) | booleans `True` and `False`, comparisons `== != < > <= >=`, `if`, `elif`, `else`, indentation and blocks |
+| 4. Lists (`lists`) | list literals, indexing from 0, last item with `-1`, `len()`, changing an item, `append()` |
+| 5. Loops (`loops`) | `for` over a list, `range()`, accumulator pattern, `while` loop, updating a counter |
