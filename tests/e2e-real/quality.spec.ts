@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { waitUntilInteractive } from "../e2e/ready";
 
 const lessons = ["first-program", "variables-and-types", "making-decisions", "lists", "loops"];
 
@@ -18,6 +19,7 @@ for (const path of pages) {
     page.on("pageerror", (error) => errors.push(error.message));
 
     await page.goto(path);
+    await waitUntilInteractive(page, path);
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
       .analyze();

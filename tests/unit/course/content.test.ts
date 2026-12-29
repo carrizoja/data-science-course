@@ -8,6 +8,10 @@ import type { Locale } from "../../../src/i18n/locale";
 const root = "src/content";
 const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
+/**
+ * Reads only the front matter that lessons use: one-line `title` and `description`, and `goals` as a list
+ * indented by two spaces. It is not a YAML parser. The build reads the same files with a real one.
+ */
 function parseLesson(text: string): { data: unknown; body: string } {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) throw new Error("Lesson has no front matter");
