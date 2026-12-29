@@ -72,7 +72,7 @@
 - [x] 9.1 Add a browser test that completes all of Module 1 from the home page in each language, and verify the module is shown as completed
 - [x] 9.2 Run axe and a 320-pixel overflow check on every page type in both languages, and verify there are no violations
 - [x] 9.3 Measure the first Python run on a throttled connection, and record the time and transfer size in the README
-- [ ] 9.4 Run the full test suite against the production build served as plain static files with no special headers, and verify it passes
+- [x] 9.4 Run the full test suite against the production build served as plain static files with no special headers, and verify it passes
 
 ## Workflow follow-up
 

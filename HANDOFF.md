@@ -1,6 +1,6 @@
 # Handoff: Data Science Course
 
-You are a coding agent taking over this project. The platform is nearly complete, and the course content is next. This file tells you what to build, where the details are, and which rules to follow.
+You are a coding agent taking over this project. The platform and Module 1 are complete, and the rest of the course content comes next. This file tells you what to build, where the details are, and which rules to follow.
 
 ## Goal
 
@@ -11,22 +11,19 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 ## Current state
 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
-- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests still build the small course in `tests/fixtures/content`.
+- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build Module 1. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
 - It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
-- Groups 1 to 8 are done: 43 of 47 tasks.
-- **The next agent continues from task 9.1**, with any tool. Only one agent works at a time.
+- Groups 1 to 9 are done: 47 of 47 tasks. All tracked work is complete; the owner follow-ups remain under "Workflow follow-up" in `tasks.md`.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
 - The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
 
 ## What is left
 
-| Group | Work | Tasks |
-|---|---|---|
-| 9 | Integration checks on the real content | 4 |
+All tasks in `tasks.md` are done. The remaining owner follow-ups are under "Workflow follow-up" there: a fluent Spanish speaker reviews Module 1, try it on a real phone and with someone who has never programmed, and choose the course name, hosting provider, and domain before publishing.
 
 Notes for each group are in `.github/copilot-instructions.md`. They apply to every tool.
 
@@ -123,6 +120,7 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-29, OpenCode:** Group 9 done. All 47 tasks complete. Added real-content browser suites (`tests/e2e-real/`, `playwright.real.config.ts`, `npm run test:e2e:real`) covering completing Module 1 in both languages, axe and 320-pixel checks on every real page, and Python on plain static files without special headers. Added `scripts/serve-static.mjs`; both browser suites now serve production builds as plain static files. Fixed a CodeMirror accessibility issue found by axe (editor textbox `tabindex="0"`). Recorded the throttled first-run measurement in the README. Checks: type check, 183 unit tests, 136 fixture browser tests, 46 real-content browser tests, real build (19 pages), `openspec validate --strict` pass. Remaining: owner follow-ups in `tasks.md`.
 - **2026-12-29, OpenCode:** Group 8 done: Spanish glossary (`src/content/GLOSSARY.md`) linked from the authoring guide, and Module 1 translated into Spanish (five lessons, all lab text, quiz). The content test passes with Spanish declared and reports no missing text. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages, Spanish pages use the Spanish content), and `openspec validate --strict` pass. Next: task 9.1.
 - **2026-12-29, OpenCode:** Group 7 done: authoring guide (`src/content/AUTHORING.md`), Module 1 in English (five lessons, ten practice labs, graded lab, 13-question quiz), content test (`tests/unit/course/content.test.ts`), and concept check recorded in the guide. Type check, 183 unit tests, 136 browser tests, the real-content build (19 pages), and `openspec validate --strict` pass. Next: task 8.1.
 - **2026-12-29, OpenCode:** Group 6 done: quiz scoring, best score, and the quiz page. Type check, 170 unit tests, and 136 browser tests pass. Next: task 7.1.

@@ -36,7 +36,9 @@ To see the small sample course used by browser tests, run `CONTENT_ROOT=tests/fi
 
 Before publishing, set `SITE_URL` to the public address when you build, for example `SITE_URL=https://example.com npm run build`. Links between languages need it.
 
-To run browser tests in one browser only, use `npm run test:e2e -- --project=chromium`.
+Both browser test commands build production output and serve it as plain static files with no special headers.
+
+To run browser tests in one browser only, use `npm run test:e2e -- --project=chromium` (or `npm run test:e2e:real -- --project=chromium`).
 
 ## First Python run
 
@@ -58,7 +60,7 @@ These are first-visit numbers. On later visits the browser cache serves the file
 | `src/python/` | Running and checking student code in a web worker |
 | `src/i18n/` | Interface text in English and Spanish |
 | `src/pages/`, `src/layouts/`, `src/components/` | Pages and their parts |
-| `scripts/` | Copies the Python runtime into `public/pyodide/` before `dev` and `build` |
+| `scripts/` | Copies the Python runtime into `public/pyodide/` before `dev` and `build`, and serves static builds for tests |
 | `tests/unit/` | Unit tests (Vitest) |
 | `tests/e2e/` | Browser tests (Playwright) |
 | `src/content/` | Course modules, lessons, labs, and quizzes. See `src/content/AUTHORING.md` before writing or translating content |

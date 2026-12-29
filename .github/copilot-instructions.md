@@ -2,7 +2,7 @@
 
 You are implementing the OpenSpec change `add-course-platform-and-module-1`: a bilingual data science course site for people who have never programmed. You are the only agent working on it. Other tools, such as OpenCode, can follow these instructions too.
 
-Groups 1 to 8 are done. Your work is **group 9 in `tasks.md`**, 4 tasks, in order, starting with task 9.1.
+Groups 1 to 9 are done. All tasks in `tasks.md` are complete; the remaining items are the owner follow-ups under "Workflow follow-up".
 
 ## Before you write code
 
