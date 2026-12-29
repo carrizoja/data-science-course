@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { waitUntilInteractive } from "../e2e/ready";
-
-const base = "/data-science-course";
+import { folder as base } from "./folder";
 
 test("every page, link, and file is found under the base path", async ({ page, baseURL }) => {
   test.setTimeout(60_000);

@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import { folder } from "./tests/e2e-base/folder";
 
-const baseURL = "http://localhost:4323/data-science-course/";
+const baseURL = `http://localhost:4323${folder}/`;
 
 export default defineConfig({
   testDir: "tests/e2e-base",
@@ -15,8 +16,8 @@ export default defineConfig({
   // Only that folder is served, so an address that forgets it is not found.
   webServer: {
     command:
-      "npm run build -- --outDir dist-base/data-science-course && node scripts/serve-static.mjs dist-base 4323",
-    env: { SITE_URL: "https://example.test", BASE_PATH: "/data-science-course" },
+      `npm run build -- --outDir dist-base${folder} && node scripts/serve-static.mjs dist-base 4323`,
+    env: { SITE_URL: "https://example.test", BASE_PATH: folder },
     url: baseURL,
     reuseExistingServer: false,
   },
