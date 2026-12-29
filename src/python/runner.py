@@ -24,7 +24,18 @@ class InputNotSupported(BaseException):
     """Not an Exception, so that student code with `except Exception` does not hide it."""
 
 
+# Where the current run first called input(), because `except:` can hide the exception.
+_input_error = None
+
+
 def _input(*args):
+    global _input_error
+    if _input_error is None:
+        frame = sys._getframe()
+        while frame and frame.f_code.co_filename != STUDENT_FILE:
+            frame = frame.f_back
+        line = frame.f_lineno if frame else None
+        _input_error = {"type": "InputNotSupported", "message": "", "line": line}
     raise InputNotSupported()
 
 
@@ -101,21 +112,32 @@ class Result:
         return _execute(self._code, Output(), values)
 
 
+def _sets(statement, name):
+    """Whether an assignment such as `x = 1` or `x, y = 1, 2` sets the variable."""
+    if isinstance(statement, ast.Assign):
+        targets = statement.targets
+    elif isinstance(statement, ast.AnnAssign) and statement.value:
+        targets = [statement.target]
+    else:
+        return False
+    return any(
+        isinstance(node, ast.Name) and node.id == name and isinstance(node.ctx, ast.Store)
+        for target in targets
+        for node in ast.walk(target)
+    )
+
+
 def _replace_starting_values(tree, values):
-    """Makes the first top-level assignment of each variable use the given value."""
+    """Sets each variable to the given value right after its first top-level assignment."""
     injected = {}
     for name, value in values.items():
-        for statement in tree.body:
-            if isinstance(statement, ast.Assign):
-                targets = statement.targets
-            elif isinstance(statement, ast.AnnAssign) and statement.value:
-                targets = [statement.target]
-            else:
-                continue
-            if any(isinstance(target, ast.Name) and target.id == name for target in targets):
+        for index, statement in enumerate(tree.body):
+            if _sets(statement, name):
                 key = f"__start_{name}__"
                 injected[key] = value
-                statement.value = ast.copy_location(ast.Name(key, ast.Load()), statement.value)
+                replacement = ast.Assign([ast.Name(name, ast.Store())], ast.Name(key, ast.Load()))
+                ast.copy_location(replacement, statement)
+                tree.body.insert(index + 1, ast.fix_missing_locations(replacement))
                 break
         else:
             raise MissingVariable(name)
@@ -142,6 +164,8 @@ def _describe(error):
 
 
 def _execute(code, output, values=None):
+    global _input_error
+    _input_error = None
     namespace = {"__name__": "__main__", "__builtins__": builtins}
     streams = sys.stdout, sys.stderr
     sys.stdout = sys.stderr = output
@@ -166,7 +190,7 @@ def _execute(code, output, values=None):
         for name, value in namespace.items()
         if not (name.startswith("__") and name.endswith("__"))
     )
-    return Result(code, output.text(), variables, error)
+    return Result(code, output.text(), variables, _input_error or error)
 
 
 def run(code, emit):

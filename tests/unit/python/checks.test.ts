@@ -89,6 +89,15 @@ test("a variable the check needs is reported when it is missing", () => {
   expect(check("points = 5", reads).checks).toMatchObject([missing]);
 });
 
+test("rerun accepts starting values that are set together", () => {
+  const code = "a, (b, *rest) = 1, (2, 3)\nx = y = 1\nprint(a + b, x + y)";
+  const checks = `
+def adds(result):
+    return result.rerun(a=10, x=5).output == "12 6\\n" and result.rerun(rest=[9]).variables["rest"] == [9]
+`;
+  expect(passed(code, checks)).toEqual([true]);
+});
+
 test("code that fails is explained and nothing is checked", () => {
   expect(check("print(1)\nprint(x)", gradeChecks)).toMatchObject({
     output: "1\n",

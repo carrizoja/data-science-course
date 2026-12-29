@@ -102,7 +102,7 @@ Both execute student code in a new namespace with captured output. `input()` is 
 - `tree`: the parsed code, only for exercises that require a specific technique
 - `rerun(**values)`: runs the code again with different starting values for named top-level variables
 
-`rerun` is how decision and loop exercises reject hard-coded answers. Module 1 students have not learned functions, so the checks cannot call their code directly. It replaces the first top-level assignment of each named variable. If that assignment is missing, the check fails with a message asking the student to keep the variable.
+`rerun` is how decision and loop exercises reject hard-coded answers. Module 1 students have not learned functions, so the checks cannot call their code directly. It sets each named variable right after its first top-level assignment, which also covers assignments such as `a, b = 1, 2`. If that assignment is missing, the check fails with a message asking the student to keep the variable.
 
 Checks return a result and a message ID, never display text. The page looks up the message in its language.
 

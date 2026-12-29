@@ -109,4 +109,10 @@ describe("errors", () => {
     expect(output).toBe("");
     expect(error).toMatchObject({ type: "InputNotSupported", line: 2 });
   });
+
+  test("input() is reported even when a bare except hides it", () => {
+    const { error } = run('try:\n    name = input()\nexcept:\n    pass\nprint(name)');
+    expect(error).toMatchObject({ type: "InputNotSupported", line: 2 });
+    expect(run("print(1)").error).toBeNull();
+  });
 });
