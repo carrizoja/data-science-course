@@ -2,7 +2,7 @@
 
 A bilingual (English and Spanish) data science course for people who have never programmed. Students write and run Python in the browser, with nothing to install. The name is a working title.
 
-**Status:** early development. The site setup is in place, and Module 1 (Python Basics) is being built.
+**Status:** early development. Module 1 (Python Basics) is available in English, and the Spanish translation is next.
 
 ## Setup
 
@@ -31,7 +31,7 @@ sudo npx playwright install-deps chromium webkit
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site locally |
 
-To see the site with sample content before real lessons exist, run `CONTENT_ROOT=tests/fixtures/content npm run dev`.
+To see the small sample course used by browser tests, run `CONTENT_ROOT=tests/fixtures/content npm run dev`.
 
 Before publishing, set `SITE_URL` to the public address when you build, for example `SITE_URL=https://example.com npm run build`. Links between languages need it.
 

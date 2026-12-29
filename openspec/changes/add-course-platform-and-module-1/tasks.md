@@ -59,7 +59,7 @@
 - [x] 7.6 Write lesson 5, Loops, with its exercises, and verify hard-coded answers fail the lab tests
 - [x] 7.7 Write the graded lab, which analyzes a small list of values using only Module 1 concepts, and verify at least two different correct solutions pass
 - [x] 7.8 Write the module quiz with at least 8 questions, and verify the content test confirms every lesson is covered
-- [ ] 7.9 Check that no lesson, lab, or quiz uses a concept before it is taught, and record the result in the authoring guide's concept list
+- [x] 7.9 Check that no lesson, lab, or quiz uses a concept before it is taught, and record the result in the authoring guide's concept list
 
 ## 8. Module 1 in Spanish
 

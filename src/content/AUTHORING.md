@@ -102,10 +102,12 @@ Each lab is a folder at `labs/<lab-id>/`.
 
 Concepts introduced in each lesson, in teaching order. Content may use a concept only in the lesson where it appears or a later one.
 
+Checked on 2026-12-29: every Module 1 lesson, practice lab, graded lab, and quiz question uses only concepts introduced in its lesson or earlier. No lesson, lab, or quiz uses functions, `input()`, `and`/`or`/`not`, or other concepts from later modules.
+
 | Lesson | Concepts introduced |
 |---|---|
 | 1. Your First Program (`first-program`) | program, running code, `print()` with one value, strings and quotes, numbers, comments `#`, reading an error message |
-| 2. Variables and Types (`variables-and-types`) | variables and assignment `=`, integers, floats, strings, arithmetic `+ - * /`, `print()` with several values, `type()`, converting with `str()`, `int()`, `float()` |
+| 2. Variables and Types (`variables-and-types`) | variables and assignment `=`, integers, floats, strings, arithmetic `+ - * /` and parentheses, joining strings with `+`, `print()` with several values, `type()`, converting with `str()`, `int()`, `float()` |
 | 3. Making Decisions (`making-decisions`) | booleans `True` and `False`, comparisons `== != < > <= >=`, `if`, `elif`, `else`, indentation and blocks |
-| 4. Lists (`lists`) | list literals, indexing from 0, last item with `-1`, `len()`, changing an item, `append()` |
-| 5. Loops (`loops`) | `for` over a list, `range()`, accumulator pattern, `while` loop, updating a counter |
+| 4. Lists (`lists`) | list literals, printing a list, indexing from 0, last item with `-1`, `len()`, changing an item, `append()` |
+| 5. Loops (`loops`) | `for` over a list, `range()`, accumulator pattern, `if` inside a loop, `while` loop, updating a counter |
