@@ -1,0 +1,25 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Print two lines"
+  },
+  "instructions": {
+    "en": "Print Python on the first line and 3 on the second line."
+  },
+  "hints": [
+    {
+      "en": "Use one print() for each line."
+    },
+    {
+      "en": "Write Python in quotes, but write 3 without quotes."
+    }
+  ],
+  "messages": {
+    "prints-python": {
+      "en": "Print Python on the first line."
+    },
+    "prints-number": {
+      "en": "Print 3 on the second line, without quotes."
+    }
+  }
+}

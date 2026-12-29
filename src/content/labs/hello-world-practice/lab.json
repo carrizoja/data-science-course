@@ -1,0 +1,22 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Say hello"
+  },
+  "instructions": {
+    "en": "Print the words Hello, world! on one line, exactly as shown."
+  },
+  "hints": [
+    {
+      "en": "Put the text inside the parentheses after print."
+    },
+    {
+      "en": "Use quotes around the text: print(\"Hello, world!\")."
+    }
+  ],
+  "messages": {
+    "prints-hello-world": {
+      "en": "Print Hello, world! exactly, including the comma and the exclamation mark."
+    }
+  }
+}
