@@ -6,7 +6,7 @@ You are a coding agent taking over this project. The platform, Module 1, and Mod
 
 Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
 
-The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The second change, `add-module-2-python-for-data`, is also finished and archived: Module 2, plus data files and clearer check errors in exercises. There is no active change. The next one is Module 3, which needs a proposal that the owner approves.
+The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The second change, `add-module-2-python-for-data`, is also finished and archived: Module 2, plus data files and clearer check errors in exercises. The active change is `add-module-3-numpy-and-pandas`, which the owner approved on 2026-12-30.
 
 ## Current state
 
@@ -20,11 +20,11 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
 - All 47 tasks of the first change are done. The owner follow-ups are under "Waiting on the owner" below.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
-- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. There is no active change.
+- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`.
 
 ## What is left
 
-Modules 1 and 2 are published in English and Spanish. Next, propose Module 3 (NumPy and pandas) as a new OpenSpec change, and ask the owner to approve it before you build anything. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+Modules 1 and 2 are published in English and Spanish. Continue `add-module-3-numpy-and-pandas` from the first unchecked task in its `tasks.md`. It is delivered in three pull requests: platform (groups 1 and 2), English (group 3), and Spanish with integration checks (groups 4 and 5). The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
@@ -48,13 +48,14 @@ Do not reopen these without asking the project owner:
 - **Stack:** Astro (static output), React for interactive parts only, Tailwind CSS, MDX, TypeScript.
 - **Labs:** Python runs in the browser with Pyodide, inside a web worker. Notebooks are for later modules.
 - **Stopping code:** terminate the worker and create a new one on the next run. Do not use Pyodide's interrupt buffer, because it needs special server headers.
-- **Python files:** copied from the pinned `pyodide` npm package and served by the site, not by a CDN.
+- **Python files:** copied from the pinned `pyodide` npm package and served by the site, not by a CDN. NumPy and pandas are downloaded while building, checked against the hashes in that package, and also served by the site. Each lab declares the packages it uses in `lab.json`.
 - **Languages:** English at `/`, Spanish at `/es/`, with no automatic redirects.
 - **Progress:** saved in the browser only. No accounts, backend, database, or analytics.
 - **Course rules:** nothing is locked, the quiz passing score is 70 percent, and the sample solution appears after the first check.
 
 ## Known traps
 
+- **Python packages:** Pyodide's `loadPackage` does not fail when a file is damaged. `load` in `src/python/runtime.ts` imports each package to find out. To add a package, change the list in `src/python/packages.ts` and the one in `scripts/copy-pyodide.mjs`.
 - **Node.js:** Astro 7.5.3 needs 22.23.4 or later. The project uses 22.24.0 from `.nvmrc`. Run `nvm use` in the project folder before other commands.
 - **TypeScript:** stay on version 6. `@astrojs/check` 0.9.12 does not support version 7.
 - **Astro servers run in the background for agents.** Astro 7 detects coding agents and detaches `astro dev` and `astro preview`. Stop them with `npx astro dev stop` or `npx astro preview stop`, or add `--ignore-lock` to keep them in the foreground.
@@ -120,6 +121,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** The owner approved `add-module-3-numpy-and-pandas`. Groups 1 and 2 done: exercises can declare NumPy and pandas, which the site serves itself and the worker loads before the code starts. The runner accepts NumPy booleans from checks, resets display settings, and reports changes that pandas ignores. Common table mistakes have explanations in both languages. The sample course has a NumPy and a pandas exercise in the `english-only` module. First-run times are in `README.md`. Type check, 301 unit tests, build, and all three browser suites (158, 80, and 6 tests) pass, and a copy without downloaded packages passes `npm test` and `npm run build`. A native review approved the change with four small findings, all fixed: package downloads are tried three times, the cache key includes the script, only pandas' own warning gives a notice, and plain Python errors with `&` keep their own explanation. Also fixed an old race in the progress import tests, which chose a file before the page was ready. Unit tests are now 305. Next: group 3, starting with task 3.1.
 
 - **2026-12-30, Claude Code:** Copied the requirements of `add-module-2-python-for-data` to `openspec/specs/` (2 added, 7 changed) and archived the change. Updated this file and `.github/copilot-instructions.md` to match. No code changes. `openspec validate --all --strict` passes. Next: owner follow-ups, then a proposal for Module 3.
 

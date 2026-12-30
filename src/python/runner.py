@@ -103,6 +103,40 @@ def _reset_files(files):
             file.write(text)
 
 
+# NumPy's display settings before any student code ran.
+_numpy_display = None
+
+
+def _reset_display():
+    """Undoes display settings that earlier code changed in the packages that are loaded."""
+    global _numpy_display
+    if numpy := sys.modules.get("numpy"):
+        _numpy_display = _numpy_display or numpy.get_printoptions()
+        numpy.set_printoptions(**_numpy_display)
+    if pandas := sys.modules.get("pandas"):
+        # Not "all", which needs Matplotlib.
+        pandas.reset_option("display")
+
+
+def _watch_ignored_changes(lines):
+    """Hides warnings, but collects the lines where a change to a table had no effect.
+
+    Only for use inside `warnings.catch_warnings()`.
+    """
+    warnings.simplefilter("ignore")
+    ignored_change = None
+    if pandas := sys.modules.get("pandas"):
+        ignored_change = pandas.errors.ChainedAssignmentError
+        warnings.simplefilter("always", ignored_change)
+
+    def note(message, category, filename, lineno, file=None, line=None):
+        # Student code can change the filters, so other warnings can arrive here too.
+        if category is ignored_change and filename == STUDENT_FILE and lineno not in lines:
+            lines.append(lineno)
+
+    warnings.showwarning = note
+
+
 class MissingVariable(Exception):
     pass
 
@@ -115,12 +149,13 @@ class Variables(dict):
 class Result:
     """What a check can look at. See decision 6 in the course platform design."""
 
-    def __init__(self, code, files, output, variables, error):
+    def __init__(self, code, files, output, variables, error, notices):
         self._code = code
         self._files = files
         self.output = output
         self.variables = variables
         self.error = error
+        self._notices = notices
 
     @property
     def tree(self):
@@ -176,6 +211,13 @@ def _replace_starting_values(tree, values):
     return injected
 
 
+def _library(details):
+    """The package whose own code raised the error, if any."""
+    path = details.stack[-1].filename if details.stack else ""
+    package = path.partition("/site-packages/")[2].partition("/")[0]
+    return package if package in ("numpy", "pandas") else None
+
+
 def _describe(error):
     details = traceback.TracebackException.from_exception(error)
     kind = type(error).__name__
@@ -192,7 +234,10 @@ def _describe(error):
         message = text.partition(": ")[2]
     if len(message) > MESSAGE_LIMIT:
         message = message[:MESSAGE_LIMIT] + "…"
-    return {"type": kind, "message": message, "line": line}
+    description = {"type": kind, "message": message, "line": line}
+    if library := _library(details):
+        description["library"] = library
+    return description
 
 
 def _execute(code, output, files, values=None):
@@ -203,9 +248,11 @@ def _execute(code, output, files, values=None):
     streams = sys.stdout, sys.stderr
     sys.stdout = sys.stderr = output
     error = None
+    ignored_changes = []
     try:
         with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
+            _watch_ignored_changes(ignored_changes)
+            _reset_display()
             tree = compile(code, STUDENT_FILE, "exec", ast.PyCF_ONLY_AST, dont_inherit=True)
             if values:
                 namespace.update(_replace_starting_values(tree, values))
@@ -223,12 +270,14 @@ def _execute(code, output, files, values=None):
         for name, value in namespace.items()
         if not (name.startswith("__") and name.endswith("__"))
     )
-    return Result(code, files, output.text(), variables, _input_error or error)
+    notices = [{"type": "ignored-change", "line": line} for line in ignored_changes]
+    return Result(code, files, output.text(), variables, _input_error or error, notices)
 
 
 def run(code, emit, files):
     """`files` is JSON, with the text of each file by name."""
-    return json.dumps({"error": _execute(code, Output(emit), json.loads(files)).error})
+    result = _execute(code, Output(emit), json.loads(files))
+    return json.dumps({"error": result.error, "notices": result._notices})
 
 
 def _load_checks(source):
@@ -246,6 +295,12 @@ def _load_checks(source):
     return checks
 
 
+def _is_answer(value):
+    # Comparing NumPy or pandas values gives NumPy's own type for true and false.
+    numpy = sys.modules.get("numpy")
+    return isinstance(value, bool) or (numpy is not None and isinstance(value, numpy.bool))
+
+
 def _run_check(function, result):
     global _input_error, _rerun_error
     _input_error = _rerun_error = None
@@ -258,8 +313,8 @@ def _run_check(function, result):
     sys.stdout = sys.stderr = Output()
     try:
         answer = function(result)
-        if isinstance(answer, bool):
-            passed = answer
+        if _is_answer(answer):
+            passed = bool(answer)
         else:
             problem = {"type": "check-error", "name": "The check did not return True or False"}
     except MissingVariable as reason:
@@ -285,4 +340,4 @@ def check(code, checks, emit, files):
     functions = _load_checks(checks)
     result = _execute(code, Output(emit), json.loads(files))
     reports = [] if result.error else [_run_check(function, result) for function in functions]
-    return json.dumps({"error": result.error, "checks": reports})
+    return json.dumps({"error": result.error, "notices": result._notices, "checks": reports})

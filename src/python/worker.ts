@@ -1,12 +1,13 @@
 import { version } from "pyodide/package.json";
 import { basePath } from "../config/base-path";
+import type { PackageName } from "./packages";
 import { createRunner, type CheckResult, type DataFiles, type PythonRunner, type RunResult } from "./runtime";
 
 /** `checks` is the source of the lab's checks. Without it, the code only runs. */
-export type WorkerRequest = { code: string; checks?: string; files: DataFiles };
+export type WorkerRequest = { code: string; checks?: string; files: DataFiles; packages: PackageName[] };
 
 export type WorkerMessage =
-  /** Python is ready and the code starts. */
+  /** Python and the packages are ready, and the code starts. */
   | { type: "started" }
   | { type: "output"; text: string; cut: boolean }
   | { type: "finished"; result: RunResult | CheckResult }
@@ -37,9 +38,10 @@ function wasmFailure(): Promise<never> {
   });
 }
 
-self.onmessage = async ({ data: { code, checks, files } }: MessageEvent<WorkerRequest>) => {
+self.onmessage = async ({ data: { code, checks, files, packages } }: MessageEvent<WorkerRequest>) => {
   try {
     runner ??= await load();
+    await runner.load(packages);
   } catch (error) {
     console.error(error);
     return send({ type: "load-failed" });

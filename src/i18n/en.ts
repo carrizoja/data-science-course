@@ -70,6 +70,7 @@ export const en = {
   stop: "Stop",
   tryAgain: "Try again",
   loadingPython: "Loading Python. The first time can take a little while.",
+  loadingPackages: "Loading Python and its data tools. The first time can take a minute or more on a slow connection.",
   running: "Running your code.",
   runningLong: "This is taking a long time. Your code may contain an endless loop. Press Stop to end it.",
   finished: "Your code finished.",
@@ -97,6 +98,9 @@ export const en = {
   resetConfirm: "Reset",
   error: "Error",
   errorOnLine: (line: number) => `Error on line ${line}`,
+  noticeOnLine: (line: number) => `Line ${line} did not change the table`,
+  ignoredChange:
+    "This line changed a copy, so the original table is still the same. To change the table itself, choose the rows and the column in one step with .loc, or store the result back in the column.",
   errors: {
     syntax:
       "Python cannot read this line. Look for a missing colon, quote, or parenthesis, on this line or the one before it.",
@@ -109,6 +113,12 @@ export const en = {
     index: "The list has no item at this position. Positions start at 0, so the last one is the length of the list minus 1.",
     division: "The code divides by zero, which has no answer. Check the value after the / sign.",
     key: "The dictionary does not have this key. Check the spelling, including capital letters and spaces.",
+    column: "The table has nothing with this name. Compare it with the table's column names, including capital letters and spaces.",
+    condition:
+      "Conditions about a whole column need their own signs. Use & instead of and, | instead of or, and ~ instead of not, and put each condition in its own parentheses. An if cannot check a whole column at once.",
+    length: "The two sides do not have the same number of values. Check how many each one has. A new column needs one value for each row of the table.",
+    columnType:
+      "This calculation needs numbers, but at least one column or array contains text. Check the type of each column, and choose only the ones with numbers.",
     file: "There is no file with this name. Compare it with the names of the files shown in the exercise, including the ending, such as .csv.",
     attribute: "This value does not have what comes after the dot. Check the spelling, and check that the value has the type you expect. For example, text has lower(), but a list does not.",
     module: "Python cannot find this module, or the name you import from it. Check the spelling after import.",

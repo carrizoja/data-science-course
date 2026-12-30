@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { PythonClient } from "../../src/python/client";
+import type { PackageName } from "../../src/python/packages";
 
 declare global {
   interface Window {
@@ -15,9 +16,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Starts code without waiting for it. Events are collected in `window.log`. */
-async function start(page: Page, code: string, checks?: string) {
+async function start(page: Page, code: string, checks?: string, packages: PackageName[] = []) {
   await page.evaluate(
-    ([code, checks]) => {
+    ([code, checks, packages]) => {
       const log: string[] = (window.log = []);
       const events = {
         onLoading: () => log.push("loading"),
@@ -25,9 +26,11 @@ async function start(page: Page, code: string, checks?: string) {
         onOutput: (text: string, cut: boolean) => log.push(cut ? "cut" : text),
       };
       window.done =
-        checks === undefined ? window.python.run(code!, events) : window.python.check(code!, checks!, events);
+        checks === undefined
+          ? window.python.run(code, events, {}, packages)
+          : window.python.check(code, checks, events, {}, packages);
     },
-    [code, checks] as const,
+    [code, checks, packages] as const,
   );
 }
 const outcome = (page: Page) => page.evaluate(() => window.done);
@@ -37,7 +40,7 @@ const waitFor = (page: Page, entry: string) =>
 
 test("Python loads on the first run only, and runs share nothing", async ({ page }) => {
   await start(page, 'age = 5\nprint("Hello")');
-  expect(await outcome(page)).toEqual({ status: "finished", result: { error: null } });
+  expect(await outcome(page)).toEqual({ status: "finished", result: { error: null, notices: [] } });
   expect(await log(page)).toEqual(["loading", "start", "Hello\n"]);
 
   await start(page, "print(age)");
@@ -49,7 +52,7 @@ test("code can be checked", async ({ page }) => {
   await start(page, 'print("Hello")', 'def prints_hello(result):\n    return result.output == "Hello\\n"');
   expect(await outcome(page)).toEqual({
     status: "finished",
-    result: { error: null, checks: [{ id: "prints-hello", passed: true, problem: null }] },
+    result: { error: null, notices: [], checks: [{ id: "prints-hello", passed: true, problem: null }] },
   });
 });
 
@@ -142,4 +145,56 @@ test("no Python files are requested before the first run or check", async ({ pag
   // Proves that this test would notice the files.
   expect(pythonFiles().some((url) => url.endsWith("pyodide.asm.wasm"))).toBe(true);
   expect(pythonFiles().every((url) => url.startsWith("http://localhost:4321/"))).toBe(true);
+});
+
+const table = 'import pandas as pd\nprint(pd.DataFrame({"units": [3, 4]})["units"].sum())';
+
+test("packages load only for code that needs them, and only once", async ({ page, context }) => {
+  const packageFiles: string[] = [];
+  context.on("request", (request) => {
+    if (request.url().endsWith(".whl")) packageFiles.push(request.url());
+  });
+  await start(page, "print(1)");
+  await outcome(page);
+  expect(packageFiles).toEqual([]);
+
+  await start(page, table, undefined, ["pandas"]);
+  expect(await outcome(page)).toMatchObject({ status: "finished", result: { error: null } });
+  expect(await log(page)).toEqual(["loading", "start", "7\n"]);
+  expect(packageFiles).toHaveLength(5);
+  expect(packageFiles.every((url) => url.startsWith("http://localhost:4321/"))).toBe(true);
+
+  await start(page, "import numpy as np\nprint(np.array([1, 2]) * 2)", undefined, ["numpy"]);
+  await outcome(page);
+  expect(await log(page)).toEqual(["start", "[2 4]\n"]);
+  expect(packageFiles).toHaveLength(5);
+});
+
+for (const [problem, fulfill] of [
+  ["failed", undefined],
+  ["damaged", { body: "not a package" }],
+] as const) {
+  test(`a ${problem} package download is reported and can be retried`, async ({ page, context }) => {
+    await context.route("**/pandas-*.whl", (route) => (fulfill ? route.fulfill(fulfill) : route.abort()));
+    await start(page, table, undefined, ["pandas"]);
+    expect(await outcome(page)).toEqual({ status: "load-failed" });
+    expect(await log(page)).toEqual(["loading"]);
+    await context.unroute("**/pandas-*.whl");
+    await start(page, table, undefined, ["pandas"]);
+    expect(await outcome(page)).toMatchObject({ status: "finished", result: { error: null } });
+  });
+}
+
+test("Python can be stopped while a package loads", async ({ page, context }) => {
+  await start(page, "print(1)");
+  await outcome(page);
+  await context.route("**/pandas-*.whl", () => {});
+  const requested = context.waitForEvent("request", (request) => request.url().includes("/pandas-"));
+  await start(page, table, undefined, ["pandas"]);
+  await requested;
+  await page.evaluate(() => window.python.stop());
+  expect(await outcome(page)).toEqual({ status: "stopped" });
+  await context.unroute("**/pandas-*.whl");
+  await start(page, table, undefined, ["pandas"]);
+  expect(await outcome(page)).toMatchObject({ status: "finished", result: { error: null } });
 });

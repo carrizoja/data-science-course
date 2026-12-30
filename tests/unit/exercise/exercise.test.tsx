@@ -5,7 +5,7 @@ import Exercise, { type ExerciseData } from "../../../src/components/exercise/Ex
 import { saveCode } from "../../../src/progress/labs";
 import { progressStore } from "../../../src/progress/use-progress";
 import type { Outcome } from "../../../src/python/client";
-import type { CheckReport, CheckResult, PythonError, RunResult } from "../../../src/python/runtime";
+import type { CheckReport, CheckResult, Notice, PythonError, RunResult } from "../../../src/python/runtime";
 import { FakePython } from "./fake-python";
 
 const data: ExerciseData = {
@@ -15,6 +15,7 @@ const data: ExerciseData = {
   solution: 'print("solved")',
   checks: "",
   files: {},
+  packages: [],
   hints: ["First hint", "Second hint"],
   messages: { "prints-hello": "Print Hello.", "uses-score": "Use the score." },
 };
@@ -41,8 +42,8 @@ const status = () => screen.getAllByRole("status")[0]!.textContent;
 const click = (name: string | RegExp) => act(async () => void fireEvent.click(button(name)));
 const finish = (outcome: Outcome<RunResult | CheckResult>) => act(async () => python.finish(outcome));
 /** Ends a run, or a check when there are reports. */
-const finished = (error: PythonError | null = null, checks?: CheckReport[]) =>
-  finish({ status: "finished", result: checks ? { error, checks } : { error } });
+const finished = (error: PythonError | null = null, checks?: CheckReport[], notices: Notice[] = []) =>
+  finish({ status: "finished", result: checks ? { error, notices, checks } : { error, notices } });
 const report = (id: string, passed: boolean, problem: CheckReport["problem"] = null) => ({ id, passed, problem });
 const edit = (code: string) =>
   act(async () => progressStore.update((progress) => saveCode(progress, "one", code, data.starter)));
@@ -264,6 +265,35 @@ test("data files are shown and given to the code", async () => {
     expect(python.files).toEqual(files);
     await finished();
   }
+});
+
+test.each([
+  ["en", "Run", "data tools"],
+  ["es", "Ejecutar", "herramientas de datos"],
+] as const)("an exercise with packages says that data tools are loading (%s)", async (locale, run, message) => {
+  show({ packages: ["pandas"] }, locale);
+  await click(run);
+  expect(python.packages).toEqual(["pandas"]);
+  act(() => python.events.onLoading!());
+  expect(status()).toContain(message);
+  act(() => python.events.onStart!());
+  expect(status()).not.toContain(message);
+  await finished();
+});
+
+test.each([
+  ["en", "Check", "Line 2 did not change the table", /Exercise passed/],
+  ["es", "Comprobar", "La línea 2 no cambió la tabla", /Ejercicio superado/],
+] as const)("an ignored change is pointed out and does not decide the result (%s)", async (locale, check, message, passed) => {
+  show({}, locale);
+  await click(check);
+  await finished(null, [report("prints-hello", true)], [{ type: "ignored-change", line: 2 }]);
+  expect(screen.getByText(message)).toBeTruthy();
+  expect(screen.getByText(passed)).toBeTruthy();
+
+  await click(check);
+  await finished(null, [report("prints-hello", true)]);
+  expect(screen.queryByText(message)).toBeNull();
 });
 
 test("an exercise without data files shows no file area", () => {

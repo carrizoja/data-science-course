@@ -44,6 +44,7 @@ def also_prints_bye(result):
 `;
   expect(check('print("Hello")', checks)).toEqual({
     error: null,
+    notices: [],
     output: "Hello\n",
     checks: [
       { id: "prints-hello", passed: true, problem: null },

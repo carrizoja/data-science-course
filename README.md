@@ -20,6 +20,8 @@ On Linux, the test browsers may also need system libraries. If Playwright report
 sudo npx playwright install-deps chromium webkit
 ```
 
+The first `npm run dev`, `npm run build`, or `npm test` downloads the Python packages that exercises use (NumPy, pandas, and the ones pandas needs, 8 MB in total) from the Pyodide file server and checks their hashes. Later runs use the files that are already there. Use `npm test` instead of `npx vitest`, which skips this step.
+
 ## Commands
 
 | Command | What it does |
@@ -54,6 +56,14 @@ Measured on 2026-12-29 with Playwright Chromium (cold cache) against the product
   - Page and editor assets: 290 KB compressed (796 KB before compression), including 124 KB for the code editor JavaScript chunk.
   - Python runtime files: 6.4 MB compressed (13.5 MB before compression).
 
+Exercises that use data packages download more on their first run. Measured on 2026-12-30 with the sample course, Playwright Chromium with a cold cache, and a local server that limits all downloads together to 1.6 Mbit/s with 150 ms latency:
+
+| First run on a page | Time to first output | Transfer size |
+|---|---|---|
+| `print()` only | 37.2 s | 6.7 MB |
+| NumPy | 52.8 s | 9.7 MB |
+| pandas | 79.9 s | 14.6 MB |
+
 These are first-visit numbers. On later visits the browser cache serves the files without downloading them again.
 
 ## Project structure
@@ -65,7 +75,7 @@ These are first-visit numbers. On later visits the browser cache serves the file
 | `src/python/` | Running and checking student code in a web worker |
 | `src/i18n/` | Interface text in English and Spanish |
 | `src/pages/`, `src/layouts/`, `src/components/` | Pages and their parts |
-| `scripts/` | Copies the Python runtime into `public/pyodide/` before `dev` and `build`, and serves static builds for tests |
+| `scripts/` | Prepares the Python runtime and packages in `public/pyodide/` before `dev`, `build`, and `test`, and serves static builds for tests |
 | `tests/unit/` | Unit tests (Vitest) |
 | `tests/e2e/` | Browser tests (Playwright) |
 | `src/content/` | Course modules, lessons, labs, and quizzes. See `src/content/AUTHORING.md` before writing or translating content |

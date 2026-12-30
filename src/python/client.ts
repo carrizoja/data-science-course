@@ -1,8 +1,9 @@
+import { withDependencies, type PackageName } from "./packages";
 import type { CheckResult, DataFiles, OutputListener, RunResult } from "./runtime";
 import type { WorkerMessage, WorkerRequest } from "./worker";
 
 export type RunEvents = {
-  /** Python is being downloaded and prepared. Not called when it is already loaded. */
+  /** Python or a package is being downloaded and prepared. Not called when everything is already loaded. */
   onLoading?: () => void;
   /** The code itself starts running. */
   onStart?: () => void;
@@ -12,7 +13,7 @@ export type RunEvents = {
 export type Outcome<Result> =
   | { status: "finished"; result: Result }
   | { status: "stopped" }
-  /** Python could not be downloaded. Running again retries. */
+  /** Python or a package could not be downloaded. Running again retries. */
   | { status: "load-failed" }
   /** Python stopped working, for example because memory ran out. Running again starts a new one. */
   | { status: "crashed" };
@@ -21,9 +22,15 @@ export type PythonClient = {
   readonly busy: boolean;
   /** Calls the listener when `busy` changes. Returns a function that unsubscribes. */
   subscribe(listener: () => void): () => void;
-  /** The code can open `files`, and no other files, by name. */
-  run(code: string, events?: RunEvents, files?: DataFiles): Promise<Outcome<RunResult>>;
-  check(code: string, checks: string, events?: RunEvents, files?: DataFiles): Promise<Outcome<CheckResult>>;
+  /** The code can open `files`, and no other files, by name. `packages` are loaded before it starts. */
+  run(code: string, events?: RunEvents, files?: DataFiles, packages?: PackageName[]): Promise<Outcome<RunResult>>;
+  check(
+    code: string,
+    checks: string,
+    events?: RunEvents,
+    files?: DataFiles,
+    packages?: PackageName[],
+  ): Promise<Outcome<CheckResult>>;
   /** Ends the current run or check, even in an endless loop. Does nothing when idle. */
   stop(): void;
 };
@@ -32,6 +39,7 @@ export type PythonClient = {
 export function createPythonClient(): PythonClient {
   let worker: Worker | undefined;
   let loaded = false;
+  let loadedPackages = new Set<PackageName>();
   const listeners = new Set<() => void>();
   const notify = () => listeners.forEach((listener) => listener());
   let finish: ((outcome: Outcome<RunResult | CheckResult>) => void) | undefined;
@@ -49,6 +57,7 @@ export function createPythonClient(): PythonClient {
           current.terminate();
           worker = undefined;
           loaded = false;
+          loadedPackages = new Set();
         }
         notify();
         resolve(outcome);
@@ -57,6 +66,7 @@ export function createPythonClient(): PythonClient {
         switch (data.type) {
           case "started":
             loaded = true;
+            withDependencies(request.packages).forEach((name) => loadedPackages.add(name));
             return events.onStart?.();
           case "output":
             return events.onOutput?.(data.text, data.cut);
@@ -69,7 +79,7 @@ export function createPythonClient(): PythonClient {
       // The worker's own script did not load, or something failed outside its error handling.
       current.onerror = () => finish?.({ status: loaded ? "crashed" : "load-failed" });
       notify();
-      if (!loaded) events.onLoading?.();
+      if (!loaded || request.packages.some((name) => !loadedPackages.has(name))) events.onLoading?.();
       current.postMessage(request);
     });
   }
@@ -82,9 +92,9 @@ export function createPythonClient(): PythonClient {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    run: (code, events = {}, files = {}) => start({ code, files }, events),
-    check: (code, checks, events = {}, files = {}) =>
-      start({ code, checks, files }, events) as Promise<Outcome<CheckResult>>,
+    run: (code, events = {}, files = {}, packages = []) => start({ code, files, packages }, events),
+    check: (code, checks, events = {}, files = {}, packages = []) =>
+      start({ code, checks, files, packages }, events) as Promise<Outcome<CheckResult>>,
     stop: () => finish?.({ status: "stopped" }),
   };
 }

@@ -1,0 +1,22 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Add with NumPy"
+  },
+  "instructions": {
+    "en": "Store the sum of the array in total."
+  },
+  "packages": [
+    "numpy"
+  ],
+  "hints": [
+    {
+      "en": "Use a method."
+    }
+  ],
+  "messages": {
+    "calculates-total": {
+      "en": "Store the sum in total."
+    }
+  }
+}

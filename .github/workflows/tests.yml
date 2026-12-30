@@ -28,6 +28,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The script checks the hash of every file, so an old or damaged cache does no harm.
+      - uses: actions/cache@v6
+        with:
+          path: public/pyodide/*/*.whl
+          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json', 'scripts/copy-pyodide.mjs') }}
       - run: npm run check
       - run: npm test
       - run: npm run build
@@ -56,6 +61,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The script checks the hash of every file, so an old or damaged cache does no harm.
+      - uses: actions/cache@v6
+        with:
+          path: public/pyodide/*/*.whl
+          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json', 'scripts/copy-pyodide.mjs') }}
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run ${{ matrix.script }}
       - name: Save traces of failed tests
@@ -90,6 +100,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The script checks the hash of every file, so an old or damaged cache does no harm.
+      - uses: actions/cache@v6
+        with:
+          path: public/pyodide/*/*.whl
+          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json', 'scripts/copy-pyodide.mjs') }}
       # Gives the site's address, so a custom domain needs no change here.
       - id: pages
         uses: actions/configure-pages@v6
