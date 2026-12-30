@@ -1,0 +1,157 @@
+---
+title: Functions
+description: Give a name to a group of steps, run them whenever you need them, and pass them different values.
+goals:
+  - Write a function and call it.
+  - Use parameters to give a function different values.
+  - Understand the error for a missing value in a call.
+---
+
+You already use functions. `print()`, `len()`, and `range()` are functions that come with Python. In this lesson you write your own.
+
+A **function** is a group of steps with a name. You write the steps once, and then run them as many times as you want by using the name.
+
+## Define a function
+
+This program shows the opening hours of a shop:
+
+```python
+def show_hours():
+    print("Monday to Friday: 9 to 6")
+    print("Saturday: 10 to 2")
+
+show_hours()
+```
+
+```text
+Monday to Friday: 9 to 6
+Saturday: 10 to 2
+```
+
+The first line has four parts:
+
+- `def` tells Python that you are defining a function.
+- `show_hours` is the name you choose. Use lowercase letters and underscores, as you do for variables.
+- The parentheses `()` are always needed, even when they are empty.
+- The colon `:` ends the line, as it does after `if` and `for`.
+
+The indented lines are the steps of the function. They are called its **body**.
+
+## Call a function
+
+Defining a function does not run it. Python only remembers the steps. To run them, write the name followed by parentheses. This is **calling** the function.
+
+You can call a function more than once:
+
+```python
+def show_line():
+    print("----------")
+
+show_line()
+print("Menu")
+show_line()
+```
+
+```text
+----------
+Menu
+----------
+```
+
+The calls are not indented, because they are not part of the function. If you run your code and nothing appears, check that you called the function.
+
+Define a function before you call it. Python reads from top to bottom, so it must see the definition first.
+
+## Give a function a value
+
+The functions above always do the same thing. Most functions need some information to work with. Write a name inside the parentheses to receive a value:
+
+```python
+def welcome(name):
+    print("Welcome,", name)
+
+welcome("Ana")
+welcome("Luis")
+```
+
+```text
+Welcome, Ana
+Welcome, Luis
+```
+
+In the definition, `name` is a **parameter**. It works like a variable that gets its value when you call the function. In the first call it is `"Ana"`, and in the second it is `"Luis"`.
+
+The value you write in the call is an **argument**. A parameter is the empty box, and an argument is what you put in it.
+
+You can also use a variable as an argument:
+
+```python
+def welcome(name):
+    print("Welcome,", name)
+
+customer = "Sofia"
+welcome(customer)
+```
+
+```text
+Welcome, Sofia
+```
+
+The variable and the parameter can have different names. Python passes the value, not the name.
+
+## Use several parameters
+
+Separate parameters with commas. Python matches them with the arguments by position: the first argument goes to the first parameter, the second to the second, and so on.
+
+```python
+def show_price(product, price):
+    print(product, "costs", price)
+
+show_price("Coffee", 3)
+show_price("Tea", 2)
+```
+
+```text
+Coffee costs 3
+Tea costs 2
+```
+
+Every parameter needs a value. If you write `show_price("Coffee")`, Python stops with this error:
+
+```text
+TypeError: show_price() missing 1 required positional argument: 'price'
+```
+
+The message tells you which function has the problem and which parameter has no value. Here, the call needs a price.
+
+## Use what you know inside a function
+
+The body of a function can contain any code, such as an `if` or a loop. Indent it one level further, as usual:
+
+```python
+def show_result(score):
+    if score >= 60:
+        print("Pass")
+    else:
+        print("Fail")
+
+show_result(75)
+show_result(40)
+```
+
+```text
+Pass
+Fail
+```
+
+You wrote the decision once, and you can now use it for any score. If the passing score changes, you only need to fix one line.
+
+## Practice
+
+Write a function without parameters, then one with a parameter, then one that makes a decision.
+
+<Exercise id="menu-function-practice" />
+
+<Exercise id="greeting-function-practice" />
+
+<Exercise id="delivery-function-practice" />

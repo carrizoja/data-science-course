@@ -1,0 +1,28 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Greet anyone"
+  },
+  "instructions": {
+    "en": "Write a function called greet with one parameter, name. It prints Hello, followed by a space and the name, such as Hello, Ana. Then call it with \"Ana\" and with \"Luis\"."
+  },
+  "hints": [
+    {
+      "en": "The first line is def greet(name):."
+    },
+    {
+      "en": "Inside the function, print(\"Hello,\", name) adds the space for you. Do not put quotes around name."
+    },
+    {
+      "en": "After the function, write greet(\"Ana\") and greet(\"Luis\") without indentation."
+    }
+  ],
+  "messages": {
+    "greets-any-name": {
+      "en": "Define greet(name) so that it prints Hello, and the name it receives. For example, greet(\"Sol\") prints Hello, Sol."
+    },
+    "greets-ana-and-luis": {
+      "en": "Call greet(\"Ana\") and then greet(\"Luis\"), so your program prints one greeting for each."
+    }
+  }
+}

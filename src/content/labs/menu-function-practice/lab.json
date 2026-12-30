@@ -1,0 +1,25 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Show a menu"
+  },
+  "instructions": {
+    "en": "Write a function called show_menu, without parameters. It prints Coffee: 3 on one line and Tea: 2 on the next line. Then call it twice, so the menu appears two times."
+  },
+  "hints": [
+    {
+      "en": "Start with def show_menu(): and indent the two print() lines below it."
+    },
+    {
+      "en": "The calls go after the function, without indentation. Write show_menu() on two lines."
+    }
+  ],
+  "messages": {
+    "shows-the-menu": {
+      "en": "Define show_menu() without parameters. When it is called, it prints Coffee: 3 and then Tea: 2."
+    },
+    "calls-it-twice": {
+      "en": "Call show_menu() twice after the function, so your program prints the menu two times."
+    }
+  }
+}

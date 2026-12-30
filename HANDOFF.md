@@ -120,6 +120,8 @@ None of these block implementation:
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
 
+- **2026-12-30, Claude Code:** Tasks 3.1 and 3.2 done: lessons 1 and 2 of Module 2, with six exercises. The owner reviews them before the other four are written. Also fixed duplicate names of output and error areas when several exercises on a page have run, and added an explanation for a wrong number of arguments. Type check, all three browser suites, and 228 of 230 unit tests pass. The other two are the content tests, which fail until the module has its graded lab and quiz (tasks 3.7 and 3.8), and so does `npm run build`. Do not merge `feat/module-2-english` before then. To preview, copy the project and add a placeholder graded lab and quiz to the copy. Next: task 3.3.
+
 - **2026-12-30, Claude Code:** Groups 1 and 2 of `add-module-2-python-for-data` done: student errors are shown inside the failed check, four more errors are explained, and labs can include data files. The fixture lab `numbers-practice` now uses a CSV file. Type check, 221 unit tests, and all three browser suites (148, 46, and 6 tests) pass. A check that compares only the output passes when a rerun prints the right answer and then fails, so compare `error` too when that matters. To run the browser suites at the same time, give each its own copy of the project, because Astro's content cache is shared. Next: task 3.1.
 
 - **2026-12-30, Claude Code:** Planned Module 2 as `add-module-2-python-for-data`; the owner approved it. No code changes. `openspec validate --all --strict` passes. Next: task 1.1.
