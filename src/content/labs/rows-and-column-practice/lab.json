@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "The average of one group"
+    "en": "The average of one group",
+    "es": "El promedio de un grupo"
   },
   "instructions": {
-    "en": "The file students.csv has the columns name, group, and score. Choose the scores of the students in group B, and store that column in scores. Then store the average of those scores in average and print it."
+    "en": "The file students.csv has the columns name, group, and score. Choose the scores of the students in group B, and store that column in scores. Then store the average of those scores in average and print it.",
+    "es": "El archivo students.csv tiene las columnas name (nombre), group (grupo) y score (puntuación). Elige las puntuaciones de los estudiantes del grupo B y guarda esa columna en scores. Después guarda el promedio de esas puntuaciones en average y muéstralo."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Use .loc with square brackets: the condition first, then a comma, and then the column."
+      "en": "Use .loc with square brackets: the condition first, then a comma, and then the column.",
+      "es": "Usa .loc con corchetes: primero la condición, después una coma y después la columna."
     },
     {
-      "en": "The condition is students[\"group\"] == \"B\", and the column is \"score\"."
+      "en": "The condition is students[\"group\"] == \"B\", and the column is \"score\".",
+      "es": "La condición es students[\"group\"] == \"B\" y la columna es \"score\"."
     },
     {
-      "en": "Calculate the average with scores.mean()."
+      "en": "Calculate the average with scores.mean().",
+      "es": "Calcula el promedio con scores.mean()."
     }
   ],
   "messages": {
     "chooses-the-scores": {
-      "en": "Store only the score column of the students in group B in scores. In this file the scores are 70, 85, and 91."
+      "en": "Store only the score column of the students in group B in scores. In this file the scores are 70, 85, and 91.",
+      "es": "Guarda en scores solo la columna score de los estudiantes del grupo B. En este archivo, las puntuaciones son 70, 85 y 91."
     },
     "calculates-the-average": {
-      "en": "Store the average of those scores in average. For this file it is 82.0."
+      "en": "Store the average of those scores in average. For this file it is 82.0.",
+      "es": "Guarda el promedio de esas puntuaciones en average. Para este archivo es 82.0."
     },
     "works-with-another-file": {
-      "en": "Calculate the result from students.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+      "en": "Calculate the result from students.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns.",
+      "es": "Calcula el resultado a partir de students.csv en lugar de escribir los números directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-the-average": {
-      "en": "Print average once, and nothing else."
+      "en": "Print average once, and nothing else.",
+      "es": "Muestra average una vez, y nada más."
     }
   }
 }

@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Read a table"
+    "en": "Read a table",
+    "es": "Leer una tabla"
   },
   "instructions": {
-    "en": "The file visits.csv has the visitors of a museum on several days. Read it with pandas and store the table in visits. Store the number of rows in rows. Print the first 3 rows of the table, and then print rows."
+    "en": "The file visits.csv has the visitors of a museum on several days. Read it with pandas and store the table in visits. Store the number of rows in rows. Print the first 3 rows of the table, and then print rows.",
+    "es": "El archivo visits.csv tiene los visitantes de un museo en varios días, con las columnas day (día), adults (adultos) y children (niños). Léelo con pandas y guarda la tabla en visits. Guarda la cantidad de filas en rows. Muestra las primeras 3 filas de la tabla y después muestra rows."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Read the file with pd.read_csv(\"visits.csv\")."
+      "en": "Read the file with pd.read_csv(\"visits.csv\").",
+      "es": "Lee el archivo con pd.read_csv(\"visits.csv\")."
     },
     {
-      "en": "The method head() accepts the number of rows that you want: visits.head(3)."
+      "en": "The method head() accepts the number of rows that you want: visits.head(3).",
+      "es": "El método head() acepta la cantidad de filas que quieres: visits.head(3)."
     },
     {
-      "en": "visits.shape has the number of rows and then the number of columns. Read the first number with [0]."
+      "en": "visits.shape has the number of rows and then the number of columns. Read the first number with [0].",
+      "es": "visits.shape tiene la cantidad de filas y después la cantidad de columnas. Lee el primer número con [0]."
     }
   ],
   "messages": {
     "reads-the-table": {
-      "en": "Read visits.csv with pd.read_csv() and store the table in visits."
+      "en": "Read visits.csv with pd.read_csv() and store the table in visits.",
+      "es": "Lee visits.csv con pd.read_csv() y guarda la tabla en visits."
     },
     "counts-the-rows": {
-      "en": "Store the number of rows in rows. For this file it is 8. The line with the column names is not a row."
+      "en": "Store the number of rows in rows. For this file it is 8. The line with the column names is not a row.",
+      "es": "Guarda la cantidad de filas en rows. Para este archivo es 8. La línea con los nombres de las columnas no es una fila."
     },
     "works-with-another-file": {
-      "en": "Get the number of rows from the table instead of writing it yourself. Your code must work with any file that has the same columns."
+      "en": "Get the number of rows from the table instead of writing it yourself. Your code must work with any file that has the same columns.",
+      "es": "Obtén la cantidad de filas de la tabla en lugar de escribirla directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-the-first-rows": {
-      "en": "Print the first 3 rows with head(3), and then rows on its own line."
+      "en": "Print the first 3 rows with head(3), and then rows on its own line.",
+      "es": "Muestra las primeras 3 filas con head(3) y después rows en su propia línea."
     }
   }
 }

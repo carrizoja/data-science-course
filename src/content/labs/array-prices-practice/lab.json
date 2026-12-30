@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Lower every price"
+    "en": "Lower every price",
+    "es": "Bajar todos los precios"
   },
   "instructions": {
-    "en": "A shop sells everything at half price today. The array prices has the normal prices. Calculate the new price of every product without a loop. Store the result in sale_prices and print it."
+    "en": "A shop sells everything at half price today. The array prices has the normal prices. Calculate the new price of every product without a loop. Store the result in sale_prices and print it.",
+    "es": "Hoy una tienda vende todo a mitad de precio. El array prices tiene los precios normales. Calcula el precio nuevo de cada producto sin usar un bucle. Guarda el resultado en sale_prices (precios rebajados) y muéstralo."
   },
   "packages": [
     "numpy"
   ],
   "hints": [
     {
-      "en": "Write the calculation once for the whole array. You do not need to choose each value."
+      "en": "Write the calculation once for the whole array. You do not need to choose each value.",
+      "es": "Escribe el cálculo una vez para todo el array. No necesitas elegir cada valor."
     },
     {
-      "en": "Half of a number is the number multiplied by 0.5, or divided by 2."
+      "en": "Half of a number is the number multiplied by 0.5, or divided by 2.",
+      "es": "La mitad de un número es el número multiplicado por 0.5 o dividido entre 2."
     },
     {
-      "en": "Write sale_prices = prices * 0.5, and then print sale_prices."
+      "en": "Write sale_prices = prices * 0.5, and then print sale_prices.",
+      "es": "Escribe sale_prices = prices * 0.5 y después muestra sale_prices."
     }
   ],
   "messages": {
     "calculates-sale-prices": {
-      "en": "Store half of every price in sale_prices. For these prices the values are 2, 5, 3, and 4."
+      "en": "Store half of every price in sale_prices. For these prices the values are 2, 5, 3, and 4.",
+      "es": "Guarda la mitad de cada precio en sale_prices. Para estos precios, los valores son 2, 5, 3 y 4."
     },
     "works-with-other-prices": {
-      "en": "Calculate sale_prices from prices instead of writing the numbers yourself. Your code must work with any prices."
+      "en": "Calculate sale_prices from prices instead of writing the numbers yourself. Your code must work with any prices.",
+      "es": "Calcula sale_prices a partir de prices en lugar de escribir los números directamente. Tu código debe funcionar con cualquier precio."
     },
     "keeps-the-prices": {
-      "en": "Keep the normal prices in prices, and store the result in the new variable sale_prices."
+      "en": "Keep the normal prices in prices, and store the result in the new variable sale_prices.",
+      "es": "Conserva los precios normales en prices y guarda el resultado en la variable nueva sale_prices."
     },
     "prints-the-result": {
-      "en": "Print sale_prices once."
+      "en": "Print sale_prices once.",
+      "es": "Muestra sale_prices una vez."
     }
   }
 }

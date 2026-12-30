@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Combine two conditions"
+    "en": "Combine two conditions",
+    "es": "Combinar dos condiciones"
   },
   "instructions": {
-    "en": "The file flats.csv has the flats for rent in a city, with the columns flat, area, rooms, and rent. Store the flats in the area center that cost less than 900 in central. Store the flats that have 1 room or cost less than 650 in small. Print the number of rows of central first, and then the number of rows of small."
+    "en": "The file flats.csv has the flats for rent in a city, with the columns flat, area, rooms, and rent. Store the flats in the area center that cost less than 900 in central. Store the flats that have 1 room or cost less than 650 in small. Print the number of rows of central first, and then the number of rows of small.",
+    "es": "El archivo flats.csv tiene los apartamentos en alquiler de una ciudad, con las columnas flat (apartamento), area (zona), rooms (habitaciones) y rent (alquiler). Guarda en central los apartamentos de la zona center (centro) que cuestan menos de 900. Guarda en small (pequeños) los apartamentos que tienen 1 habitación o cuestan menos de 650. Muestra primero la cantidad de filas de central y después la cantidad de filas de small."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Use & when both conditions must be true, and | when one is enough."
+      "en": "Use & when both conditions must be true, and | when one is enough.",
+      "es": "Usa & cuando las dos condiciones deben ser verdaderas, y | cuando una es suficiente."
     },
     {
-      "en": "Put each condition in its own parentheses: (flats[\"area\"] == \"center\") & (flats[\"rent\"] < 900)."
+      "en": "Put each condition in its own parentheses: (flats[\"area\"] == \"center\") & (flats[\"rent\"] < 900).",
+      "es": "Pon cada condición entre sus propios paréntesis: (flats[\"area\"] == \"center\") & (flats[\"rent\"] < 900)."
     },
     {
-      "en": "Count the rows of a table with len(), for example len(central)."
+      "en": "Count the rows of a table with len(), for example len(central).",
+      "es": "Cuenta las filas de una tabla con len(), por ejemplo len(central)."
     }
   ],
   "messages": {
     "finds-central-flats": {
-      "en": "Store the flats in the center that cost less than 900 in central. In this file they are A1 and G7. Both conditions must be true."
+      "en": "Store the flats in the center that cost less than 900 in central. In this file they are A1 and G7. Both conditions must be true.",
+      "es": "Guarda en central los apartamentos del centro que cuestan menos de 900. En este archivo son A1 y G7. Las dos condiciones deben ser verdaderas."
     },
     "finds-small-flats": {
-      "en": "Store the flats that have 1 room or cost less than 650 in small. In this file they are C3, D4, and F6."
+      "en": "Store the flats that have 1 room or cost less than 650 in small. In this file they are C3, D4, and F6.",
+      "es": "Guarda en small los apartamentos que tienen 1 habitación o cuestan menos de 650. En este archivo son C3, D4 y F6."
     },
     "works-with-another-file": {
-      "en": "Choose the rows with conditions instead of writing the flats yourself. Your code must work with any file that has the same columns."
+      "en": "Choose the rows with conditions instead of writing the flats yourself. Your code must work with any file that has the same columns.",
+      "es": "Elige las filas con condiciones en lugar de escribir los apartamentos directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-both-numbers": {
-      "en": "Print the number of rows of central on the first line, and the number of rows of small on the second line."
+      "en": "Print the number of rows of central on the first line, and the number of rows of small on the second line.",
+      "es": "Muestra la cantidad de filas de central en la primera línea y la cantidad de filas de small en la segunda."
     }
   }
 }
