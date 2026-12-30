@@ -107,6 +107,7 @@ export const es: Dictionary = {
       "Los espacios al inicio de la línea no son los que Python espera. Las líneas dentro de un if, de un bucle o de una función llevan cuatro espacios más, y las que van juntas deben empezar en el mismo lugar.",
     name: "Python no conoce este nombre. Revisa la ortografía, incluidas las mayúsculas, y que la variable se haya creado en una línea anterior. Los textos van entre comillas.",
     type: "Esta operación no funciona con estos tipos de valores. Por ejemplo, no puedes sumar un texto y un número. Convierte uno de ellos con str(), int() o float().",
+    arguments: "La llamada no le da a la función la cantidad de valores que necesita. Compara los valores entre los paréntesis de la llamada con los parámetros que aparecen después de def.",
     value: 'El tipo es correcto, pero el valor no sirve aquí. Por ejemplo, int("hola") falla porque "hola" no es un número.',
     index: "La lista no tiene ningún elemento en esta posición. Las posiciones empiezan en 0, así que la última es la longitud de la lista menos 1.",
     division: "El código divide entre cero, y eso no tiene resultado. Revisa el valor que va después del signo /.",

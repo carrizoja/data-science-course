@@ -21,6 +21,8 @@ const kinds: Record<string, keyof Dictionary["errors"]> = {
 
 /** Plain explanation of a Python error, if there is one for its type. */
 export function explainError(error: PythonError, text: Dictionary): string | undefined {
-  const kind = Object.hasOwn(kinds, error.type) ? kinds[error.type] : undefined;
+  // Python uses TypeError both for values of the wrong type and for a wrong number of arguments.
+  const wrongCall = error.type === "TypeError" && /\bpositional arguments?\b/.test(error.message);
+  const kind = wrongCall ? "arguments" : Object.hasOwn(kinds, error.type) ? kinds[error.type] : undefined;
   return kind && text.errors[kind];
 }
