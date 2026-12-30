@@ -8,6 +8,8 @@ import ast
 import builtins
 import io
 import json
+import os
+import shutil
 import sys
 import traceback
 import types
@@ -18,6 +20,8 @@ MESSAGE_LIMIT = 1_000
 CHUNK_SIZE = 1_000
 STUDENT_FILE = "<exercise>"
 CHECKS_FILE = "<checks>"
+# Holds the data files of the exercise. Rebuilt before every execution.
+WORK_FOLDER = "/exercise"
 
 
 class InputNotSupported(BaseException):
@@ -26,6 +30,8 @@ class InputNotSupported(BaseException):
 
 # Where the current run first called input(), because `except:` can hide the exception.
 _input_error = None
+# The first error of a rerun that the current check started.
+_rerun_error = None
 
 
 def _input(*args):
@@ -85,6 +91,18 @@ class Output(io.TextIOBase):
         return "".join(self.kept)
 
 
+def _reset_files(files):
+    """Leaves only the given files in the working folder, whatever earlier code did there."""
+    os.chdir("/")
+    if os.path.exists(WORK_FOLDER):
+        shutil.rmtree(WORK_FOLDER)
+    os.mkdir(WORK_FOLDER)
+    os.chdir(WORK_FOLDER)
+    for name, text in files.items():
+        with open(name, "w", encoding="utf-8", newline="") as file:
+            file.write(text)
+
+
 class MissingVariable(Exception):
     pass
 
@@ -97,8 +115,9 @@ class Variables(dict):
 class Result:
     """What a check can look at. See decision 6 in the course platform design."""
 
-    def __init__(self, code, output, variables, error):
+    def __init__(self, code, files, output, variables, error):
         self._code = code
+        self._files = files
         self.output = output
         self.variables = variables
         self.error = error
@@ -109,7 +128,20 @@ class Result:
 
     def rerun(self, **values):
         """Runs the code again with other starting values for its variables."""
-        return _execute(self._code, Output(), values)
+        return self._again(self._files, values)
+
+    def rerun_with_files(self, files):
+        """Runs the code again with other contents for some of the exercise's files."""
+        for name in files:
+            if name not in self._files:
+                raise ValueError(f"The lab has no file {name}")
+        return self._again({**self._files, **files})
+
+    def _again(self, files, values=None):
+        global _rerun_error
+        again = _execute(self._code, Output(), files, values)
+        _rerun_error = _rerun_error or again.error
+        return again
 
 
 def _sets(statement, name):
@@ -163,9 +195,10 @@ def _describe(error):
     return {"type": kind, "message": message, "line": line}
 
 
-def _execute(code, output, values=None):
+def _execute(code, output, files, values=None):
     global _input_error
     _input_error = None
+    _reset_files(files)
     namespace = {"__name__": "__main__", "__builtins__": builtins}
     streams = sys.stdout, sys.stderr
     sys.stdout = sys.stderr = output
@@ -190,11 +223,12 @@ def _execute(code, output, values=None):
         for name, value in namespace.items()
         if not (name.startswith("__") and name.endswith("__"))
     )
-    return Result(code, output.text(), variables, _input_error or error)
+    return Result(code, files, output.text(), variables, _input_error or error)
 
 
-def run(code, emit):
-    return json.dumps({"error": _execute(code, Output(emit)).error})
+def run(code, emit, files):
+    """`files` is JSON, with the text of each file by name."""
+    return json.dumps({"error": _execute(code, Output(emit), json.loads(files)).error})
 
 
 def _load_checks(source):
@@ -213,8 +247,15 @@ def _load_checks(source):
 
 
 def _run_check(function, result):
+    global _input_error, _rerun_error
+    _input_error = _rerun_error = None
+    _reset_files(result._files)
     problem = None
     passed = False
+    student_error = None
+    streams = sys.stdout, sys.stderr
+    # Text that the student's functions print while a check calls them is not program output.
+    sys.stdout = sys.stderr = Output()
     try:
         answer = function(result)
         if isinstance(answer, bool):
@@ -223,14 +264,25 @@ def _run_check(function, result):
             problem = {"type": "check-error", "name": "The check did not return True or False"}
     except MissingVariable as reason:
         problem = {"type": "missing-variable", "name": reason.args[0]}
-    except Exception as reason:
+    except (Exception, InputNotSupported, SystemExit) as reason:
         text = f"{type(reason).__name__}: {reason}"
         problem = {"type": "check-error", "name": text[:MESSAGE_LIMIT]}
+        error = _describe(reason)
+        # Without a line in the student's code, the check itself failed.
+        if error["line"] is not None:
+            student_error = error
+    finally:
+        sys.stdout, sys.stderr = streams
+    if not passed:
+        # The student's own error explains more than what the check noticed because of it.
+        student_error = _input_error or _rerun_error or student_error
+        if student_error:
+            problem = {"type": "student-error", "error": student_error}
     return {"id": function.__name__.replace("_", "-"), "passed": passed, "problem": problem}
 
 
-def check(code, checks, emit):
+def check(code, checks, emit, files):
     functions = _load_checks(checks)
-    result = _execute(code, Output(emit))
+    result = _execute(code, Output(emit), json.loads(files))
     reports = [] if result.error else [_run_check(function, result) for function in functions]
     return json.dumps({"error": result.error, "checks": reports})

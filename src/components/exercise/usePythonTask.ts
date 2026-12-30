@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Outcome, PythonClient, RunEvents } from "../../python/client";
-import type { CheckResult, RunResult } from "../../python/runtime";
+import type { CheckResult, DataFiles, RunResult } from "../../python/runtime";
 
 export type Action = "run" | "check";
 export type TaskResult = { action: Action; code: string; outcome: Outcome<RunResult | CheckResult> };
@@ -8,7 +8,7 @@ export type TaskResult = { action: Action; code: string; outcome: Outcome<RunRes
 const longRun = 10_000;
 
 /** Runs and checks code for one exercise, and keeps what the page shows about it. */
-export function usePythonTask(python: PythonClient, checks: string) {
+export function usePythonTask(python: PythonClient, checks: string, files: DataFiles) {
   const busy = useSyncExternalStore(python.subscribe, () => python.busy, () => false);
   const [phase, setPhase] = useState<"idle" | "loading" | "running" | "long">("idle");
   const [output, setOutput] = useState({ text: "", cut: false });
@@ -40,7 +40,9 @@ export function usePythonTask(python: PythonClient, checks: string) {
         frame ??= requestAnimationFrame(showOutput);
       },
     };
-    const outcome = await (action === "run" ? python.run(code, events) : python.check(code, checks, events));
+    const outcome = await (action === "run"
+      ? python.run(code, events, files)
+      : python.check(code, checks, events, files));
 
     clearTimeout(timer.current);
     if (frame !== undefined) cancelAnimationFrame(frame);

@@ -6,30 +6,30 @@ You are a coding agent taking over this project. The platform and Module 1 are c
 
 Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
 
-The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The next change is Module 2 (Python for data). It has no proposal yet, so do not start building it until the owner approves one.
+The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The active change is `add-module-2-python-for-data`: Module 2, plus data files and clearer check errors in exercises. The owner approved its plan on 2026-12-30.
 
 ## Current state
 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
 - Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build Module 1. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
-- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
+- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
 - It is a Git repository. All finished work is merged into `main`. The remote `origin` is a public GitHub repository, and every push to `main` is published to `https://carrizoja.github.io/data-science-course/` after the tests pass.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
 - All 47 tasks of the first change are done. The owner follow-ups are under "Waiting on the owner" below.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
-- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. There is no active change.
+- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. The active change is in `openspec/changes/add-module-2-python-for-data/`.
 
 ## What is left
 
-No implementation work is open. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+Implement `add-module-2-python-for-data`, in three pull requests: platform (groups 1 and 2), English module (group 3), and Spanish and integration (groups 4 and 5). Try Module 1 with a beginner before writing group 3 if possible. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
 ## Read these first
 
-The current requirements are in `openspec/specs/*/spec.md`. The other files are under `openspec/changes/archive/2026-12-30-add-course-platform-and-module-1/`.
+For the active change, read `proposal.md`, `design.md`, `specs/`, and `tasks.md` in `openspec/changes/add-module-2-python-for-data/`. For background, the current requirements are in `openspec/specs/*/spec.md`, and the files of the first change are under `openspec/changes/archive/2026-12-30-add-course-platform-and-module-1/`.
 
 | Order | File | What it tells you |
 |---|---|---|
@@ -119,6 +119,10 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** Groups 1 and 2 of `add-module-2-python-for-data` done: student errors are shown inside the failed check, four more errors are explained, and labs can include data files. The fixture lab `numbers-practice` now uses a CSV file. Type check, 221 unit tests, and all three browser suites (148, 46, and 6 tests) pass. A check that compares only the output passes when a rerun prints the right answer and then fails, so compare `error` too when that matters. To run the browser suites at the same time, give each its own copy of the project, because Astro's content cache is shared. Next: task 3.1.
+
+- **2026-12-30, Claude Code:** Planned Module 2 as `add-module-2-python-for-data`; the owner approved it. No code changes. `openspec validate --all --strict` passes. Next: task 1.1.
 
 - **2026-12-30, Claude Code:** Copied the requirements of `add-course-platform-and-module-1` to `openspec/specs/` and archived the change. Updated this file and `.github/copilot-instructions.md` to match. No code changes. `openspec validate --specs --strict` passes. Next: owner follow-ups, then a proposal for Module 2.
 

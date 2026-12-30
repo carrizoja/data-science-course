@@ -1,4 +1,4 @@
-import type { CheckResult, OutputListener, RunResult } from "./runtime";
+import type { CheckResult, DataFiles, OutputListener, RunResult } from "./runtime";
 import type { WorkerMessage, WorkerRequest } from "./worker";
 
 export type RunEvents = {
@@ -21,8 +21,9 @@ export type PythonClient = {
   readonly busy: boolean;
   /** Calls the listener when `busy` changes. Returns a function that unsubscribes. */
   subscribe(listener: () => void): () => void;
-  run(code: string, events?: RunEvents): Promise<Outcome<RunResult>>;
-  check(code: string, checks: string, events?: RunEvents): Promise<Outcome<CheckResult>>;
+  /** The code can open `files`, and no other files, by name. */
+  run(code: string, events?: RunEvents, files?: DataFiles): Promise<Outcome<RunResult>>;
+  check(code: string, checks: string, events?: RunEvents, files?: DataFiles): Promise<Outcome<CheckResult>>;
   /** Ends the current run or check, even in an endless loop. Does nothing when idle. */
   stop(): void;
 };
@@ -81,8 +82,9 @@ export function createPythonClient(): PythonClient {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    run: (code, events = {}) => start({ code }, events),
-    check: (code, checks, events = {}) => start({ code, checks }, events) as Promise<Outcome<CheckResult>>,
+    run: (code, events = {}, files = {}) => start({ code, files }, events),
+    check: (code, checks, events = {}, files = {}) =>
+      start({ code, checks, files }, events) as Promise<Outcome<CheckResult>>,
     stop: () => finish?.({ status: "stopped" }),
   };
 }

@@ -64,6 +64,7 @@ export const es: Dictionary = {
   goalsTitle: "En esta lección vas a",
   practice: "Práctica",
   starterCode: "Código inicial",
+  dataFile: (name) => `Archivo de datos ${name}`,
   codeEditor: "Editor de código",
   editorHelp:
     "Pulsa Tab para salir del editor. Para añadir sangría a una línea, escribe cuatro espacios o pulsa Ctrl + ] (Cmd + ] en Mac).",
@@ -86,7 +87,7 @@ export const es: Dictionary = {
   checkPassed: "Superada:",
   checkFailed: "No superada:",
   missingVariable: (name) =>
-    `Esta comprobación necesita la variable "${name}". Mantenla en tu código, con el mismo nombre, y dale un valor en una línea sin sangría.`,
+    `Esta comprobación necesita la variable o función "${name}". Mantenla en tu código, con el mismo nombre, y créala en una línea sin sangría.`,
   exercisePassed: "Ejercicio superado",
   showHint: (next, total) => `Mostrar una pista (${next} de ${total})`,
   noMoreHints: "No hay más pistas",
@@ -103,12 +104,16 @@ export const es: Dictionary = {
     syntax:
       "Python no puede leer esta línea. Busca dos puntos, comillas o paréntesis que falten, en esta línea o en la anterior.",
     indentation:
-      "Los espacios al inicio de la línea no son los que Python espera. Las líneas dentro de un if o de un bucle llevan cuatro espacios más, y las que van juntas deben empezar en el mismo lugar.",
+      "Los espacios al inicio de la línea no son los que Python espera. Las líneas dentro de un if, de un bucle o de una función llevan cuatro espacios más, y las que van juntas deben empezar en el mismo lugar.",
     name: "Python no conoce este nombre. Revisa la ortografía, incluidas las mayúsculas, y que la variable se haya creado en una línea anterior. Los textos van entre comillas.",
     type: "Esta operación no funciona con estos tipos de valores. Por ejemplo, no puedes sumar un texto y un número. Convierte uno de ellos con str(), int() o float().",
     value: 'El tipo es correcto, pero el valor no sirve aquí. Por ejemplo, int("hola") falla porque "hola" no es un número.',
     index: "La lista no tiene ningún elemento en esta posición. Las posiciones empiezan en 0, así que la última es la longitud de la lista menos 1.",
     division: "El código divide entre cero, y eso no tiene resultado. Revisa el valor que va después del signo /.",
+    key: "El diccionario no tiene esta clave. Revisa la ortografía, incluidas las mayúsculas y los espacios.",
+    file: "No hay ningún archivo con este nombre. Compáralo con los nombres de los archivos que muestra el ejercicio, incluida la terminación, por ejemplo .csv.",
+    attribute: "Este valor no tiene lo que aparece después del punto. Revisa la ortografía y que el valor sea del tipo que esperas. Por ejemplo, un texto tiene lower(), pero una lista no.",
+    module: "Python no encuentra este módulo, o el nombre que importas de él. Revisa la ortografía después de import.",
     input: "Los ejercicios usan variables en lugar de input(). Dale un valor a la variable en tu código, por ejemplo nombre = \"Ana\".",
   },
   exerciseNeedsScript: "Activa JavaScript en tu navegador para ejecutar y comprobar este ejercicio.",

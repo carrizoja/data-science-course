@@ -15,6 +15,7 @@ src/content/
 │   ├── starter.py
 │   ├── solution.py
 │   ├── checks.py
+│   ├── files/<data>.csv          (optional)
 │   ├── accepted/<alternative>.py
 │   └── rejected/<wrong>.py
 └── quizzes/<module-id>.json
@@ -68,7 +69,12 @@ Each lab is a folder at `labs/<lab-id>/`.
   - Names that start with `_` are helpers and are not checks.
   - `result` has `output` (printed text), `variables` (the student's variables), `tree` (the parsed syntax tree, for exercises that require a specific technique), `error`, and `rerun(**values)`.
   - `rerun(name=value)` runs the student's code again with a different starting value for a top-level variable. Use it in decision and loop exercises so a hard-coded answer fails. The variable must be assigned at the top level of the code, such as in the starter.
+  - `result.variables["name"]` also returns the student's functions, so a check can call them: `result.variables["average"]([2, 4]) == 3`. Call each function with more than one set of values. Text it prints during a check is not shown to the student.
+  - `rerun_with_files({"sales.csv": "..."})` runs the student's code again with other contents for a data file. Use it in every lab with data files so that an answer copied from the file fails.
+  - Every check starts with the lab's original files. After a rerun, files have the contents of that rerun until the check ends.
+  - If the student's code fails while a check uses it, the page shows the error and the line. A wrong number of parameters has no such line, so the check's message must state the function's name and parameters.
   - Checks judge results, not the exact code. Return a boolean; the page shows the matching message from `lab.json` in the student's language.
+- `files/`: optional data files. The page shows them above the editor as plain text, and the code opens them by name, such as `open("sales.csv")`. A lab can have at most 3 files of up to 10,000 bytes each, in UTF-8. Names use lowercase letters, numbers, hyphens, or underscores and end in `.csv` or `.txt`. All languages share the same files, so write them in English and explain the column names in the Spanish text. Use invented data that names no real people or companies.
 - `accepted/`: at least one more correct solution that passes every check. It should use a different approach from `solution.py`.
 - `rejected/`: at least one wrong solution that runs without errors but fails at least one check. For decision and loop exercises, include a hard-coded answer. When a check reruns the code, compare the printed output too, and include an answer that calculates the variables but prints fixed values.
 

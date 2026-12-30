@@ -20,6 +20,12 @@ test.each([
   ["index", "[1][5]"],
   ["division", "1 / 0"],
   ["input", "input()"],
+  ["key", '{"units": 1}["Units"]'],
+  ["file", 'open("sale.csv")'],
+  ["attribute", '"a".lowr()'],
+  ["attribute", "print().strip()"],
+  ["module", "import cvs"],
+  ["module", "from csv import DictRead"],
 ] as const)("a real %s error is explained in both languages (%#)", (kind, code) => {
   const { error } = python.run(code, () => {});
   for (const text of [ui.en, ui.es]) {
@@ -29,5 +35,5 @@ test.each([
 });
 
 test("other errors have no explanation", () => {
-  expect(explainError(python.run("{}['a']", () => {}).error!, ui.en)).toBeUndefined();
+  expect(explainError(python.run("assert False", () => {}).error!, ui.en)).toBeUndefined();
 });
