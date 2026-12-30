@@ -1,0 +1,34 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "The average of each course"
+  },
+  "instructions": {
+    "en": "The file exams.csv has the columns student, course, and score. Calculate the average score of each course. Store the result in averages and print it."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Read the question in steps: for each course, take the score, and calculate the mean."
+    },
+    {
+      "en": "Start with exams.groupby(\"course\"), and choose the column with [\"score\"]."
+    },
+    {
+      "en": "Write averages = exams.groupby(\"course\")[\"score\"].mean(), and then print averages."
+    }
+  ],
+  "messages": {
+    "calculates-the-averages": {
+      "en": "Store the average score of each course in averages. For this file: art 75.0, math 80.0, and music 67.5."
+    },
+    "works-with-another-file": {
+      "en": "Calculate the averages with groupby() instead of writing the numbers yourself. Your code must work with any file that has the same columns, including other courses."
+    },
+    "prints-the-averages": {
+      "en": "Print averages once, and nothing else."
+    }
+  }
+}

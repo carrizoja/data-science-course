@@ -1,0 +1,183 @@
+---
+title: Choosing Rows and Columns
+description: Keep only the parts of a table that answer your question.
+goals:
+  - Choose several columns of a table.
+  - Keep the rows that meet one or more conditions.
+  - Choose rows and a column in one step with .loc.
+---
+
+A table often has more than you need. To answer a question, you first choose the right rows and columns.
+
+This lesson uses the file `menu.csv`:
+
+```text
+product,category,price,units
+coffee,drink,3,10
+tea,drink,2.5,4
+cake,food,4,6
+juice,drink,3.5,3
+bread,food,2,15
+cookie,food,1.5,8
+```
+
+## Choose several columns
+
+You know how to choose one column: `menu["price"]`. To choose several, put a list of names inside the brackets:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+print(menu[["product", "price"]])
+```
+
+```text
+  product  price
+0  coffee    3.0
+1     tea    2.5
+2    cake    4.0
+3   juice    3.5
+4   bread    2.0
+5  cookie    1.5
+```
+
+There are two pairs of brackets, and each has its own job. The outer pair chooses something from the table. The inner pair is the list of names.
+
+The result is a smaller table. The original table does not change.
+
+## Keep the rows that meet a condition
+
+In the last module you filtered a table with a loop, an `if`, and `append()`. With pandas you start with a comparison. It works on the whole column, as it does with an array:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+print(menu["price"] < 3)
+```
+
+```text
+0    False
+1     True
+2    False
+3    False
+4     True
+5     True
+Name: price, dtype: bool
+```
+
+Each row now has an answer: `True` if its price is below 3, and `False` if it is not. Put the comparison inside the brackets to keep only the rows with `True`:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+cheap = menu[menu["price"] < 3]
+print(cheap)
+print(len(cheap))
+```
+
+```text
+  product category  price  units
+1     tea    drink    2.5      4
+4   bread     food    2.0     15
+5  cookie     food    1.5      8
+3
+```
+
+Read the line from the inside out: compare the prices, and then keep the rows of `menu` where the answer is `True`.
+
+Look at the numbers on the left. Each row keeps the number it had in the original table, so you can see where it came from. `len()` gives you the number of rows that are left.
+
+Conditions with text work in the same way, for example `menu[menu["category"] == "drink"]`.
+
+## Combine conditions
+
+With tables, you combine conditions with two signs instead of the words `and` and `or`:
+
+- `&` means "and": both conditions must be true.
+- `|` means "or": at least one condition must be true.
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+print(menu[(menu["category"] == "drink") & (menu["price"] < 3)])
+print(menu[(menu["price"] < 2) | (menu["units"] > 9)])
+```
+
+```text
+  product category  price  units
+1     tea    drink    2.5      4
+  product category  price  units
+0  coffee    drink    3.0     10
+4   bread     food    2.0     15
+5  cookie     food    1.5      8
+```
+
+Put each condition in its own parentheses. Without them, Python tries to calculate `&` before it compares, and the program stops with an error.
+
+Using `and` is also an error, because `and` expects one answer, and a column has many:
+
+```text
+ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+```
+
+This message is hard to read. When you see it, look for `and` or `or` between your conditions, and for missing parentheses.
+
+A long line is easier to read when you give each condition a name:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+is_food = menu["category"] == "food"
+is_popular = menu["units"] > 7
+print(menu[is_food & is_popular])
+```
+
+```text
+  product category  price  units
+4   bread     food    2.0     15
+5  cookie     food    1.5      8
+```
+
+Here you do not need parentheses, because each comparison was already calculated on its own line.
+
+## Choose rows and a column together
+
+Often you want one column of some of the rows. Use `.loc` with the condition first, then a comma, and then the column:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+drink_units = menu.loc[menu["category"] == "drink", "units"]
+print(drink_units)
+print(drink_units.sum())
+```
+
+```text
+0    10
+1     4
+3     3
+Name: units, dtype: int64
+17
+```
+
+The order is always rows first, and then columns, as in `shape`. Notice that `.loc` uses square brackets, not parentheses.
+
+The result is one column, so you can use `sum()`, `mean()`, and the other methods. The shop sold 17 drinks.
+
+In the next lesson you use `.loc` to change values too.
+
+## Practice
+
+Filter a table with one condition, then with two conditions, then choose one column of some rows.
+
+<Exercise id="cheap-products-practice" />
+
+<Exercise id="two-conditions-practice" />
+
+<Exercise id="rows-and-column-practice" />

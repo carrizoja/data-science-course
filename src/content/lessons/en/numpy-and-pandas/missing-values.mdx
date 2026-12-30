@@ -1,0 +1,175 @@
+---
+title: Missing Values
+description: Find the gaps in a table, and decide what to do with them.
+goals:
+  - Count the missing values in each column.
+  - Remove the rows that you cannot use.
+  - Fill a gap only when you know the right value.
+---
+
+Real data has gaps. A sensor stops working, a person skips a question, or somebody forgets to write a number. In this lesson you find those gaps and decide what to do with them.
+
+The examples use the file `weather.csv`, with the rain in millimeters and the wind in kilometers per hour:
+
+```text
+day,rain,wind
+Monday,12,20
+Tuesday,,15
+Wednesday,0,
+Thursday,6,30
+Friday,,25
+```
+
+Two days have no value for rain, and one day has no value for wind.
+
+## See the gaps
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather)
+```
+
+```text
+         day  rain  wind
+0     Monday  12.0  20.0
+1    Tuesday   NaN  15.0
+2  Wednesday   0.0   NaN
+3   Thursday   6.0  30.0
+4     Friday   NaN  25.0
+```
+
+pandas shows `NaN` where a value is missing. It means "not a number", and you can read it as "we do not know".
+
+Look at the other values too. The file has `12`, but the table shows `12.0`. A column with gaps cannot use the type for whole numbers, so pandas uses numbers with decimals.
+
+## Count the gaps
+
+In a large table you cannot find the gaps by looking. The method `isna()` answers `True` for every missing value. Add the answers to count them, as you did with arrays:
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather["rain"].isna().sum())
+print(weather.isna().sum())
+```
+
+```text
+2
+day     0
+rain    2
+wind    1
+dtype: int64
+```
+
+The first line counts the gaps in one column. The second does the same for every column of the table. Make this one of your first steps with any new file.
+
+Use `isna()` for this, and not `== "NaN"` or `== ""`. A comparison never finds a missing value.
+
+## How calculations treat gaps
+
+Methods such as `sum()` and `mean()` skip the missing values:
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather["rain"].sum())
+print(weather["rain"].mean())
+print(weather["rain"].count())
+```
+
+```text
+18.0
+6.0
+3
+```
+
+The mean is 18 divided by 3, because only three days have a value. `count()` tells you how many values were used.
+
+This is what you did by hand in the last module. It is usually what you want, but say it when you share the result: "the average of the 3 days that have data".
+
+## Remove rows with gaps
+
+The method `dropna()` removes rows with missing values. "Drop" means "remove" here:
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather.dropna())
+print(weather.dropna(subset=["rain"]))
+```
+
+```text
+        day  rain  wind
+0    Monday  12.0  20.0
+3  Thursday   6.0  30.0
+         day  rain  wind
+0     Monday  12.0  20.0
+2  Wednesday   0.0   NaN
+3   Thursday   6.0  30.0
+```
+
+The first line removes every row that has a gap in any column. Only two of the five days are left.
+
+The second line uses the setting `subset` to look only at the column `rain`. Wednesday stays, because its rain is known. If your question is about rain, you do not need to lose that day.
+
+`dropna()` gives you a new table. Store it in a variable to use it, and check how many rows you removed. If most of the rows are gone, your result describes only a small part of the data.
+
+## Fill a gap
+
+The method `fillna()` puts a value where there is a gap. Use it only when you know what the gap means.
+
+In the file `orders.csv`, the column `discount` is empty when an order had no discount:
+
+```text
+order,price,discount
+1,20,5
+2,15,
+3,30,10
+4,12,
+```
+
+Here an empty value really means 0, so filling it is correct:
+
+```python
+import pandas as pd
+
+orders = pd.read_csv("orders.csv")
+orders["discount"] = orders["discount"].fillna(0)
+orders["paid"] = orders["price"] - orders["discount"]
+print(orders)
+```
+
+```text
+   order  price  discount  paid
+0      1     20       5.0  15.0
+1      2     15       0.0  15.0
+2      3     30      10.0  20.0
+3      4     12       0.0  12.0
+```
+
+Without `fillna(0)`, orders 2 and 4 would have `NaN` in the column `paid`. A calculation with a value that we do not know gives a result that we do not know.
+
+With the rain it is different. An empty value means that nobody measured it. If you fill it with 0, you say that it did not rain, and the average drops from 6.0 to 3.6. The program works, but the answer is wrong.
+
+## Decide what to do
+
+Ask what the gap means before you write any code:
+
+- **The gap has a known meaning**, such as "no discount". Fill it with that value.
+- **The value is unknown, and you need it for your question.** Remove those rows, and say how many you removed.
+- **The value is unknown, but your question does not use that column.** Leave it as it is.
+
+There is no method that decides this for you. You need to know where the data comes from.
+
+## Practice
+
+Remove the rows that you cannot use, and then fill gaps that have a known meaning.
+
+<Exercise id="drop-missing-practice" />
+
+<Exercise id="fill-missing-practice" />

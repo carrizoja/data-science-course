@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "The average of one group"
+  },
+  "instructions": {
+    "en": "The file students.csv has the columns name, group, and score. Choose the scores of the students in group B, and store that column in scores. Then store the average of those scores in average and print it."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Use .loc with square brackets: the condition first, then a comma, and then the column."
+    },
+    {
+      "en": "The condition is students[\"group\"] == \"B\", and the column is \"score\"."
+    },
+    {
+      "en": "Calculate the average with scores.mean()."
+    }
+  ],
+  "messages": {
+    "chooses-the-scores": {
+      "en": "Store only the score column of the students in group B in scores. In this file the scores are 70, 85, and 91."
+    },
+    "calculates-the-average": {
+      "en": "Store the average of those scores in average. For this file it is 82.0."
+    },
+    "works-with-another-file": {
+      "en": "Calculate the result from students.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-the-average": {
+      "en": "Print average once, and nothing else."
+    }
+  }
+}

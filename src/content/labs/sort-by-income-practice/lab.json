@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "The products with the highest income"
+  },
+  "instructions": {
+    "en": "The file products.csv has the columns product, price, and units. Add a column income to products, with the price multiplied by the units. Then sort the table by income, from the highest to the lowest, and store the sorted table in best. Print the first 3 rows of best."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Create the column with products[\"income\"] = and the calculation on the right."
+    },
+    {
+      "en": "Sort with products.sort_values(\"income\"). It starts with the lowest value unless you add ascending=False."
+    },
+    {
+      "en": "sort_values() gives you a new table, so store it: best = products.sort_values(\"income\", ascending=False). Then print best.head(3)."
+    }
+  ],
+  "messages": {
+    "adds-the-income": {
+      "en": "Add the column income to products, with price multiplied by units in every row. The income of lamp is 60."
+    },
+    "sorts-the-table": {
+      "en": "Store the table in best, sorted by income from the highest to the lowest. For this file the first product is chair and the last is pen."
+    },
+    "works-with-another-file": {
+      "en": "Calculate the income and sort the table with pandas instead of writing the values yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-the-first-rows": {
+      "en": "Print the first 3 rows of best once, with all their columns."
+    }
+  }
+}

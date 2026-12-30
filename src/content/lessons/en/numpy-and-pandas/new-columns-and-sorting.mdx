@@ -1,0 +1,183 @@
+---
+title: New Columns and Sorting
+description: Calculate new columns, correct values, and put a table in order.
+goals:
+  - Add a column that is calculated from other columns.
+  - Change values in a table, including text.
+  - Sort a table by one of its columns.
+---
+
+Until now you only read tables. In this lesson you change them.
+
+The examples use the file `sales.csv`:
+
+```text
+product,category,price,units
+coffee,Drink,3,10
+tea,drink,2.5,4
+cake, food,4,6
+juice,DRINK,3.5,3
+bread,food ,2,15
+```
+
+## Add a column
+
+Write the name of the new column in brackets on the left of `=`, and the calculation on the right:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["income"] = sales["price"] * sales["units"]
+print(sales[["product", "income"]])
+```
+
+```text
+  product  income
+0  coffee    30.0
+1     tea    10.0
+2    cake    24.0
+3   juice    10.5
+4   bread    30.0
+```
+
+pandas multiplies the two values of each row and stores the result in the same row. This is like adding a key to a dictionary, but for every row at once.
+
+If the table already has a column with that name, the new values replace the old ones. The file does not change. You are only working with the copy that Python read.
+
+## Clean a column of text
+
+The categories in this file were typed by hand. `Drink`, `drink`, and `DRINK` should be the same category, and two of the values have extra spaces.
+
+You know the methods `strip()` and `lower()`. To use them on a whole column, write `.str` before the method:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["category"] = sales["category"].str.strip().str.lower()
+print(sales["category"])
+```
+
+```text
+0    drink
+1    drink
+2     food
+3    drink
+4     food
+Name: category, dtype: str
+```
+
+Two details are important:
+
+- Write `.str` before each text method.
+- Store the result back in the column. These methods give you a new column, and the table changes only when you store it.
+
+Clean the text before you filter. In the original file, the condition `sales["category"] == "drink"` finds only one row.
+
+## Change some of the values
+
+The shop raises the price of every product that costs less than 3. Use `.loc` to choose the rows and the column, and store the new value there:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales.loc[sales["price"] < 3, "price"] = 3
+print(sales[["product", "price"]])
+```
+
+```text
+  product  price
+0  coffee    3.0
+1     tea    3.0
+2    cake    4.0
+3   juice    3.5
+4   bread    3.0
+```
+
+Tea and bread now cost 3. The other rows are the same as before.
+
+The new value can also be a calculation. This line adds 0.5 to the same rows. It uses `.loc` on both sides: the right side reads the old prices, and the left side says where to store the new ones.
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+is_cheap = sales["price"] < 3
+sales.loc[is_cheap, "price"] = sales.loc[is_cheap, "price"] + 0.5
+print(sales[["product", "price"]])
+```
+
+```text
+  product  price
+0  coffee    3.0
+1     tea    3.0
+2    cake    4.0
+3   juice    3.5
+4   bread    2.5
+```
+
+### A change that does nothing
+
+This line looks correct, but it does not change the table:
+
+```python
+sales[sales["price"] < 3]["price"] = 3
+```
+
+The first pair of brackets creates a new, smaller table. The second pair changes that new table, and then it is lost. `sales` stays the same.
+
+Python does not stop with an error, so this mistake is easy to miss. In this course, the page shows a message under your code when it happens. The solution is always the same: choose the rows and the column in one step with `.loc`.
+
+## Sort a table
+
+The method `sort_values()` puts the rows in order. Give it the name of the column to sort by:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.sort_values("units"))
+```
+
+```text
+  product category  price  units
+3   juice    DRINK    3.5      3
+1     tea    drink    2.5      4
+2    cake     food    4.0      6
+0  coffee    Drink    3.0     10
+4   bread    food     2.0     15
+```
+
+The lowest value comes first. To start with the highest, add `ascending=False`. "Ascending" means "going up":
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+best = sales.sort_values("units", ascending=False)
+print(best.head(2))
+```
+
+```text
+  product category  price  units
+4   bread    food     2.0     15
+0  coffee    Drink    3.0     10
+```
+
+`ascending=False` is an argument with a name. Many functions have optional settings like this one. You write the name of the setting, `=`, and its value.
+
+`sort_values()` gives you a new table and does not change the original one, so store the result. Sorting and `head()` together answer questions such as "Which two products sold the most?".
+
+Each row keeps its number from the original table. The numbers on the left are therefore no longer in order, and that is not a mistake.
+
+## Practice
+
+Add a column and sort by it, then clean a column of text, then change some of the values.
+
+<Exercise id="sort-by-income-practice" />
+
+<Exercise id="clean-column-practice" />
+
+<Exercise id="raise-prices-practice" />

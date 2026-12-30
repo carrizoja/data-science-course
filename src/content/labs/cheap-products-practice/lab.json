@@ -1,0 +1,34 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Find the cheap hotels"
+  },
+  "instructions": {
+    "en": "The file hotels.csv has the columns name, city, and price. Read it, and keep the hotels that cost less than 80. Store them in cheap. Then print only the columns name and price of cheap."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Compare the whole column first: hotels[\"price\"] < 80."
+    },
+    {
+      "en": "Put the comparison inside the brackets of the table: hotels[hotels[\"price\"] < 80]."
+    },
+    {
+      "en": "To choose two columns, use two pairs of brackets: cheap[[\"name\", \"price\"]]."
+    }
+  ],
+  "messages": {
+    "keeps-the-cheap-hotels": {
+      "en": "Store the hotels that cost less than 80 in cheap. In this file there are three: Old Mill, Garden, and The Corner. A hotel that costs exactly 80 is not included."
+    },
+    "works-with-another-file": {
+      "en": "Choose the rows with a condition instead of writing the hotels yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-two-columns": {
+      "en": "Print the columns name and price of cheap once, and nothing else."
+    }
+  }
+}

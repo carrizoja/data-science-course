@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Clean a column of text"
+  },
+  "instructions": {
+    "en": "The file survey.csv has the columns person and city. The cities were typed in different ways. Clean the column city of survey: remove the spaces at the start and at the end, and change the text to small letters. Then store the number of people from lima in from_lima and print it."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Write .str before each text method: survey[\"city\"].str.strip() removes the spaces."
+    },
+    {
+      "en": "Store the result back in the column: survey[\"city\"] = survey[\"city\"].str.strip().str.lower()."
+    },
+    {
+      "en": "After cleaning, count the rows that meet a condition: (survey[\"city\"] == \"lima\").sum()."
+    }
+  ],
+  "messages": {
+    "cleans-the-column": {
+      "en": "Store the clean text back in the column city of survey. The first two values are lima and lima, without spaces and in small letters."
+    },
+    "counts-the-people": {
+      "en": "Store the number of people from lima in from_lima, after you clean the column. For this file it is 4."
+    },
+    "works-with-another-file": {
+      "en": "Clean the column and count with pandas instead of writing the values yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-the-result": {
+      "en": "Print from_lima once, and nothing else."
+    }
+  }
+}

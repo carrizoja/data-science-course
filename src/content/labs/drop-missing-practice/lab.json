@@ -1,0 +1,40 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Remove the rows you cannot use"
+  },
+  "instructions": {
+    "en": "The file runs.csv has the results of a race, with the columns runner, minutes, and age. Some values are missing. Store the number of runners without minutes in missing. Store the table without those runners in finished, and keep the runners who only have no age. Store the average minutes of finished in average. Print missing first, and then average."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Count the gaps in one column with runs[\"minutes\"].isna().sum()."
+    },
+    {
+      "en": "Remove only the rows without minutes: runs.dropna(subset=[\"minutes\"]). Store the new table in finished."
+    },
+    {
+      "en": "Calculate the average with finished[\"minutes\"].mean()."
+    }
+  ],
+  "messages": {
+    "counts-the-gaps": {
+      "en": "Store the number of rows without minutes in missing. For this file it is 2."
+    },
+    "keeps-the-right-rows": {
+      "en": "Store the rows that have minutes in finished. For this file there are five. Eva has minutes but no age, so she stays."
+    },
+    "calculates-the-average": {
+      "en": "Store the average minutes in average. For this file it is 50.0. A missing value is not 0."
+    },
+    "works-with-another-file": {
+      "en": "Calculate the results from runs.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-both-results": {
+      "en": "Print missing on the first line and average on the second line."
+    }
+  }
+}

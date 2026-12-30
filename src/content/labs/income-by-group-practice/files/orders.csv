@@ -1,0 +1,8 @@
+region,units,price
+north,10,3
+south,5,10
+east,8,2.5
+north,2,20
+west,6,9
+south,1,45
+east,4,6

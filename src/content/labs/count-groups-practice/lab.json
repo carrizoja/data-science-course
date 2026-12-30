@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Count the messages of each topic"
+  },
+  "instructions": {
+    "en": "The file messages.csv has the messages that customers sent to a shop, with the columns message and topic. Store how many messages each topic has in counts, and print it. Then read the number of messages about payment from counts, store it in payments, and print it."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Choose the column topic, and use the method value_counts()."
+    },
+    {
+      "en": "Store the result: counts = messages[\"topic\"].value_counts()."
+    },
+    {
+      "en": "Read one value by its name, as you do with a dictionary: counts[\"payment\"]."
+    }
+  ],
+  "messages": {
+    "counts-each-topic": {
+      "en": "Store the number of messages of each topic in counts. For this file: delivery 4, payment 3, and returns 2."
+    },
+    "reads-the-payments": {
+      "en": "Store the number of messages about payment in payments. For this file it is 3."
+    },
+    "works-with-another-file": {
+      "en": "Count the messages with pandas instead of writing the numbers yourself. Your code must work with any file that has the same columns, including other topics."
+    },
+    "prints-both-results": {
+      "en": "Print counts first, and then payments."
+    }
+  }
+}
