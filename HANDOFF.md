@@ -11,7 +11,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 ## Current state
 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
-- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build the whole course. When you add a module, add its ID to the `modules` list in `modules.spec.ts` and `quality.spec.ts` in `tests/e2e-real/`. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
+- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build the whole course. They read the modules from the content files, so a new module is covered without changing them. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
 - Module 2 (Python for Data) is written in English and Spanish: six lessons with 18 practice exercises, a graded lab, and a 14-question quiz.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. The component is `src/components/exercise/Exercise.tsx`.
@@ -121,6 +121,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** The English part of Module 3 is complete on `feat/module-3-english` (tasks 3.7 to 3.9): the graded lab `numpy-and-pandas-lab`, a quiz with 13 questions, and the concept list in the authoring guide. The build and the content test work again. The browser tests for the real course now read the modules from `src/content/modules`, so a new module needs no change there. Also fixed the quiz, which was wider than a small phone screen when a question had a long line of code. Next: publish the English module, and then the Spanish translation (group 4).
 
 - **2026-12-30, Claude Code:** The owner accepted lessons 1 and 2. Tasks 3.3 to 3.6 done on `feat/module-3-english`: lessons 3 to 6 with eleven exercises. All 37 lesson examples were run with the course's Python and match the output shown. Next: the graded lab (3.7), the quiz (3.8), and the concept list (3.9). Until then, `npm run build` and the content test still fail, because the graded lab and the quiz do not exist yet.
 
