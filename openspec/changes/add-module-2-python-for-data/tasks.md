@@ -36,10 +36,10 @@
 
 ## 5. Integration checks
 
-- [ ] 5.1 Extend the real-content browser tests to complete Module 2 in each language, starting from the next link on the Module 1 quiz, and verify the outline shows both modules as completed
-- [ ] 5.2 Run axe and the 320-pixel overflow check on every Module 2 page in both languages, and verify there are no violations
-- [ ] 5.3 Verify with a test that progress saved before Module 2 still loads, and that progress for items that no longer exist causes no errors
-- [ ] 5.4 Run every check and all three browser suites, update the README and `HANDOFF.md`, and verify the results are recorded in the session notes
+- [x] 5.1 Extend the real-content browser tests to complete Module 2 in each language, starting from the next link on the Module 1 quiz, and verify the outline shows both modules as completed
+- [x] 5.2 Run axe and the 320-pixel overflow check on every Module 2 page in both languages, and verify there are no violations
+- [x] 5.3 Verify with a test that progress saved before Module 2 still loads, and that progress for items that no longer exist causes no errors
+- [x] 5.4 Run every check and all three browser suites, update the README and `HANDOFF.md`, and verify the results are recorded in the session notes
 
 ## Workflow follow-up
 

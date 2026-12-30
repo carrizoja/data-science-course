@@ -75,3 +75,5 @@ Terms used consistently across the Spanish course. Write neutral Spanish and add
 | missing value | valor que falta | |
 | skip | omitir | |
 | convert | convertir | |
+| loop over | recorrer | |
+| single / double quotes | comillas simples / dobles | |
