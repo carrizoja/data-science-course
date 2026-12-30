@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Calculate an average"
+    "en": "Calculate an average",
+    "es": "Calcular un promedio"
   },
   "instructions": {
-    "en": "Write a function called average with one parameter, numbers, which is a list. It returns the sum of the numbers divided by how many there are. When the list is empty, it returns 0. Then print the average of scores."
+    "en": "Write a function called average with one parameter, numbers, which is a list. It returns the sum of the numbers divided by how many there are. When the list is empty, it returns 0. Then print the average of scores.",
+    "es": "Escribe una función llamada average (promedio) con un parámetro, numbers, que es una lista. Devuelve la suma de los números dividida entre la cantidad de números. Cuando la lista está vacía, devuelve 0. Después muestra el promedio de scores."
   },
   "hints": [
     {
-      "en": "sum(numbers) adds the numbers, and len(numbers) counts them."
+      "en": "sum(numbers) adds the numbers, and len(numbers) counts them.",
+      "es": "sum(numbers) suma los números y len(numbers) los cuenta."
     },
     {
-      "en": "Python cannot divide by zero. Before the division, write if len(numbers) == 0: and return 0 inside it."
+      "en": "Python cannot divide by zero. Before the division, write if len(numbers) == 0: and return 0 inside it.",
+      "es": "Python no puede dividir entre cero. Antes de la división, escribe if len(numbers) == 0: y, dentro, return 0."
     },
     {
-      "en": "After the function, write print(average(scores))."
+      "en": "After the function, write print(average(scores)).",
+      "es": "Después de la función, escribe print(average(scores))."
     }
   ],
   "messages": {
     "returns-the-average": {
-      "en": "average(numbers) returns the sum divided by the number of items. For example, average([2, 4]) returns 3.0. Use return, not print()."
+      "en": "average(numbers) returns the sum divided by the number of items. For example, average([2, 4]) returns 3.0. Use return, not print().",
+      "es": "average(numbers) devuelve la suma dividida entre la cantidad de elementos. Por ejemplo, average([2, 4]) devuelve 3.0. Usa return, no print()."
     },
     "handles-an-empty-list": {
-      "en": "average([]) returns 0. Check for an empty list before you divide."
+      "en": "average([]) returns 0. Check for an empty list before you divide.",
+      "es": "average([]) devuelve 0. Comprueba si la lista está vacía antes de dividir."
     },
     "prints-the-average": {
-      "en": "Print average(scores) after the function. For this list your program prints 7.5."
+      "en": "Print average(scores) after the function. For this list your program prints 7.5.",
+      "es": "Muestra average(scores) después de la función. Para esta lista tu programa muestra 7.5."
     }
   }
 }

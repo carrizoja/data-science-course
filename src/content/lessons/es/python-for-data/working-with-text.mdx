@@ -1,0 +1,179 @@
+---
+title: Trabajar con texto
+description: Limpia texto, divídelo en partes y crea mensajes claros con tus valores.
+goals:
+  - Quitar espacios sobrantes y unificar mayúsculas y minúsculas.
+  - Reemplazar y dividir texto.
+  - Crear un mensaje con una f-string.
+---
+
+Las personas escriben lo mismo de formas diferentes. Una escribe `Coffee`, otra escribe `coffee` y una tercera añade un espacio al final. Para Python, son tres cadenas diferentes:
+
+```python
+print("Coffee" == "coffee")
+print("coffee " == "coffee")
+```
+
+```text
+False
+False
+```
+
+Si cuentas o comparas texto así, el resultado es incorrecto. En esta lección aprendes a limpiarlo primero.
+
+## Métodos
+
+Un **método** es una función que pertenece a un valor. Para llamarlo, escribe el valor, un punto y el nombre del método:
+
+```python
+product = "Coffee"
+print(product.upper())
+print(product.lower())
+```
+
+```text
+COFFEE
+coffee
+```
+
+`upper()` devuelve el texto en mayúsculas y `lower()` lo devuelve en minúsculas. Ya conoces un método: `append()`, que pertenece a las listas.
+
+Cada tipo de valor tiene sus propios métodos. Un número no tiene `upper()`, así que `price.upper()` con un número en `price` se detiene con un `AttributeError`.
+
+## Quitar los espacios de los extremos
+
+`strip()` devuelve el texto sin los espacios del principio y del final. Conserva los espacios entre palabras:
+
+```python
+product = "  green tea "
+print(product.strip())
+```
+
+```text
+green tea
+```
+
+## Guardar el resultado
+
+Los métodos de texto no cambian el texto original. Devuelven uno nuevo:
+
+```python
+product = "Coffee"
+product.lower()
+print(product)
+
+product = product.lower()
+print(product)
+```
+
+```text
+Coffee
+coffee
+```
+
+La primera llamada calculó `"coffee"`, pero el programa no lo guardó. Para conservar el resultado, asígnalo a una variable. Esto es diferente de `append()`, que sí cambia la lista.
+
+## Usar varios métodos
+
+Estos métodos devuelven una cadena, así que puedes llamar a otro método sobre el resultado:
+
+```python
+product = "  Green TEA "
+print(product.strip().lower())
+```
+
+```text
+green tea
+```
+
+Python trabaja de izquierda a derecha. Primero `strip()` quita los espacios y después `lower()` cambia las letras.
+
+## Reemplazar parte de un texto
+
+`replace()` recibe dos argumentos: el texto que debe buscar y el texto que debe poner en su lugar. Reemplaza todas las coincidencias:
+
+```python
+code = "2026/12/30"
+print(code.replace("/", "-"))
+
+price = "1,250"
+print(int(price.replace(",", "")))
+```
+
+```text
+2026-12-30
+1250
+```
+
+En el segundo ejemplo, el texto nuevo es `""`, una **cadena vacía**, así que la coma desaparece. Aquí la coma separa los miles, como se escribe en inglés: `1,250` es mil doscientos cincuenta. Quitarla es importante porque `int("1,250")` se detiene con un `ValueError`. Primero limpia el texto y después conviértelo.
+
+## Dividir un texto en una lista
+
+`split()` corta un texto en partes y las devuelve en una lista. Su argumento es el texto que separa las partes:
+
+```python
+line = "coffee,3,20"
+parts = line.split(",")
+print(parts)
+print(parts[0])
+```
+
+```text
+['coffee', '3', '20']
+coffee
+```
+
+Cada parte es una cadena, aunque parezca un número. Conviértela antes de calcular:
+
+```python
+line = "coffee,3,20"
+parts = line.split(",")
+print(int(parts[1]) * int(parts[2]))
+```
+
+```text
+60
+```
+
+## Crear un mensaje con una f-string
+
+Puedes unir texto con `+`, pero debes convertir cada número con `str()` y cuidar cada espacio. Una **f-string** es más fácil de escribir y de leer. Pon una `f` antes de la primera comilla y escribe cada valor entre llaves:
+
+```python
+product = "Coffee"
+price = 3
+print(f"{product} costs {price} per cup.")
+```
+
+```text
+Coffee costs 3 per cup.
+```
+
+Python reemplaza cada par de llaves por el valor que contiene. No necesitas `str()`.
+
+Las llaves también pueden contener un cálculo o una llamada:
+
+```python
+product = "coffee"
+price = 3
+units = 4
+print(f"{product.upper()}: {price * units}")
+```
+
+```text
+COFFEE: 12
+```
+
+Si ves las llaves en la salida, comprueba que escribiste la `f`.
+
+Una f-string es una cadena normal, así que puedes guardarla en una variable o devolverla desde una función.
+
+## Práctica
+
+Escribe una función que limpie texto, después una que cree un mensaje y después divide una línea de datos y calcula con sus partes.
+
+<Exercise id="clean-text-practice" />
+
+<Exercise id="price-label-practice" />
+
+<Exercise id="split-line-practice" />

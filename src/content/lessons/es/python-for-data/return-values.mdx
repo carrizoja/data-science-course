@@ -1,0 +1,174 @@
+---
+title: Funciones que devuelven valores
+description: Obtén el resultado de una función, guárdalo y úsalo en el resto de tu programa.
+goals:
+  - Devolver un valor desde una función y usarlo después.
+  - Explicar la diferencia entre return y print().
+  - Usar sum(), max(), min() y round() con tus datos.
+---
+
+Las funciones de la lección anterior mostraban algo en la pantalla. A menudo necesitas el resultado en sí, para guardarlo, compararlo o usarlo en otro cálculo. Para eso, una función **devuelve** un valor.
+
+## Devolver un resultado
+
+Escribe `return` seguido del valor que quieres devolver. Esta función añade una propina de 2 a un precio:
+
+```python
+def add_tip(price):
+    return price + 2
+
+total = add_tip(10)
+print(total)
+```
+
+```text
+12
+```
+
+Cuando Python ejecuta `add_tip(10)`, ejecuta el cuerpo con `price` igual a `10`. Después, el valor devuelto ocupa el lugar de la llamada, así que `total = add_tip(10)` se convierte en `total = 12`.
+
+Ya conoces funciones que trabajan así. `len(colors)` devuelve un número, y puedes guardarlo en una variable.
+
+## return no es print
+
+`print()` muestra un valor a una persona. `return` devuelve un valor al programa. Pueden parecer iguales cuando ejecutas un ejemplo pequeño, pero hacen trabajos diferentes.
+
+Una función que devuelve un valor no muestra nada por sí sola:
+
+```python
+def double(number):
+    return number * 2
+
+double(5)
+print("The program ends here")
+```
+
+```text
+The program ends here
+```
+
+Python calculó `10`, pero el programa no lo guardó ni lo mostró. Para ver el resultado, muestra la llamada: `print(double(5))`.
+
+Una función que solo muestra el valor tiene el problema contrario. Lo muestra, pero el programa no puede usarlo:
+
+```python
+def show_double(number):
+    print(number * 2)
+
+result = show_double(5)
+print(result)
+```
+
+```text
+10
+None
+```
+
+`None` es la palabra de Python para "ningún valor". La función mostró `10`, pero no devolvió nada, así que `result` contiene `None`. Si ves `None` donde esperabas un valor, comprueba que tu función tiene un `return`.
+
+## Usar el resultado
+
+Un valor devuelto funciona en cualquier lugar donde funciona un valor. Puedes usarlo en un cálculo o en una condición:
+
+```python
+def total_price(price, units):
+    return price * units
+
+coffee = total_price(3, 2)
+tea = total_price(2, 4)
+print(coffee + tea)
+
+if total_price(5, 10) > 40:
+    print("Large order")
+```
+
+```text
+14
+Large order
+```
+
+## return termina la función
+
+Cuando Python llega a `return`, sale de la función. Las líneas de la función que vienen después no se ejecutan. Esto es útil para los casos especiales. Aquí, `share` reparte un total entre varias personas (`people`):
+
+```python
+def share(total, people):
+    if people == 0:
+        return 0
+    return total / people
+
+print(share(30, 3))
+print(share(30, 0))
+```
+
+```text
+10.0
+0
+```
+
+Cuando `people` es `0`, la función devuelve `0` de inmediato, así que Python nunca divide entre cero. No hace falta `else`, porque la última línea solo se ejecuta cuando no se ejecutó el primer `return`.
+
+## Variables dentro de una función
+
+Una variable que creas dentro de una función solo existe mientras la función se ejecuta. En este ejemplo, `tax` es un impuesto:
+
+```python
+def total_with_tax(price):
+    tax = price * 0.5
+    return price + tax
+
+print(total_with_tax(10))
+```
+
+```text
+15.0
+```
+
+Si escribes `print(tax)` al final de este programa, Python se detiene con un `NameError`, porque `tax` no existe fuera de la función. Esto mantiene separadas las funciones: un nombre que usas dentro de una no puede cambiar una variable con el mismo nombre en el resto de tu programa. Para sacar un valor de una función, devuélvelo.
+
+## Funciones que resumen una lista
+
+Python tiene más funciones que devuelven valores. Estas trabajan con una lista de números:
+
+```python
+temperatures = [18, 24, 21]
+print(sum(temperatures))
+print(max(temperatures))
+print(min(temperatures))
+```
+
+```text
+63
+24
+18
+```
+
+`sum()` suma todos los números. En el módulo anterior escribiste un bucle para esto, y ahora conoces una forma más corta. `max()` devuelve el número mayor y `min()` el menor.
+
+`max()` y `min()` necesitan al menos un elemento. Con una lista vacía se detienen con un `ValueError`. El resultado de `sum()` con una lista vacía es `0`.
+
+## Redondear un número
+
+Las computadoras guardan los números decimales con errores pequeños, así que un resultado puede tener más decimales de los que esperas:
+
+```python
+print(0.1 + 0.2)
+print(round(0.1 + 0.2, 1))
+```
+
+```text
+0.30000000000000004
+0.3
+```
+
+`round()` recibe el número y cuántos decimales debe conservar. Redondea al final de un cálculo, no en medio, para que las pequeñas diferencias no se acumulen.
+
+## Práctica
+
+Devuelve un total, después escribe un promedio que funcione con una lista vacía y después encuentra la diferencia entre la temperatura más alta y la más baja.
+
+<Exercise id="total-price-practice" />
+
+<Exercise id="average-function-practice" />
+
+<Exercise id="temperature-range-practice" />

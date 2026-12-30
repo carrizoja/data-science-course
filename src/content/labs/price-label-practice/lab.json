@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Write a price label"
+    "en": "Write a price label",
+    "es": "Escribir una etiqueta de precio"
   },
   "instructions": {
-    "en": "Write a function called price_label with two parameters, product and price. It returns a text such as Tea costs 2 euros. (with the period at the end). Then call it with the variables item and cost, and print the result."
+    "en": "Write a function called price_label with two parameters, product and price. It returns a text such as Tea costs 2 euros. (with the period at the end). Then call it with the variables item and cost, and print the result.",
+    "es": "Escribe una función llamada price_label con dos parámetros, product y price. Devuelve un texto como Tea costs 2 euros. (con el punto al final). Después llámala con las variables item y cost, y muestra el resultado."
   },
   "hints": [
     {
-      "en": "Start the text with an f before the first quote, and write each parameter between curly braces."
+      "en": "Start the text with an f before the first quote, and write each parameter between curly braces.",
+      "es": "Empieza el texto con una f antes de la primera comilla y escribe cada parámetro entre llaves."
     },
     {
-      "en": "Inside the function, write return f\"{product} costs {price} euros.\""
+      "en": "Inside the function, write return f\"{product} costs {price} euros.\"",
+      "es": "Dentro de la función, escribe return f\"{product} costs {price} euros.\""
     },
     {
-      "en": "After the function, write print(price_label(item, cost))."
+      "en": "After the function, write print(price_label(item, cost)).",
+      "es": "Después de la función, escribe print(price_label(item, cost))."
     }
   ],
   "messages": {
     "returns-the-label": {
-      "en": "price_label(product, price) returns the complete text. For example, price_label(\"Milk\", 1.5) returns \"Milk costs 1.5 euros.\" Check the spaces and the period, and use return, not print()."
+      "en": "price_label(product, price) returns the complete text. For example, price_label(\"Milk\", 1.5) returns \"Milk costs 1.5 euros.\" Check the spaces and the period, and use return, not print().",
+      "es": "price_label(product, price) devuelve el texto completo. Por ejemplo, price_label(\"Milk\", 1.5) devuelve \"Milk costs 1.5 euros.\" Revisa los espacios y el punto, y usa return, no print()."
     },
     "prints-the-label": {
-      "en": "Print price_label(item, cost) after the function. Your program prints Tea costs 2 euros. Use the variables instead of writing the text yourself."
+      "en": "Print price_label(item, cost) after the function. Your program prints Tea costs 2 euros. Use the variables instead of writing the text yourself.",
+      "es": "Muestra price_label(item, cost) después de la función. Tu programa muestra Tea costs 2 euros. Usa las variables en lugar de escribir el texto directamente."
     }
   }
 }

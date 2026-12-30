@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Print one column"
+    "en": "Print one column",
+    "es": "Mostrar una columna"
   },
   "instructions": {
-    "en": "The file cities.csv has the columns city, country, and visitors. Read it and print the name of each city, one on each line."
+    "en": "The file cities.csv has the columns city, country, and visitors. Read it and print the name of each city, one on each line.",
+    "es": "El archivo cities.csv tiene las columnas city (ciudad), country (país) y visitors (visitantes). Léelo y muestra el nombre de cada ciudad, uno en cada línea."
   },
   "hints": [
     {
-      "en": "Start with import csv, and open the file with with open(\"cities.csv\") as file:."
+      "en": "Start with import csv, and open the file with with open(\"cities.csv\") as file:.",
+      "es": "Empieza con import csv y abre el archivo con with open(\"cities.csv\") as file:."
     },
     {
-      "en": "Inside the with block, write for row in csv.DictReader(file):."
+      "en": "Inside the with block, write for row in csv.DictReader(file):.",
+      "es": "Dentro del bloque with, escribe for row in csv.DictReader(file):."
     },
     {
-      "en": "Each row is a dictionary. Read the column with row[\"city\"]."
+      "en": "Each row is a dictionary. Read the column with row[\"city\"].",
+      "es": "Cada fila es un diccionario. Lee la columna con row[\"city\"]."
     }
   ],
   "messages": {
     "prints-the-cities": {
-      "en": "Print the value of the column city for each row, one on each line. Your program prints Lima first and Kyoto last."
+      "en": "Print the value of the column city for each row, one on each line. Your program prints Lima first and Kyoto last.",
+      "es": "Muestra el valor de la columna city de cada fila, uno en cada línea. Tu programa muestra Lima primero y Kyoto al final."
     },
     "reads-the-file": {
-      "en": "Take the names from cities.csv instead of writing them yourself. Your code must work with any file that has the same columns."
+      "en": "Take the names from cities.csv instead of writing them yourself. Your code must work with any file that has the same columns.",
+      "es": "Toma los nombres de cities.csv en lugar de escribirlos directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     }
   }
 }

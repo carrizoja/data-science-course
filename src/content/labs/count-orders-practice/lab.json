@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Count the orders"
+    "en": "Count the orders",
+    "es": "Contar los pedidos"
   },
   "instructions": {
-    "en": "The list orders has one item for each drink sold. Use a loop to count how many times each drink appears. Store the result in a dictionary called counts, with the drinks as keys, and print counts."
+    "en": "The list orders has one item for each drink sold. Use a loop to count how many times each drink appears. Store the result in a dictionary called counts, with the drinks as keys, and print counts.",
+    "es": "La lista orders tiene un elemento por cada bebida vendida. Usa un bucle para contar cuántas veces aparece cada bebida. Guarda el resultado en un diccionario llamado counts, con las bebidas como claves, y muestra counts."
   },
   "hints": [
     {
-      "en": "Before the loop, create an empty dictionary with counts = {}."
+      "en": "Before the loop, create an empty dictionary with counts = {}.",
+      "es": "Antes del bucle, crea un diccionario vacío con counts = {}."
     },
     {
-      "en": "Inside the loop, check whether the drink is already a key with if drink in counts:."
+      "en": "Inside the loop, check whether the drink is already a key with if drink in counts:.",
+      "es": "Dentro del bucle, comprueba si la bebida ya es una clave con if drink in counts:."
     },
     {
-      "en": "If it is, add 1 to counts[drink]. If it is not, set counts[drink] to 1."
+      "en": "If it is, add 1 to counts[drink]. If it is not, set counts[drink] to 1.",
+      "es": "Si lo es, suma 1 a counts[drink]. Si no lo es, asigna 1 a counts[drink]."
     }
   ],
   "messages": {
     "counts-the-orders": {
-      "en": "Store the number of times each drink appears in counts. For this list, coffee is 3, tea is 2, and juice is 1."
+      "en": "Store the number of times each drink appears in counts. For this list, coffee is 3, tea is 2, and juice is 1.",
+      "es": "Guarda en counts la cantidad de veces que aparece cada bebida. Para esta lista, coffee es 3, tea es 2 y juice es 1."
     },
     "works-with-other-orders": {
-      "en": "Your code must work with any list of orders. Count with a loop over orders instead of writing the numbers yourself."
+      "en": "Your code must work with any list of orders. Count with a loop over orders instead of writing the numbers yourself.",
+      "es": "Tu código debe funcionar con cualquier lista de pedidos. Cuenta con un bucle sobre orders en lugar de escribir los números directamente."
     },
     "prints-the-counts": {
-      "en": "Print counts once, after the loop. Do not indent print(counts)."
+      "en": "Print counts once, after the loop. Do not indent print(counts).",
+      "es": "Muestra counts una vez, después del bucle. No pongas sangría a print(counts)."
     }
   }
 }

@@ -1,0 +1,170 @@
+---
+title: Diccionarios
+description: Guarda valores con nombres en lugar de posiciones y usa un diccionario para contar.
+goals:
+  - Crear un diccionario y leer sus valores.
+  - Añadir y cambiar valores, y comprobar si existe una clave.
+  - Contar cuántas veces aparece cada valor en una lista.
+---
+
+Una lista guarda valores en orden, y los lees por su posición. Eso funciona bien para una lista de precios. Es menos claro cuando los valores describen una sola cosa:
+
+```python
+product = ["Coffee", 3, 20]
+print(product[1])
+```
+
+```text
+3
+```
+
+¿`3` es el precio o la cantidad de unidades? Tienes que recordar qué significa cada posición. Un **diccionario** resuelve esto dando un nombre a cada valor.
+
+## Crear un diccionario
+
+Escribe los nombres y los valores entre llaves `{` y `}`. Este diccionario guarda el nombre (`name`), el precio (`price`) y las existencias (`stock`) de un producto:
+
+```python
+product = {"name": "Coffee", "price": 3, "stock": 20}
+print(product)
+```
+
+```text
+{'name': 'Coffee', 'price': 3, 'stock': 20}
+```
+
+Cada nombre es una **clave**, y lo que le corresponde es su **valor**. Aquí, `"price"` es una clave y `3` es su valor. Escribe dos puntos `:` entre una clave y su valor, y una coma entre los pares.
+
+Las claves de esta lección son cadenas, así que necesitan comillas. Una clave solo puede aparecer una vez en un diccionario, pero dos claves pueden tener el mismo valor.
+
+## Leer un valor
+
+Escribe la clave entre corchetes, donde escribirías la posición en una lista:
+
+```python
+product = {"name": "Coffee", "price": 3, "stock": 20}
+print(product["name"])
+print(product["price"] * 2)
+```
+
+```text
+Coffee
+6
+```
+
+La clave debe coincidir exactamente, incluidas las mayúsculas. Si escribes `product["Price"]`, Python se detiene con este error:
+
+```text
+KeyError: 'Price'
+```
+
+Un `KeyError` significa que el diccionario no tiene la clave que aparece en el mensaje. Compárala con las claves que escribiste.
+
+## Añadir o cambiar un valor
+
+Asigna un valor a una clave. Si la clave existe, Python reemplaza su valor. Si no existe, Python la añade:
+
+```python
+product = {"name": "Coffee", "price": 3}
+product["price"] = 4
+product["stock"] = 20
+print(product)
+```
+
+```text
+{'name': 'Coffee', 'price': 4, 'stock': 20}
+```
+
+La primera asignación cambió el precio. La segunda añadió una clave nueva. Las dos se escriben igual, así que un error al escribir una clave añade una nueva sin mostrar ningún mensaje de error.
+
+## Comprobar si existe una clave
+
+Usa `in` para preguntar si un diccionario tiene una clave. La respuesta es `True` o `False`:
+
+```python
+prices = {"coffee": 3, "tea": 2}
+print("tea" in prices)
+print("juice" in prices)
+```
+
+```text
+True
+False
+```
+
+Este diccionario es diferente del anterior. No describe un solo producto. Guarda el precio de muchos productos, con el producto como clave. Los dos usos son comunes.
+
+Usa `in` con un `if` para evitar un `KeyError`:
+
+```python
+prices = {"coffee": 3, "tea": 2}
+drink = "juice"
+
+if drink in prices:
+    print(prices[drink])
+else:
+    print("We do not sell", drink)
+```
+
+```text
+We do not sell juice
+```
+
+En `prices[drink]` no hay comillas. Python usa como clave el valor de la variable `drink`. Con comillas, `prices["drink"]` buscaría una clave llamada `drink`.
+
+## Repetir pasos para cada clave
+
+Un bucle `for` sobre un diccionario recorre sus claves. Usa cada clave para leer su valor:
+
+```python
+prices = {"coffee": 3, "tea": 2, "juice": 4}
+for drink in prices:
+    print(drink, "costs", prices[drink])
+```
+
+```text
+coffee costs 3
+tea costs 2
+juice costs 4
+```
+
+Las claves aparecen en el orden en que las añadiste.
+
+## Contar con un diccionario
+
+¿Cuántas veces aparece cada bebida en una lista de pedidos? Podrías usar una variable para cada bebida, pero tendrías que conocer todas las bebidas antes de empezar. Un diccionario puede añadir una clave cuando encuentra una nueva. Aquí, `orders` son los pedidos y `counts` son las cantidades:
+
+```python
+orders = ["tea", "coffee", "tea"]
+counts = {}
+
+for drink in orders:
+    if drink in counts:
+        counts[drink] = counts[drink] + 1
+    else:
+        counts[drink] = 1
+
+print(counts)
+```
+
+```text
+{'tea': 2, 'coffee': 1}
+```
+
+`{}` es un diccionario vacío. Después, el bucle sigue estos pasos:
+
+1. El primer `tea` no está en `counts`, así que Python lo añade con el valor `1`.
+2. `coffee` tampoco está en `counts`, así que Python lo añade con el valor `1`.
+3. El segundo `tea` ya está allí, así que su valor pasa de `1` a `2`.
+
+Este es el acumulador que usaste con los bucles, con un total para cada clave. Lo usarás a menudo, porque muchas preguntas sobre datos empiezan con "¿cuántos hay de cada uno?".
+
+## Práctica
+
+Cambia un diccionario, después escribe una función que busque un precio y después cuenta los elementos de una lista.
+
+<Exercise id="product-dictionary-practice" />
+
+<Exercise id="price-lookup-practice" />
+
+<Exercise id="count-orders-practice" />

@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Clean a product name"
+    "en": "Clean a product name",
+    "es": "Limpiar el nombre de un producto"
   },
   "instructions": {
-    "en": "Write a function called clean with one parameter, text. It returns the text without spaces at the start and at the end, and in small letters. Then use it to print a clean version of product."
+    "en": "Write a function called clean with one parameter, text. It returns the text without spaces at the start and at the end, and in small letters. Then use it to print a clean version of product.",
+    "es": "Escribe una función llamada clean con un parámetro, text. Devuelve el texto sin espacios al principio ni al final, y en minúsculas. Después úsala para mostrar una versión limpia de product."
   },
   "hints": [
     {
-      "en": "strip() removes the spaces from both ends, and lower() changes the letters."
+      "en": "strip() removes the spaces from both ends, and lower() changes the letters.",
+      "es": "strip() quita los espacios de los dos extremos y lower() cambia las letras."
     },
     {
-      "en": "Text methods return a new text. Return the result: return text.strip().lower()."
+      "en": "Text methods return a new text. Return the result: return text.strip().lower().",
+      "es": "Los métodos de texto devuelven un texto nuevo. Devuelve el resultado: return text.strip().lower()."
     },
     {
-      "en": "After the function, write print(clean(product))."
+      "en": "After the function, write print(clean(product)).",
+      "es": "Después de la función, escribe print(clean(product))."
     }
   ],
   "messages": {
     "removes-the-spaces": {
-      "en": "clean(text) returns the text without spaces at the start and at the end. Spaces between words stay. For example, clean(\" green tea \") returns \"green tea\"."
+      "en": "clean(text) returns the text without spaces at the start and at the end. Spaces between words stay. For example, clean(\" green tea \") returns \"green tea\".",
+      "es": "clean(text) devuelve el texto sin espacios al principio ni al final. Los espacios entre palabras se conservan. Por ejemplo, clean(\" green tea \") devuelve \"green tea\"."
     },
     "uses-small-letters": {
-      "en": "clean(text) returns the text in small letters. For example, clean(\"TEA\") returns \"tea\"."
+      "en": "clean(text) returns the text in small letters. For example, clean(\"TEA\") returns \"tea\".",
+      "es": "clean(text) devuelve el texto en minúsculas. Por ejemplo, clean(\"TEA\") devuelve \"tea\"."
     },
     "prints-the-clean-product": {
-      "en": "Print clean(product) after the function. Your program prints iced coffee."
+      "en": "Print clean(product) after the function. Your program prints iced coffee.",
+      "es": "Muestra clean(product) después de la función. Tu programa muestra iced coffee."
     }
   }
 }

@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Return a total"
+    "en": "Return a total",
+    "es": "Devolver un total"
   },
   "instructions": {
-    "en": "Write a function called total_price with two parameters, price and units. It returns price multiplied by units. Then call it with a price of 4 and 3 units, store the result in total, and print total."
+    "en": "Write a function called total_price with two parameters, price and units. It returns price multiplied by units. Then call it with a price of 4 and 3 units, store the result in total, and print total.",
+    "es": "Escribe una función llamada total_price con dos parámetros, price (precio) y units (unidades). Devuelve price multiplicado por units. Después llámala con un precio de 4 y 3 unidades, guarda el resultado en total y muestra total."
   },
   "hints": [
     {
-      "en": "Inside the function, write return price * units. Do not use print() there."
+      "en": "Inside the function, write return price * units. Do not use print() there.",
+      "es": "Dentro de la función, escribe return price * units. No uses print() allí."
     },
     {
-      "en": "After the function, write total = total_price(4, 3) and then print(total)."
+      "en": "After the function, write total = total_price(4, 3) and then print(total).",
+      "es": "Después de la función, escribe total = total_price(4, 3) y después print(total)."
     }
   ],
   "messages": {
     "returns-the-total": {
-      "en": "total_price(price, units) returns price * units. For example, total_price(5, 2) returns 10. Use return inside the function, not print()."
+      "en": "total_price(price, units) returns price * units. For example, total_price(5, 2) returns 10. Use return inside the function, not print().",
+      "es": "total_price(price, units) devuelve price * units. Por ejemplo, total_price(5, 2) devuelve 10. Usa return dentro de la función, no print()."
     },
     "stores-the-total": {
-      "en": "Store the result of total_price(4, 3) in total. Its value is 12."
+      "en": "Store the result of total_price(4, 3) in total. Its value is 12.",
+      "es": "Guarda el resultado de total_price(4, 3) en total. Su valor es 12."
     },
     "prints-the-total": {
-      "en": "Print total once, after the function. Your program prints 12."
+      "en": "Print total once, after the function. Your program prints 12.",
+      "es": "Muestra total una vez, después de la función. Tu programa muestra 12."
     }
   }
 }

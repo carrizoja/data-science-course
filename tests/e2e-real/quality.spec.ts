@@ -1,15 +1,17 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { waitUntilInteractive } from "../e2e/ready";
 
-const lessons = ["first-program", "variables-and-types", "making-decisions", "lists", "loops"];
+const modules = ["python-basics", "python-for-data"].map((id) => {
+  const { lessons } = JSON.parse(readFileSync(`src/content/modules/${id}.json`, "utf8")) as { lessons: { id: string }[] };
+  return { id, parts: [...lessons.map((lesson) => lesson.id), "lab", "quiz"] };
+});
 
 const pages = (["", "/es"] as const).flatMap((prefix) => [
   `${prefix}/`,
   `${prefix}/course/`,
-  ...lessons.map((lesson) => `${prefix}/learn/python-basics/${lesson}/`),
-  `${prefix}/learn/python-basics/lab/`,
-  `${prefix}/learn/python-basics/quiz/`,
+  ...modules.flatMap(({ id, parts }) => parts.map((part) => `${prefix}/learn/${id}/${part}/`)),
 ]);
 pages.push("/nothing/here/", "/es/nothing/here/");
 

@@ -4,530 +4,614 @@
       "id": "q1",
       "lesson": "functions",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "def greet():\n    print(\"Hello\")\n\nprint(\"Start\")",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "Hello and then Start"
+            "en": "Hello and then Start",
+            "es": "Hello y después Start"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "Start"
+            "en": "Start",
+            "es": "Start"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "Start and then Hello"
+            "en": "Start and then Hello",
+            "es": "Start y después Hello"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Nothing"
+            "en": "Nothing",
+            "es": "Nada"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The program defines greet but never calls it, so its body does not run. To run it, write greet()."
+        "en": "The program defines greet but never calls it, so its body does not run. To run it, write greet().",
+        "es": "El programa define greet pero nunca la llama, así que su cuerpo no se ejecuta. Para ejecutarla, escribe greet()."
       }
     },
     {
       "id": "q2",
       "lesson": "functions",
       "prompt": {
-        "en": "What happens when you run this program?"
+        "en": "What happens when you run this program?",
+        "es": "¿Qué ocurre cuando ejecutas este programa?"
       },
       "code": "def show_price(product, price):\n    print(product, \"costs\", price)\n\nshow_price(\"Tea\")",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "Python stops with an error, because price has no value"
+            "en": "Python stops with an error, because price has no value",
+            "es": "Python se detiene con un error, porque price no tiene valor"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "It prints Tea costs"
+            "en": "It prints Tea costs",
+            "es": "Muestra Tea costs"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "It prints Tea costs 0"
+            "en": "It prints Tea costs 0",
+            "es": "Muestra Tea costs 0"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "It prints nothing, and there is no error"
+            "en": "It prints nothing, and there is no error",
+            "es": "No muestra nada y no hay ningún error"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The function has two parameters, but the call gives only one argument. Python stops with a TypeError that names the missing one: price."
+        "en": "The function has two parameters, but the call gives only one argument. Python stops with a TypeError that names the missing one: price.",
+        "es": "La función tiene dos parámetros, pero la llamada solo da un argumento. Python se detiene con un TypeError que indica cuál falta: price."
       }
     },
     {
       "id": "q3",
       "lesson": "return-values",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "def add(first, second):\n    print(first + second)\n\nresult = add(2, 3)\nprint(result)",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "5 and then 5"
+            "en": "5 and then 5",
+            "es": "5 y después 5"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "5"
+            "en": "5",
+            "es": "5"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "5 and then None"
+            "en": "5 and then None",
+            "es": "5 y después None"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "None"
+            "en": "None",
+            "es": "None"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The function prints 5 but returns nothing. The variable result holds None, so the last line prints None. To give the value back, use return."
+        "en": "The function prints 5 but returns nothing. The variable result holds None, so the last line prints None. To give the value back, use return.",
+        "es": "La función muestra 5 pero no devuelve nada. La variable result contiene None, así que la última línea muestra None. Para devolver el valor, usa return."
       }
     },
     {
       "id": "q4",
       "lesson": "return-values",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "def size(units):\n    if units > 10:\n        return \"large\"\n    return \"small\"\n\nprint(size(10))",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "large"
+            "en": "large",
+            "es": "large"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "large and then small"
+            "en": "large and then small",
+            "es": "large y después small"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "None"
+            "en": "None",
+            "es": "None"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "small"
+            "en": "small",
+            "es": "small"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "10 is not greater than 10, so Python does not run the first return. It continues to the next line and returns \"small\"."
+        "en": "10 is not greater than 10, so Python does not run the first return. It continues to the next line and returns \"small\".",
+        "es": "10 no es mayor que 10, así que Python no ejecuta el primer return. Continúa en la línea siguiente y devuelve \"small\"."
       }
     },
     {
       "id": "q5",
       "lesson": "dictionaries",
       "prompt": {
-        "en": "Which code reads the price from this dictionary?"
+        "en": "Which code reads the price from this dictionary?",
+        "es": "¿Qué código lee el precio de este diccionario?"
       },
       "code": "product = {\"name\": \"Tea\", \"price\": 2}",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "product[1]"
+            "en": "product[1]",
+            "es": "product[1]"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "product[price]"
+            "en": "product[price]",
+            "es": "product[price]"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "product[\"price\"]"
+            "en": "product[\"price\"]",
+            "es": "product[\"price\"]"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "product(\"price\")"
+            "en": "product(\"price\")",
+            "es": "product(\"price\")"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Write the key between square brackets. The key is a string, so it needs quotes. A dictionary does not use positions such as 1."
+        "en": "Write the key between square brackets. The key is a string, so it needs quotes. A dictionary does not use positions such as 1.",
+        "es": "Escribe la clave entre corchetes. La clave es una cadena, así que necesita comillas. Un diccionario no usa posiciones como 1."
       }
     },
     {
       "id": "q6",
       "lesson": "dictionaries",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "counts = {}\nfor drink in [\"tea\", \"milk\", \"tea\"]:\n    if drink in counts:\n        counts[drink] = counts[drink] + 1\n    else:\n        counts[drink] = 1\nprint(counts)",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "{'tea': 2, 'milk': 1}"
+            "en": "{'tea': 2, 'milk': 1}",
+            "es": "{'tea': 2, 'milk': 1}"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "{'tea': 1, 'milk': 1}"
+            "en": "{'tea': 1, 'milk': 1}",
+            "es": "{'tea': 1, 'milk': 1}"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "{'tea': 3}"
+            "en": "{'tea': 3}",
+            "es": "{'tea': 3}"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "3"
+            "en": "3",
+            "es": "3"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The first time a drink appears, its count starts at 1. When it appears again, the loop adds 1. There are two teas and one milk."
+        "en": "The first time a drink appears, its count starts at 1. When it appears again, the loop adds 1. There are two teas and one milk.",
+        "es": "La primera vez que aparece una bebida, su cantidad empieza en 1. Cuando aparece otra vez, el bucle suma 1. Hay dos tea y un milk."
       }
     },
     {
       "id": "q7",
       "lesson": "dictionaries",
       "prompt": {
-        "en": "What does the second line do?"
+        "en": "What does the second line do?",
+        "es": "¿Qué hace la segunda línea?"
       },
       "code": "stock = {\"tea\": 8}\nstock[\"milk\"] = 5",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "It stops with a KeyError"
+            "en": "It stops with a KeyError",
+            "es": "Se detiene con un KeyError"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "It adds the key milk with the value 5"
+            "en": "It adds the key milk with the value 5",
+            "es": "Añade la clave milk con el valor 5"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "It changes the value of tea to 5"
+            "en": "It changes the value of tea to 5",
+            "es": "Cambia el valor de tea a 5"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "It does nothing, because milk is not in stock"
+            "en": "It does nothing, because milk is not in stock",
+            "es": "No hace nada, porque milk no está en stock"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Assigning a value to a new key adds it. A KeyError appears only when you read a key that does not exist."
+        "en": "Assigning a value to a new key adds it. A KeyError appears only when you read a key that does not exist.",
+        "es": "Asignar un valor a una clave nueva la añade. Un KeyError solo aparece cuando lees una clave que no existe."
       }
     },
     {
       "id": "q8",
       "lesson": "working-with-text",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "name = \" Tea \"\nname.strip()\nprint(name == \"Tea\")",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "True"
+            "en": "True",
+            "es": "True"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "Tea"
+            "en": "Tea",
+            "es": "Tea"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "None"
+            "en": "None",
+            "es": "None"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "False"
+            "en": "False",
+            "es": "False"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "strip() returns a new text and does not change the original. The program does not store the result, so name still has its spaces. Write name = name.strip() to keep it."
+        "en": "strip() returns a new text and does not change the original. The program does not store the result, so name still has its spaces. Write name = name.strip() to keep it.",
+        "es": "strip() devuelve un texto nuevo y no cambia el original. El programa no guarda el resultado, así que name todavía tiene sus espacios. Escribe name = name.strip() para conservarlo."
       }
     },
     {
       "id": "q9",
       "lesson": "working-with-text",
       "prompt": {
-        "en": "Which line prints Tea costs 2?"
+        "en": "Which line prints Tea costs 2?",
+        "es": "¿Qué línea muestra Tea costs 2?"
       },
       "code": "product = \"Tea\"\nprice = 2",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "print(\"{product} costs {price}\")"
+            "en": "print(\"{product} costs {price}\")",
+            "es": "print(\"{product} costs {price}\")"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "print(f\"{product} costs {price}\")"
+            "en": "print(f\"{product} costs {price}\")",
+            "es": "print(f\"{product} costs {price}\")"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "print(\"product costs price\")"
+            "en": "print(\"product costs price\")",
+            "es": "print(\"product costs price\")"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "print(product + \" costs \" + price)"
+            "en": "print(product + \" costs \" + price)",
+            "es": "print(product + \" costs \" + price)"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The f before the quotes tells Python to replace the braces with the values. Without it, Python prints the braces. Joining with + fails because price is a number."
+        "en": "The f before the quotes tells Python to replace the braces with the values. Without it, Python prints the braces. Joining with + fails because price is a number.",
+        "es": "La f antes de las comillas le indica a Python que reemplace las llaves por los valores. Sin ella, Python muestra las llaves. Unir con + falla porque price es un número."
       }
     },
     {
       "id": "q10",
       "lesson": "tables",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "products = [\n    {\"product\": \"coffee\", \"price\": 3},\n    {\"product\": \"tea\", \"price\": 2},\n]\nprint(products[1][\"price\"])",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "2"
+            "en": "2",
+            "es": "2"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "3"
+            "en": "3",
+            "es": "3"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "tea"
+            "en": "tea",
+            "es": "tea"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "{'product': 'tea', 'price': 2}"
+            "en": "{'product': 'tea', 'price': 2}",
+            "es": "{'product': 'tea', 'price': 2}"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Positions start at 0, so products[1] is the second row. Then [\"price\"] reads the price from that row."
+        "en": "Positions start at 0, so products[1] is the second row. Then [\"price\"] reads the price from that row.",
+        "es": "Las posiciones empiezan en 0, así que products[1] es la segunda fila. Después, [\"price\"] lee el precio de esa fila."
       }
     },
     {
       "id": "q11",
       "lesson": "tables",
       "prompt": {
-        "en": "You want only the food that costs less than 5. Which condition do you use?"
+        "en": "You want only the food that costs less than 5. Which condition do you use?",
+        "es": "Quieres solo la comida (food) que cuesta menos de 5. ¿Qué condición usas?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "row[\"category\"] == \"food\" or row[\"price\"] < 5"
+            "en": "row[\"category\"] == \"food\" or row[\"price\"] < 5",
+            "es": "row[\"category\"] == \"food\" or row[\"price\"] < 5"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "row[\"category\"] == \"food\" and not row[\"price\"] < 5"
+            "en": "row[\"category\"] == \"food\" and not row[\"price\"] < 5",
+            "es": "row[\"category\"] == \"food\" and not row[\"price\"] < 5"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "row[\"category\"] == \"food\" and row[\"price\"] < 5"
+            "en": "row[\"category\"] == \"food\" and row[\"price\"] < 5",
+            "es": "row[\"category\"] == \"food\" and row[\"price\"] < 5"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "\"food\" and row[\"price\"] < 5"
+            "en": "\"food\" and row[\"price\"] < 5",
+            "es": "\"food\" and row[\"price\"] < 5"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Both conditions must be true, so you need and. With or, the result would also include expensive food and cheap products that are not food."
+        "en": "Both conditions must be true, so you need and. With or, the result would also include expensive food and cheap products that are not food.",
+        "es": "Las dos condiciones deben ser verdaderas, así que necesitas and. Con or, el resultado también incluiría comida cara y productos baratos que no son comida."
       }
     },
     {
       "id": "q12",
       "lesson": "tables",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "sales = [\n    {\"category\": \"drink\", \"units\": 2},\n    {\"category\": \"food\", \"units\": 4},\n    {\"category\": \"drink\", \"units\": 5},\n]\ntotals = {}\nfor row in sales:\n    category = row[\"category\"]\n    if category in totals:\n        totals[category] = totals[category] + row[\"units\"]\n    else:\n        totals[category] = row[\"units\"]\nprint(totals)",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "{'drink': 2, 'food': 1}"
+            "en": "{'drink': 2, 'food': 1}",
+            "es": "{'drink': 2, 'food': 1}"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "{'drink': 5, 'food': 4}"
+            "en": "{'drink': 5, 'food': 4}",
+            "es": "{'drink': 5, 'food': 4}"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "11"
+            "en": "11",
+            "es": "11"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "{'drink': 7, 'food': 4}"
+            "en": "{'drink': 7, 'food': 4}",
+            "es": "{'drink': 7, 'food': 4}"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The loop keeps one total for each category. The two drink rows add up to 2 + 5 = 7, and the food row has 4."
+        "en": "The loop keeps one total for each category. The two drink rows add up to 2 + 5 = 7, and the food row has 4.",
+        "es": "El bucle guarda un total para cada categoría. Las dos filas de drink suman 2 + 5 = 7, y la fila de food tiene 4."
       }
     },
     {
       "id": "q13",
       "lesson": "csv-files",
       "prompt": {
-        "en": "The file stock.csv has the column units and one row, with the value 5. What does this program print?"
+        "en": "The file stock.csv has the column units and one row, with the value 5. What does this program print?",
+        "es": "El archivo stock.csv tiene la columna units y una fila, con el valor 5. ¿Qué muestra este programa?"
       },
       "code": "import csv\n\nwith open(\"stock.csv\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"units\"] + row[\"units\"])",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "10"
+            "en": "10",
+            "es": "10"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "55"
+            "en": "55",
+            "es": "55"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "5"
+            "en": "5",
+            "es": "5"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Nothing, because Python stops with an error"
+            "en": "Nothing, because Python stops with an error",
+            "es": "Nada, porque Python se detiene con un error"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Every value from a file is text, so + joins the two texts. Convert the value with int() to calculate with it."
+        "en": "Every value from a file is text, so + joins the two texts. Convert the value with int() to calculate with it.",
+        "es": "Cada valor de un archivo es texto, así que + une los dos textos. Convierte el valor con int() para calcular con él."
       }
     },
     {
       "id": "q14",
       "lesson": "csv-files",
       "prompt": {
-        "en": "A file has the temperature of seven days, but the value for one day is empty. How do you calculate the average?"
+        "en": "A file has the temperature of seven days, but the value for one day is empty. How do you calculate the average?",
+        "es": "Un archivo tiene la temperatura de siete días, pero el valor de un día está vacío. ¿Cómo calculas el promedio?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "Skip the empty value, and divide by 6"
+            "en": "Skip the empty value, and divide by 6",
+            "es": "Omites el valor vacío y divides entre 6"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "Use 0 for the empty value, and divide by 7"
+            "en": "Use 0 for the empty value, and divide by 7",
+            "es": "Usas 0 para el valor vacío y divides entre 7"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "Skip the empty value, and divide by 7"
+            "en": "Skip the empty value, and divide by 7",
+            "es": "Omites el valor vacío y divides entre 7"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Convert the empty value with int(), and divide by 7"
+            "en": "Convert the empty value with int(), and divide by 7",
+            "es": "Conviertes el valor vacío con int() y divides entre 7"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "An empty value means that you do not know the temperature. Leave it out of both the total and the count. A 0 would be a wrong temperature, and int(\"\") stops with a ValueError."
+        "en": "An empty value means that you do not know the temperature. Leave it out of both the total and the count. A 0 would be a wrong temperature, and int(\"\") stops with a ValueError.",
+        "es": "Un valor vacío significa que no conoces la temperatura. No lo incluyas ni en el total ni en la cantidad. Un 0 sería una temperatura incorrecta, e int(\"\") se detiene con un ValueError."
       }
     }
   ]

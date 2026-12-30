@@ -207,6 +207,20 @@ describe("problems that appear while a page is open", () => {
   });
 });
 
+test("progress for items that no longer exist loads and is kept when something else changes", () => {
+  const saved: Progress = {
+    version: 1,
+    lessons: { "basics/one": when, "removed-module/gone": when },
+    labs: { "removed-lab": { attempted: true, passedAt: when, code: "x = 1" } },
+    quizzes: { "removed-module": { bestScore: 90, passedAt: when } },
+  };
+  browser.entries.set(storageKey, JSON.stringify(saved));
+  const store = open();
+  expect(store.read()).toMatchObject({ progress: saved, persistent: true, damaged: false, otherVersion: false });
+  store.update(completeLesson("basics/two"));
+  expect(open().read().progress).toEqual(completeLesson("basics/two")(saved));
+});
+
 describe("progress saved by another version of the course", () => {
   const newer = JSON.stringify({ version: 2, anything: true });
 

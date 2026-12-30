@@ -1,6 +1,6 @@
 # Handoff: Data Science Course
 
-You are a coding agent taking over this project. The platform and Module 1 are complete, and the rest of the course content comes next. This file tells you what to build, where the details are, and which rules to follow.
+You are a coding agent taking over this project. The platform, Module 1, and Module 2 are complete, and the rest of the course content comes next. This file tells you what to build, where the details are, and which rules to follow.
 
 ## Goal
 
@@ -11,8 +11,8 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 ## Current state
 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
-- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build Module 1. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
-- Module 2 (Python for Data) is written in English: six lessons with 18 practice exercises, a graded lab, and a 14-question quiz. Spanish pages show it in English with a notice until group 4 is done.
+- Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build the whole course. When you add a module, add its ID to the `modules` list in `modules.spec.ts` and `quality.spec.ts` in `tests/e2e-real/`. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
+- Module 2 (Python for Data) is written in English and Spanish: six lessons with 18 practice exercises, a graded lab, and a 14-question quiz.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
@@ -24,7 +24,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 
 ## What is left
 
-Implement `add-module-2-python-for-data`, in three pull requests: platform (groups 1 and 2), English module (group 3), and Spanish and integration (groups 4 and 5). Try Module 1 with a beginner before writing group 3 if possible. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+All tasks of `add-module-2-python-for-data` are done. The platform and English pull requests are merged. Merge the third one (`feat/module-2-spanish`: Spanish and integration checks), then archive the change and propose Module 3. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
@@ -120,6 +120,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** Groups 4 and 5 done, so all tasks of `add-module-2-python-for-data` are finished. Module 2 is in Spanish; a script copied the code blocks from the English lessons, so they are identical. Lessons and labs explain English column names in Spanish. The real-content browser tests now complete both modules in each language, check every Module 2 page, and load progress saved before Module 2 that includes removed items. Type check, 244 unit tests, build, and all three browser suites (148, 80, and 6 tests) pass. Next: the owner opens and merges the pull request, then archive the change. A fluent speaker still has to review the Spanish.
 
 - **2026-12-30, Claude Code:** Tasks 3.7 to 3.9 done, so the English module is complete and `npm run build` works again. A review of lessons 3 to 6 found two exercises that accepted a fixed printed answer, `product-dictionary-practice` and `price-label-practice`; both are fixed. The graded lab also asks for the number of skipped rows, because treating an empty value as 0 gives the same income. Type check, 243 unit tests, and all three browser suites (148, 46, and 6 tests) pass. Next: the owner opens the pull request for group 3, then task 4.1.
 

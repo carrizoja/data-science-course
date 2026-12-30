@@ -2,7 +2,7 @@
 
 A bilingual (English and Spanish) data science course for people who have never programmed. Students write and run Python in the browser, with nothing to install. The name is a working title.
 
-**Status:** early development. Module 1 (Python Basics) is available in English and Spanish.
+**Status:** early development. Module 1 (Python Basics) and Module 2 (Python for Data) are available in English and Spanish.
 
 ## Setup
 

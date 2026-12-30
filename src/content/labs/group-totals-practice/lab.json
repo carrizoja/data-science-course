@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Add up units by category"
+    "en": "Add up units by category",
+    "es": "Sumar unidades por categoría"
   },
   "instructions": {
-    "en": "Use a loop to add up the units sold in each category of the table sales. Store the result in a dictionary called totals, with the categories as keys, and print totals."
+    "en": "Use a loop to add up the units sold in each category of the table sales. Store the result in a dictionary called totals, with the categories as keys, and print totals.",
+    "es": "Usa un bucle para sumar las unidades (units) vendidas en cada categoría (category) de la tabla sales. Guarda el resultado en un diccionario llamado totals, con las categorías como claves, y muestra totals."
   },
   "hints": [
     {
-      "en": "Before the loop, create an empty dictionary with totals = {}."
+      "en": "Before the loop, create an empty dictionary with totals = {}.",
+      "es": "Antes del bucle, crea un diccionario vacío con totals = {}."
     },
     {
-      "en": "Inside the loop, store row[\"category\"] in a variable, and check whether it is already a key of totals."
+      "en": "Inside the loop, store row[\"category\"] in a variable, and check whether it is already a key of totals.",
+      "es": "Dentro del bucle, guarda row[\"category\"] en una variable y comprueba si ya es una clave de totals."
     },
     {
-      "en": "If it is, add row[\"units\"] to its total. If it is not, its total starts at row[\"units\"]."
+      "en": "If it is, add row[\"units\"] to its total. If it is not, its total starts at row[\"units\"].",
+      "es": "Si lo es, suma row[\"units\"] a su total. Si no lo es, su total empieza en row[\"units\"]."
     }
   ],
   "messages": {
     "adds-up-each-category": {
-      "en": "Store the units of each category in totals. For this table, drink is 16, food is 13, and gift is 2."
+      "en": "Store the units of each category in totals. For this table, drink is 16, food is 13, and gift is 2.",
+      "es": "Guarda en totals las unidades de cada categoría. Para esta tabla, drink es 16, food es 13 y gift es 2."
     },
     "works-with-another-table": {
-      "en": "Your code must work with any table that has these columns, including new categories. Use a loop over sales instead of writing the numbers yourself."
+      "en": "Your code must work with any table that has these columns, including new categories. Use a loop over sales instead of writing the numbers yourself.",
+      "es": "Tu código debe funcionar con cualquier tabla que tenga estas columnas, incluso con categorías nuevas. Usa un bucle sobre sales en lugar de escribir los números directamente."
     },
     "prints-the-totals": {
-      "en": "Print totals once, after the loop. Do not indent print(totals)."
+      "en": "Print totals once, after the loop. Do not indent print(totals).",
+      "es": "Muestra totals una vez, después del bucle. No pongas sangría a print(totals)."
     }
   }
 }
