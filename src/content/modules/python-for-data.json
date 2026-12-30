@@ -15,6 +15,14 @@
     {
       "id": "return-values",
       "minutes": 40
+    },
+    {
+      "id": "dictionaries",
+      "minutes": 40
+    },
+    {
+      "id": "working-with-text",
+      "minutes": 40
     }
   ],
   "gradedLab": {

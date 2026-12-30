@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Clean a product name"
+  },
+  "instructions": {
+    "en": "Write a function called clean with one parameter, text. It returns the text without spaces at the start and at the end, and in small letters. Then use it to print a clean version of product."
+  },
+  "hints": [
+    {
+      "en": "strip() removes the spaces from both ends, and lower() changes the letters."
+    },
+    {
+      "en": "Text methods return a new text. Return the result: return text.strip().lower()."
+    },
+    {
+      "en": "After the function, write print(clean(product))."
+    }
+  ],
+  "messages": {
+    "removes-the-spaces": {
+      "en": "clean(text) returns the text without spaces at the start and at the end. Spaces between words stay. For example, clean(\" green tea \") returns \"green tea\"."
+    },
+    "uses-small-letters": {
+      "en": "clean(text) returns the text in small letters. For example, clean(\"TEA\") returns \"tea\"."
+    },
+    "prints-the-clean-product": {
+      "en": "Print clean(product) after the function. Your program prints iced coffee."
+    }
+  }
+}

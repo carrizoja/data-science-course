@@ -1,0 +1,28 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Read a line of data"
+  },
+  "instructions": {
+    "en": "The variable line holds a product, its price, and the units sold, separated by commas. Split it, multiply the price by the units, and print the product and the result in this format: coffee: 60"
+  },
+  "hints": [
+    {
+      "en": "line.split(\",\") returns a list. Store it in a variable, such as parts."
+    },
+    {
+      "en": "The parts are text. Convert the price and the units with int() before you multiply them."
+    },
+    {
+      "en": "Print the result with an f-string that has a colon and a space between the two values."
+    }
+  ],
+  "messages": {
+    "prints-the-income": {
+      "en": "Print the product, a colon, a space, and the price multiplied by the units. For this line your program prints coffee: 60."
+    },
+    "works-with-another-line": {
+      "en": "Your code must work with any line in the same format. Take the product, the price, and the units from line instead of writing them yourself."
+    }
+  }
+}

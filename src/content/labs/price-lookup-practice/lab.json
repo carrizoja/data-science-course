@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Look up a price"
+  },
+  "instructions": {
+    "en": "Write a function called find_price with two parameters: prices, which is a dictionary, and product. It returns the price of the product. When the product is not in the dictionary, it returns 0. Then print the price of tea and the price of juice."
+  },
+  "hints": [
+    {
+      "en": "Inside the function, use if product in prices: to check whether the key exists."
+    },
+    {
+      "en": "Return prices[product], without quotes around product. Quotes would look for a key called product."
+    },
+    {
+      "en": "After the function, write print(find_price(prices, \"tea\")) and then the same for \"juice\"."
+    }
+  ],
+  "messages": {
+    "returns-the-price": {
+      "en": "find_price(prices, product) returns the price of any product in the dictionary it receives. For example, find_price({\"milk\": 5}, \"milk\") returns 5. Use return, not print()."
+    },
+    "handles-a-missing-product": {
+      "en": "When the product is not a key of the dictionary, find_price(prices, product) returns 0. Check with in before you read the value."
+    },
+    "prints-both-prices": {
+      "en": "Print the price of \"tea\" and then the price of \"juice\" by calling find_price. Your program prints 2 and then 0."
+    }
+  }
+}
