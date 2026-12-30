@@ -1,0 +1,534 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "lesson": "functions",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "def greet():\n    print(\"Hello\")\n\nprint(\"Start\")",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "Hello and then Start"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "Start"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Start and then Hello"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The program defines greet but never calls it, so its body does not run. To run it, write greet()."
+      }
+    },
+    {
+      "id": "q2",
+      "lesson": "functions",
+      "prompt": {
+        "en": "What happens when you run this program?"
+      },
+      "code": "def show_price(product, price):\n    print(product, \"costs\", price)\n\nshow_price(\"Tea\")",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Python stops with an error, because price has no value"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It prints Tea costs"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It prints Tea costs 0"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It prints nothing, and there is no error"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The function has two parameters, but the call gives only one argument. Python stops with a TypeError that names the missing one: price."
+      }
+    },
+    {
+      "id": "q3",
+      "lesson": "return-values",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "def add(first, second):\n    print(first + second)\n\nresult = add(2, 3)\nprint(result)",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "5 and then 5"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "5"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "5 and then None"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "None"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The function prints 5 but returns nothing. The variable result holds None, so the last line prints None. To give the value back, use return."
+      }
+    },
+    {
+      "id": "q4",
+      "lesson": "return-values",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "def size(units):\n    if units > 10:\n        return \"large\"\n    return \"small\"\n\nprint(size(10))",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "large"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "large and then small"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "None"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "small"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "10 is not greater than 10, so Python does not run the first return. It continues to the next line and returns \"small\"."
+      }
+    },
+    {
+      "id": "q5",
+      "lesson": "dictionaries",
+      "prompt": {
+        "en": "Which code reads the price from this dictionary?"
+      },
+      "code": "product = {\"name\": \"Tea\", \"price\": 2}",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "product[1]"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "product[price]"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "product[\"price\"]"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "product(\"price\")"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Write the key between square brackets. The key is a string, so it needs quotes. A dictionary does not use positions such as 1."
+      }
+    },
+    {
+      "id": "q6",
+      "lesson": "dictionaries",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "counts = {}\nfor drink in [\"tea\", \"milk\", \"tea\"]:\n    if drink in counts:\n        counts[drink] = counts[drink] + 1\n    else:\n        counts[drink] = 1\nprint(counts)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "{'tea': 2, 'milk': 1}"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "{'tea': 1, 'milk': 1}"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "{'tea': 3}"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "3"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The first time a drink appears, its count starts at 1. When it appears again, the loop adds 1. There are two teas and one milk."
+      }
+    },
+    {
+      "id": "q7",
+      "lesson": "dictionaries",
+      "prompt": {
+        "en": "What does the second line do?"
+      },
+      "code": "stock = {\"tea\": 8}\nstock[\"milk\"] = 5",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "It stops with a KeyError"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "It adds the key milk with the value 5"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It changes the value of tea to 5"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It does nothing, because milk is not in stock"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Assigning a value to a new key adds it. A KeyError appears only when you read a key that does not exist."
+      }
+    },
+    {
+      "id": "q8",
+      "lesson": "working-with-text",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "name = \" Tea \"\nname.strip()\nprint(name == \"Tea\")",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "True"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Tea"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "None"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "False"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "strip() returns a new text and does not change the original. The program does not store the result, so name still has its spaces. Write name = name.strip() to keep it."
+      }
+    },
+    {
+      "id": "q9",
+      "lesson": "working-with-text",
+      "prompt": {
+        "en": "Which line prints Tea costs 2?"
+      },
+      "code": "product = \"Tea\"\nprice = 2",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "print(\"{product} costs {price}\")"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "print(f\"{product} costs {price}\")"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "print(\"product costs price\")"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "print(product + \" costs \" + price)"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The f before the quotes tells Python to replace the braces with the values. Without it, Python prints the braces. Joining with + fails because price is a number."
+      }
+    },
+    {
+      "id": "q10",
+      "lesson": "tables",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "products = [\n    {\"product\": \"coffee\", \"price\": 3},\n    {\"product\": \"tea\", \"price\": 2},\n]\nprint(products[1][\"price\"])",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "2"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "3"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "tea"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "{'product': 'tea', 'price': 2}"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Positions start at 0, so products[1] is the second row. Then [\"price\"] reads the price from that row."
+      }
+    },
+    {
+      "id": "q11",
+      "lesson": "tables",
+      "prompt": {
+        "en": "You want only the food that costs less than 5. Which condition do you use?"
+      },
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "row[\"category\"] == \"food\" or row[\"price\"] < 5"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "row[\"category\"] == \"food\" and not row[\"price\"] < 5"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "row[\"category\"] == \"food\" and row[\"price\"] < 5"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "\"food\" and row[\"price\"] < 5"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Both conditions must be true, so you need and. With or, the result would also include expensive food and cheap products that are not food."
+      }
+    },
+    {
+      "id": "q12",
+      "lesson": "tables",
+      "prompt": {
+        "en": "What does this program print?"
+      },
+      "code": "sales = [\n    {\"category\": \"drink\", \"units\": 2},\n    {\"category\": \"food\", \"units\": 4},\n    {\"category\": \"drink\", \"units\": 5},\n]\ntotals = {}\nfor row in sales:\n    category = row[\"category\"]\n    if category in totals:\n        totals[category] = totals[category] + row[\"units\"]\n    else:\n        totals[category] = row[\"units\"]\nprint(totals)",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "{'drink': 2, 'food': 1}"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "{'drink': 5, 'food': 4}"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "11"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "{'drink': 7, 'food': 4}"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The loop keeps one total for each category. The two drink rows add up to 2 + 5 = 7, and the food row has 4."
+      }
+    },
+    {
+      "id": "q13",
+      "lesson": "csv-files",
+      "prompt": {
+        "en": "The file stock.csv has the column units and one row, with the value 5. What does this program print?"
+      },
+      "code": "import csv\n\nwith open(\"stock.csv\") as file:\n    for row in csv.DictReader(file):\n        print(row[\"units\"] + row[\"units\"])",
+      "options": [
+        {
+          "id": "b",
+          "text": {
+            "en": "10"
+          }
+        },
+        {
+          "id": "a",
+          "text": {
+            "en": "55"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "5"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing, because Python stops with an error"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Every value from a file is text, so + joins the two texts. Convert the value with int() to calculate with it."
+      }
+    },
+    {
+      "id": "q14",
+      "lesson": "csv-files",
+      "prompt": {
+        "en": "A file has the temperature of seven days, but the value for one day is empty. How do you calculate the average?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Skip the empty value, and divide by 6"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Use 0 for the empty value, and divide by 7"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Skip the empty value, and divide by 7"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Convert the empty value with int(), and divide by 7"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "An empty value means that you do not know the temperature. Leave it out of both the total and the count. A 0 would be a wrong temperature, and int(\"\") stops with a ValueError."
+      }
+    }
+  ]
+}

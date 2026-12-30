@@ -12,6 +12,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
 - Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build Module 1. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
+- Module 2 (Python for Data) is written in English: six lessons with 18 practice exercises, a graded lab, and a 14-question quiz. Spanish pages show it in English with a notice until group 4 is done.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
@@ -119,6 +120,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** Tasks 3.7 to 3.9 done, so the English module is complete and `npm run build` works again. A review of lessons 3 to 6 found two exercises that accepted a fixed printed answer, `product-dictionary-practice` and `price-label-practice`; both are fixed. The graded lab also asks for the number of skipped rows, because treating an empty value as 0 gives the same income. Type check, 243 unit tests, and all three browser suites (148, 46, and 6 tests) pass. Next: the owner opens the pull request for group 3, then task 4.1.
 
 - **2026-12-30, Claude Code:** Tasks 3.3 to 3.6 done: lessons 3 to 6 of Module 2, with twelve exercises. The last three use data files. Type check, all three browser suites (148, 46, and 6 tests, on copies with a placeholder graded lab and quiz), and 240 of 242 unit tests pass. The other two are the content tests, which still wait for tasks 3.7 and 3.8. Do not merge `feat/module-2-english` before then. Every lesson example matches real Python output. Next: task 3.7, the graded lab.
 

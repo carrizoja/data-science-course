@@ -86,7 +86,7 @@ Functions are the hardest step for many beginners, and every later lesson uses t
 
 ### 7. The graded lab
 
-Students receive a CSV file of about 20 rows with the sales of an invented café: `product`, `category`, `units`, and `price`. Some categories have extra spaces or mixed capital letters, and some units are empty. Students write a function that cleans a category, skip rows without units, and calculate income per category.
+Students receive a CSV file of about 20 rows with the sales of an invented café: `product`, `category`, `units`, and `price`. Some categories have extra spaces or mixed capital letters, and some units are empty. Students write a function that cleans a category, skip and count rows without units, and calculate income per category. The count makes the skipping visible to the checks, because treating an empty value as 0 gives the same income.
 
 Checks call the function with new values and rerun the program with a different file. All data is invented for the course and names no real people or companies.
 

@@ -1,0 +1,40 @@
+{
+  "kind": "graded",
+  "title": {
+    "en": "Analyze the sales of a café"
+  },
+  "instructions": {
+    "en": "The file sales.csv has the sales of a café, with the columns product, category, units, and price. Some categories have extra spaces or capital letters, and some rows have no units. First, write a function called clean_category with one parameter, text. It returns the text without spaces at the start and at the end, and in small letters. Then read the file. Skip the rows without units, and count them in skipped. For the other rows, add up the income (units multiplied by price) of each clean category in a dictionary called income. At the end, print one line for each category, such as drink: 150.5, and then a last line such as skipped: 3."
+  },
+  "hints": [
+    {
+      "en": "Work in small steps, and run your code after each one. Start with the function, and test it with print(clean_category(\" Food \")). Remove the test before you check your answer."
+    },
+    {
+      "en": "Before the loop, create income as an empty dictionary and set skipped to 0. Inside the loop, use if row[\"units\"] == \"\": to find the rows to skip and count, and else: for the others."
+    },
+    {
+      "en": "In the else block, store clean_category(row[\"category\"]) in a variable. Convert the units with int() and the price with float(). Then add to the total of the category, as you did in the lesson on tables."
+    },
+    {
+      "en": "After the loop, use for category in income: and print an f-string with the category and income[category]. Then print skipped."
+    }
+  ],
+  "messages": {
+    "cleans-a-category": {
+      "en": "clean_category(text) returns the text without spaces at the start and at the end, and in small letters. For example, clean_category(\" Hot FOOD \") returns \"hot food\". Use return, not print()."
+    },
+    "adds-up-the-income": {
+      "en": "Store the income of each clean category in income. For this file, income has three keys: drink with 150.5, food with 135.0, and gift with 36.5."
+    },
+    "counts-skipped-rows": {
+      "en": "Count the rows without units in skipped. For this file it is 3. Rows with 0 units are not empty, so do not skip them."
+    },
+    "works-with-another-file": {
+      "en": "Your code must work with any file that has the same columns, including other categories. Calculate income and skipped from sales.csv instead of writing the numbers yourself."
+    },
+    "prints-the-report": {
+      "en": "Print one line for each category with its name, a colon, a space, and its income, such as drink: 150.5. Then print skipped: 3 on the last line. Take the values from income and skipped, and print nothing else."
+    }
+  }
+}

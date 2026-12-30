@@ -122,7 +122,7 @@ Checked on 2026-12-29: every Module 1 lesson, practice lab, graded lab, and quiz
 | 4. Lists (`lists`) | list literals, printing a list, indexing from 0, last item with `-1`, `len()`, changing an item, `append()` |
 | 5. Loops (`loops`) | `for` over a list, `range()`, accumulator pattern, `if` inside a loop, `while` loop, updating a counter |
 
-Module 2, Python for Data. The lessons and practice labs were checked on 2026-12-30. The graded lab and the quiz are not written yet.
+Module 2, Python for Data. Checked on 2026-12-30: every lesson, practice lab, graded lab, and quiz question uses only concepts introduced in its lesson or earlier. Nothing uses classes, comprehensions, `lambda`, `try`, `+=`, or writing files.
 
 | Lesson | Concepts introduced |
 |---|---|
