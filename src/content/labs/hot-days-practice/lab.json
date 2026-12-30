@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Count the hot days"
+  },
+  "instructions": {
+    "en": "The array temperatures has the highest temperature of each day of a week. A day is hot when its temperature is above 30. Store the number of hot days in hot_days and the average temperature of the whole week in average. Print hot_days first, and then average."
+  },
+  "packages": [
+    "numpy"
+  ],
+  "hints": [
+    {
+      "en": "The comparison temperatures > 30 gives an array with True for each hot day."
+    },
+    {
+      "en": "Count the True values with sum(). Put the comparison in parentheses: (temperatures > 30).sum()"
+    },
+    {
+      "en": "The method mean() calculates the average of the whole array."
+    }
+  ],
+  "messages": {
+    "counts-the-hot-days": {
+      "en": "Store the number of days above 30 in hot_days. For this week it is 3. A day with exactly 30 is not hot."
+    },
+    "calculates-the-average": {
+      "en": "Store the average of all the temperatures in average. For this week it is 30.0."
+    },
+    "works-with-another-week": {
+      "en": "Calculate both results from temperatures instead of writing the numbers yourself. Your code must work with another week."
+    },
+    "prints-both-results": {
+      "en": "Print hot_days on the first line and average on the second line."
+    }
+  }
+}

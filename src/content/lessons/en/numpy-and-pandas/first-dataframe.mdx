@@ -1,0 +1,199 @@
+---
+title: Your First DataFrame
+description: Read a data file as a table with one line of code, and find out what it contains.
+goals:
+  - Read a CSV file into a table with pandas.
+  - Check the size, the first rows, and the column types of a table.
+  - Choose one column and summarize it.
+---
+
+NumPy works with groups of numbers. Most data is a table with several columns, and some of them contain text. The package **pandas** is made for tables. It uses NumPy for its calculations, so what you learned in the last lesson still works.
+
+## Read a file
+
+This lesson uses the file `sales.csv`:
+
+```text
+product,price,units
+coffee,3,10
+tea,2.5,4
+cake,4,6
+juice,3.5,3
+water,1,12
+cookie,1.5,8
+```
+
+In the last module you opened a file like this one, visited each row in a loop, and converted the numbers yourself. With pandas you write this:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales)
+```
+
+```text
+  product  price  units
+0  coffee    3.0     10
+1     tea    2.5      4
+2    cake    4.0      6
+3   juice    3.5      3
+4   water    1.0     12
+5  cookie    1.5      8
+```
+
+`pd` is the short name that most people use for pandas. `pd.read_csv()` opens the file, reads every row, and converts the numbers.
+
+The result is a **DataFrame**, which is the name pandas gives to a table. Many examples on the internet call this variable `df`. A name that says what the table contains, such as `sales`, is easier to understand.
+
+The numbers on the left are not in the file. pandas numbers the rows, starting at 0, as in a list.
+
+## Look at the data first
+
+Real files can have thousands of rows, so you do not want to print them all. `head()` gives you the first five rows, or as many as you ask for:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.head(2))
+print(sales.shape)
+```
+
+```text
+  product  price  units
+0  coffee    3.0     10
+1     tea    2.5      4
+(6, 3)
+```
+
+`shape` is the size of the table: 6 rows and 3 columns. The rows always come first. Read one of the two numbers by its position, as in a list: `sales.shape[0]` is the number of rows.
+
+`shape` has no parentheses after it. It is not a method that does something. It is a piece of information that the table already has.
+
+## Check the columns
+
+The method `info()` describes every column. It prints the description itself, so you do not need `print()`:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales.info()
+```
+
+```text
+<class 'pandas.DataFrame'>
+RangeIndex: 6 entries, 0 to 5
+Data columns (total 3 columns):
+ #   Column   Non-Null Count  Dtype  
+---  ------   --------------  -----  
+ 0   product  6 non-null      str    
+ 1   price    6 non-null      float64
+ 2   units    6 non-null      int64  
+dtypes: float64(1), int64(1), str(1)
+memory usage: 192.0 bytes
+```
+
+You do not need all of this. Look at two parts:
+
+- **Non-Null Count** is how many rows have a value in that column. Here every column has 6, and the table has 6 rows, so nothing is missing.
+- **Dtype** is the type of the column. `str` is text, `int64` is whole numbers, and `float64` is numbers with decimals. The number 64 is how much space each value takes, and you can ignore it.
+
+Always check the types. If a column of numbers appears as `str`, the file has text in it somewhere, and calculations will not work.
+
+## Choose one column
+
+Write the name of the column in square brackets, as you did to read a value from a dictionary:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales["units"])
+```
+
+```text
+0    10
+1     4
+2     6
+3     3
+4    12
+5     8
+Name: units, dtype: int64
+```
+
+One column is called a **Series**. pandas prints it with the row numbers on the left, and its name and type at the end.
+
+A Series works like a NumPy array. You can calculate on all its values at once and use the same methods:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+units = sales["units"]
+print(units.sum())
+print(units.max())
+
+income = sales["price"] * units
+print(income.sum())
+```
+
+```text
+43
+12
+98.5
+```
+
+The last lines calculate the total income of the shop. There is no loop, no conversion, and no accumulator.
+
+If the table does not have the column, Python stops with a `KeyError`. This happens with `sales["Units"]`:
+
+```text
+KeyError: 'Units'
+```
+
+The error shows the name that pandas looked for. Compare it with the first line of the file, including capital letters.
+
+## Summarize every number
+
+The method `describe()` summarizes all the columns that contain numbers:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.describe())
+```
+
+```text
+          price      units
+count  6.000000   6.000000
+mean   2.583333   7.166667
+std    1.158303   3.488075
+min    1.000000   3.000000
+25%    1.750000   4.500000
+50%    2.750000   7.000000
+75%    3.375000   9.500000
+max    4.000000  12.000000
+```
+
+Each line answers one question about the column:
+
+- `count` is how many values it has.
+- `mean` is the average.
+- `min` and `max` are the lowest and the highest value.
+- `50%` is the value in the middle: half of the values are lower, and half are higher. The lines `25%` and `75%` work the same way for one quarter and three quarters of the values.
+- `std` measures how different the values are from each other. A later module explains it.
+
+This is a good way to find mistakes. A negative price or a maximum of 9000 units would be easy to see here.
+
+Start every analysis with these steps: read the file, look at the first rows, check the types, and look at the summary. They take a minute, and they save you from wrong answers later.
+
+## Practice
+
+Read a file and find its size, then summarize one of its columns.
+
+<Exercise id="read-table-practice" />
+
+<Exercise id="column-summary-practice" />

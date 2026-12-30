@@ -1,0 +1,45 @@
+{
+  "order": 3,
+  "locales": [
+    "en"
+  ],
+  "title": {
+    "en": "NumPy and pandas"
+  },
+  "summary": {
+    "en": "Work on whole columns at once, and answer questions about a data file in a few lines."
+  },
+  "lessons": [
+    {
+      "id": "numpy-arrays",
+      "minutes": 40
+    },
+    {
+      "id": "first-dataframe",
+      "minutes": 40
+    },
+    {
+      "id": "rows-and-columns",
+      "minutes": 45
+    },
+    {
+      "id": "new-columns-and-sorting",
+      "minutes": 45
+    },
+    {
+      "id": "missing-values",
+      "minutes": 40
+    },
+    {
+      "id": "grouping",
+      "minutes": 45
+    }
+  ],
+  "gradedLab": {
+    "id": "numpy-and-pandas-lab",
+    "minutes": 45
+  },
+  "quiz": {
+    "minutes": 15
+  }
+}
