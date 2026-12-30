@@ -159,6 +159,7 @@ test("a failed download offers a retry that works", async ({ page, context }) =>
 });
 
 test("a student uses a table, and an ignored change is pointed out", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/learn/english-only/alone/");
   const exercise = page.locator("[data-exercise]", { hasText: "Read a table with pandas" });
   const press = (name: string) => exercise.getByRole("button", { name, exact: true }).click();
@@ -172,7 +173,8 @@ test("a student uses a table, and an ignored change is pointed out", async ({ pa
   await type(`${read}df[df["units"] > 3]["price"] = 0\nprint(df)`);
   await press("Run");
   await expect(exercise.getByText("Loading Python and its data tools.")).toBeVisible();
-  await expect(exercise.getByText("Line 3 did not change the table")).toBeVisible();
+  // The first use of pandas loads Python and its packages, which is slow on a busy computer.
+  await expect(exercise.getByText("Line 3 did not change the table")).toBeVisible({ timeout: 60_000 });
   await expect(exercise.getByRole("region", { name: /^Output/ })).toContainText("juice    4.0    3.0");
   await expectAccessible(page);
   await page.setViewportSize({ width: 320, height: 640 });
