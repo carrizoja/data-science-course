@@ -1,23 +1,19 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { publishedModules } from "./published";
 
 type Quiz = { questions: { options: { id: string }[]; answer: string }[] };
-type ModuleFile = { lessons: { id: string }[]; gradedLab: { id: string } };
-type LabFile = { title: { en: string; es: string } };
+type LabFile = { title: { en: string; es?: string } };
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(`src/content/${path}`, "utf8")) as T;
 
-/** The published modules, in teaching order. */
-const modules = ["python-basics", "python-for-data"].map((id) => {
-  const { lessons, gradedLab } = readJson<ModuleFile>(`modules/${id}.json`);
-  return {
-    id,
-    lessons: lessons.map((lesson) => lesson.id),
-    labTitle: readJson<LabFile>(`labs/${gradedLab.id}/lab.json`).title,
-    labSolution: readFileSync(`src/content/labs/${gradedLab.id}/solution.py`, "utf8").trimEnd(),
-    questions: readJson<Quiz>(`quizzes/${id}.json`).questions,
-  };
-});
+const modules = publishedModules().map(({ id, lessons, gradedLab }) => ({
+  id,
+  lessons: lessons.map((lesson) => lesson.id),
+  labTitle: readJson<LabFile>(`labs/${gradedLab.id}/lab.json`).title,
+  labSolution: readFileSync(`src/content/labs/${gradedLab.id}/solution.py`, "utf8").trimEnd(),
+  questions: readJson<Quiz>(`quizzes/${id}.json`).questions,
+}));
 
 const text = {
   en: {
@@ -82,7 +78,7 @@ for (const locale of ["en", "es"] as const) {
         await expect(page).toHaveURL(index < lessons.length - 1 ? `${base}/${lessons[index + 1]}/` : `${base}/lab/`);
       }
 
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(labTitle[locale]);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(labTitle[locale] ?? labTitle.en);
       await setCode(page, labSolution);
       await page.getByRole("button", { name: t.check, exact: true }).click();
       await expect(page.getByText(t.allChecksPassed)).toBeVisible({ timeout: 30_000 });
