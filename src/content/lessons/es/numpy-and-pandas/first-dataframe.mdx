@@ -1,0 +1,199 @@
+---
+title: Tu primer DataFrame
+description: Lee un archivo de datos como una tabla con una línea de código y descubre qué contiene.
+goals:
+  - Leer un archivo CSV como una tabla con pandas.
+  - Revisar el tamaño, las primeras filas y los tipos de las columnas de una tabla.
+  - Elegir una columna y resumirla.
+---
+
+NumPy trabaja con grupos de números. La mayoría de los datos son tablas con varias columnas, y algunas contienen texto. El paquete **pandas** está hecho para las tablas. Usa NumPy para sus cálculos, así que lo que aprendiste en la lección anterior sigue funcionando.
+
+## Leer un archivo
+
+Esta lección usa el archivo `sales.csv`, con las ventas de una tienda. Tiene las columnas producto (`product`), precio (`price`) y unidades vendidas (`units`):
+
+```text
+product,price,units
+coffee,3,10
+tea,2.5,4
+cake,4,6
+juice,3.5,3
+water,1,12
+cookie,1.5,8
+```
+
+En el módulo anterior abriste un archivo como este, recorriste las filas con un bucle y convertiste los números. Con pandas escribes esto:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales)
+```
+
+```text
+  product  price  units
+0  coffee    3.0     10
+1     tea    2.5      4
+2    cake    4.0      6
+3   juice    3.5      3
+4   water    1.0     12
+5  cookie    1.5      8
+```
+
+`pd` es el nombre corto que la mayoría de las personas usa para pandas. `pd.read_csv()` abre el archivo, lee todas las filas y convierte los números.
+
+El resultado es un **DataFrame**, que es el nombre que pandas da a una tabla. Muchos ejemplos de internet llaman `df` a esta variable. Un nombre que dice qué contiene la tabla, como `sales` (ventas), es más fácil de entender.
+
+Los números de la izquierda no están en el archivo. pandas numera las filas a partir de 0, como en una lista.
+
+## Mirar primero los datos
+
+Los archivos reales pueden tener miles de filas, así que no conviene mostrarlas todas. `head()` te da las primeras cinco filas, o la cantidad que pidas:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.head(2))
+print(sales.shape)
+```
+
+```text
+  product  price  units
+0  coffee    3.0     10
+1     tea    2.5      4
+(6, 3)
+```
+
+`shape` es el tamaño de la tabla: 6 filas y 3 columnas. Las filas siempre van primero. Lee uno de los dos números por su posición, como en una lista: `sales.shape[0]` es la cantidad de filas.
+
+`shape` no lleva paréntesis. No es un método que hace algo, sino un dato que la tabla ya tiene.
+
+## Revisar las columnas
+
+El método `info()` describe todas las columnas. Él mismo muestra la descripción, así que no necesitas `print()`:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales.info()
+```
+
+```text
+<class 'pandas.DataFrame'>
+RangeIndex: 6 entries, 0 to 5
+Data columns (total 3 columns):
+ #   Column   Non-Null Count  Dtype  
+---  ------   --------------  -----  
+ 0   product  6 non-null      str    
+ 1   price    6 non-null      float64
+ 2   units    6 non-null      int64  
+dtypes: float64(1), int64(1), str(1)
+memory usage: 192.0 bytes
+```
+
+No necesitas todo esto. Mira dos partes:
+
+- **Non-Null Count** es cuántas filas tienen un valor en esa columna. Aquí todas las columnas tienen 6 y la tabla tiene 6 filas, así que no falta nada.
+- **Dtype** es el tipo de la columna. `str` es texto, `int64` son números enteros y `float64` son números con decimales. El número 64 indica cuánto espacio ocupa cada valor, y puedes ignorarlo.
+
+Revisa siempre los tipos. Si una columna de números aparece como `str`, el archivo tiene texto en alguna parte de ella y los cálculos no funcionarán.
+
+## Elegir una columna
+
+Escribe el nombre de la columna entre corchetes, como hiciste para leer un valor de un diccionario:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales["units"])
+```
+
+```text
+0    10
+1     4
+2     6
+3     3
+4    12
+5     8
+Name: units, dtype: int64
+```
+
+Una sola columna se llama **Series**. pandas la muestra con los números de las filas a la izquierda, y con su nombre y su tipo al final.
+
+Una Series funciona como un array de NumPy. Puedes calcular con todos sus valores a la vez y usar los mismos métodos:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+units = sales["units"]
+print(units.sum())
+print(units.max())
+
+income = sales["price"] * units
+print(income.sum())
+```
+
+```text
+43
+12
+98.5
+```
+
+Las últimas líneas calculan los ingresos totales (`income`) de la tienda. No hay bucle, ni conversión, ni acumulador.
+
+Si la tabla no tiene la columna, Python se detiene con un `KeyError`. Esto ocurre con `sales["Units"]`:
+
+```text
+KeyError: 'Units'
+```
+
+El error muestra el nombre que buscó pandas. Compáralo con la primera línea del archivo, incluidas las mayúsculas.
+
+## Resumir todos los números
+
+El método `describe()` resume todas las columnas que contienen números:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.describe())
+```
+
+```text
+          price      units
+count  6.000000   6.000000
+mean   2.583333   7.166667
+std    1.158303   3.488075
+min    1.000000   3.000000
+25%    1.750000   4.500000
+50%    2.750000   7.000000
+75%    3.375000   9.500000
+max    4.000000  12.000000
+```
+
+Cada línea responde a una pregunta sobre la columna:
+
+- `count` es cuántos valores tiene.
+- `mean` es el promedio.
+- `min` y `max` son el valor más bajo y el más alto.
+- `50%` es el valor del centro: la mitad de los valores son más bajos y la otra mitad son más altos. Las líneas `25%` y `75%` funcionan igual, con un cuarto y tres cuartos de los valores.
+- `std` mide cuánto se diferencian los valores entre sí. Un módulo posterior lo explica.
+
+Es una buena forma de encontrar errores. Un precio negativo o un máximo de 9000 unidades se verían aquí con facilidad.
+
+Empieza cada análisis con estos pasos: lee el archivo, mira las primeras filas, revisa los tipos y mira el resumen. Tardas un minuto y te evitan respuestas incorrectas más adelante.
+
+## Práctica
+
+Lee un archivo y averigua su tamaño, y después resume algunas de sus columnas.
+
+<Exercise id="read-table-practice" />
+
+<Exercise id="column-summary-practice" />

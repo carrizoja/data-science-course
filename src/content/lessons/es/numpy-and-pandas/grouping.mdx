@@ -1,0 +1,174 @@
+---
+title: Agrupar y resumir
+description: Calcula un resultado para cada grupo de filas y compara los grupos.
+goals:
+  - Contar cuántas filas tiene cada grupo.
+  - Calcular un total o un promedio para cada grupo.
+  - Ordenar un resumen para encontrar el grupo más alto y el más bajo.
+---
+
+Muchas preguntas sobre los datos comparan grupos. ¿Qué categoría vende más? ¿Qué ciudad tiene los precios más altos? En esta lección las respondes con una línea.
+
+Los ejemplos usan el archivo `sales.csv`, con las columnas producto (`product`), categoría (`category`), unidades vendidas (`units`) y precio (`price`). Las categorías son bebida (`drink`), comida (`food`) y regalo (`gift`):
+
+```text
+product,category,units,price
+coffee,drink,10,3
+cake,food,6,4
+tea,drink,4,2.5
+mug,gift,2,8
+bread,food,15,2
+juice,drink,3,3.5
+```
+
+## Contar las filas de cada grupo
+
+El método `value_counts()` cuenta cuántas veces aparece cada valor en una columna:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales["category"].value_counts())
+```
+
+```text
+category
+drink    3
+food     2
+gift     1
+Name: count, dtype: int64
+```
+
+La tabla tiene tres bebidas, dos comidas y un regalo. El valor más común va primero.
+
+Esto también te ayuda a revisar los datos. Si `Drink` y `drink` aparecieran como dos grupos diferentes, sabrías que hay que limpiar la columna.
+
+## Calcular un total para cada grupo
+
+En el módulo anterior usaste un diccionario y un bucle para sumar las unidades de cada categoría. El método `groupby()` hace el mismo trabajo:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+units = sales.groupby("category")["units"].sum()
+print(units)
+```
+
+```text
+category
+drink    17
+food     21
+gift      2
+Name: units, dtype: int64
+```
+
+Lee la línea de izquierda a derecha. Tiene tres partes:
+
+1. `groupby("category")` junta las filas que tienen la misma categoría.
+2. `["units"]` elige la columna con la que quieres calcular.
+3. `.sum()` suma los valores de cada grupo.
+
+Cada grupo se convierte en una línea del resultado. Recuerda estos pasos como una pregunta: "para cada categoría, toma las unidades y súmalas".
+
+El resultado es una Series. Sus etiquetas de la izquierda son los nombres de los grupos, no números de fila. Usa un nombre para leer un valor, como haces con un diccionario:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+units = sales.groupby("category")["units"].sum()
+print(units["drink"])
+```
+
+```text
+17
+```
+
+## Usar otros cálculos
+
+Cambia la última parte para hacer una pregunta diferente:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.groupby("category")["price"].mean())
+print(sales.groupby("category")["price"].count())
+```
+
+```text
+category
+drink    3.0
+food     3.0
+gift     8.0
+Name: price, dtype: float64
+category
+drink    3
+food     2
+gift     1
+Name: price, dtype: int64
+```
+
+`mean()` da el precio promedio de cada categoría, y `count()` da la cantidad de valores que tiene cada grupo. `min()` y `max()` también funcionan.
+
+Mira los dos resultados juntos. El precio promedio de un regalo es 8, pero viene de un solo producto. El resumen de un grupo muy pequeño dice poco, así que revisa la cantidad antes de comparar grupos.
+
+## Agrupar una columna calculada
+
+A veces la columna que necesitas todavía no existe. Añádela primero y después agrupa. Aquí, `income` son los ingresos:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["income"] = sales["units"] * sales["price"]
+income = sales.groupby("category")["income"].sum()
+print(income)
+```
+
+```text
+category
+drink    50.5
+food     54.0
+gift     16.0
+Name: income, dtype: float64
+```
+
+El orden de los pasos es importante. Los ingresos de un grupo son la suma de los ingresos de sus productos. Si primero sumas las unidades y los precios y después los multiplicas, obtienes un número diferente e incorrecto.
+
+## Ordenar el resumen
+
+`groupby()` pone los grupos en orden alfabético. Para compararlos, ordena por el resultado. Una Series tiene una sola columna de valores, así que `sort_values()` no necesita un nombre:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["income"] = sales["units"] * sales["price"]
+income = sales.groupby("category")["income"].sum()
+print(income.sort_values(ascending=False))
+```
+
+```text
+category
+food     54.0
+drink    50.5
+gift     16.0
+Name: income, dtype: float64
+```
+
+La comida genera los ingresos más altos, aunque la tienda tiene más tipos de bebidas.
+
+Ahora puedes hacer un análisis completo: leer un archivo, revisarlo, limpiarlo, tratar los huecos, añadir las columnas que necesitas y resumir cada grupo. Son los pasos de casi todos los proyectos con datos.
+
+## Práctica
+
+Cuenta las filas de cada grupo, después calcula un promedio para cada grupo y después encuentra el grupo con los ingresos más altos.
+
+<Exercise id="count-groups-practice" />
+
+<Exercise id="average-by-group-practice" />
+
+<Exercise id="income-by-group-practice" />

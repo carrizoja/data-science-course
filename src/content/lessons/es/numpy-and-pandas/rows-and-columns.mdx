@@ -1,0 +1,183 @@
+---
+title: Elegir filas y columnas
+description: Conserva solo las partes de una tabla que responden a tu pregunta.
+goals:
+  - Elegir varias columnas de una tabla.
+  - Conservar las filas que cumplen una o más condiciones.
+  - Elegir filas y una columna en un solo paso con .loc.
+---
+
+Una tabla suele tener más de lo que necesitas. Para responder a una pregunta, primero eliges las filas y las columnas adecuadas.
+
+Esta lección usa el archivo `menu.csv`, con las columnas producto (`product`), categoría (`category`), precio (`price`) y unidades vendidas (`units`). Las categorías son bebida (`drink`) y comida (`food`):
+
+```text
+product,category,price,units
+coffee,drink,3,10
+tea,drink,2.5,4
+cake,food,4,6
+juice,drink,3.5,3
+bread,food,2,15
+cookie,food,1.5,8
+```
+
+## Elegir varias columnas
+
+Ya sabes elegir una columna: `menu["price"]`. Para elegir varias, pon una lista de nombres dentro de los corchetes:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+print(menu[["product", "price"]])
+```
+
+```text
+  product  price
+0  coffee    3.0
+1     tea    2.5
+2    cake    4.0
+3   juice    3.5
+4   bread    2.0
+5  cookie    1.5
+```
+
+Hay dos pares de corchetes, y cada uno tiene su función. El par de fuera elige algo de la tabla. El par de dentro es la lista de nombres.
+
+El resultado es una tabla más pequeña. La tabla original no cambia.
+
+## Conservar las filas que cumplen una condición
+
+En el módulo anterior filtraste una tabla con un bucle, un `if` y `append()`. Con pandas empiezas con una comparación. Funciona con toda la columna, igual que con un array:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+print(menu["price"] < 3)
+```
+
+```text
+0    False
+1     True
+2    False
+3    False
+4     True
+5     True
+Name: price, dtype: bool
+```
+
+Ahora cada fila tiene una respuesta: `True` si su precio es menor que 3, y `False` si no lo es. Pon la comparación dentro de los corchetes para conservar solo las filas con `True`. Aquí, `cheap` significa "barato":
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+cheap = menu[menu["price"] < 3]
+print(cheap)
+print(len(cheap))
+```
+
+```text
+  product category  price  units
+1     tea    drink    2.5      4
+4   bread     food    2.0     15
+5  cookie     food    1.5      8
+3
+```
+
+Lee la línea de dentro hacia fuera: compara los precios y después conserva las filas de `menu` donde la respuesta es `True`.
+
+Mira los números de la izquierda. Cada fila conserva el número que tenía en la tabla original, así que puedes ver de dónde viene. `len()` te da la cantidad de filas que quedan.
+
+Las condiciones con texto funcionan de la misma manera, por ejemplo `menu[menu["category"] == "drink"]`.
+
+## Combinar condiciones
+
+Con las tablas, combinas condiciones con dos signos en lugar de las palabras `and` y `or`:
+
+- `&` significa "y": las dos condiciones deben ser verdaderas.
+- `|` significa "o": al menos una condición debe ser verdadera.
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+print(menu[(menu["category"] == "drink") & (menu["price"] < 3)])
+print(menu[(menu["price"] < 2) | (menu["units"] > 9)])
+```
+
+```text
+  product category  price  units
+1     tea    drink    2.5      4
+  product category  price  units
+0  coffee    drink    3.0     10
+4   bread     food    2.0     15
+5  cookie     food    1.5      8
+```
+
+Pon cada condición entre sus propios paréntesis. Sin ellos, Python intenta calcular `&` antes de comparar, y el programa se detiene con un error.
+
+Usar `and` también es un error, porque `and` espera una sola respuesta y una columna tiene muchas:
+
+```text
+ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+```
+
+El mensaje dice que una Series no tiene un único valor verdadero o falso. Es difícil de leer. Cuando lo veas, busca `and` u `or` entre tus condiciones, y también paréntesis que falten.
+
+Una línea larga es más fácil de leer si le das un nombre a cada condición. Aquí, `is_food` indica si es comida e `is_popular` indica si se vende mucho:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+is_food = menu["category"] == "food"
+is_popular = menu["units"] > 7
+print(menu[is_food & is_popular])
+```
+
+```text
+  product category  price  units
+4   bread     food    2.0     15
+5  cookie     food    1.5      8
+```
+
+Aquí no necesitas paréntesis, porque cada comparación ya se calculó en su propia línea.
+
+## Elegir filas y una columna a la vez
+
+A menudo quieres una columna de algunas filas. Usa `.loc` con la condición primero, después una coma y después la columna:
+
+```python
+import pandas as pd
+
+menu = pd.read_csv("menu.csv")
+drink_units = menu.loc[menu["category"] == "drink", "units"]
+print(drink_units)
+print(drink_units.sum())
+```
+
+```text
+0    10
+1     4
+3     3
+Name: units, dtype: int64
+17
+```
+
+El orden siempre es primero las filas y después las columnas, como en `shape`. Fíjate en que `.loc` usa corchetes, no paréntesis.
+
+El resultado es una columna, así que puedes usar `sum()`, `mean()` y los demás métodos. La tienda vendió 17 bebidas.
+
+En la próxima lección usarás `.loc` también para cambiar valores.
+
+## Práctica
+
+Filtra una tabla con una condición, después con dos condiciones y después elige una columna de algunas filas.
+
+<Exercise id="cheap-products-practice" />
+
+<Exercise id="two-conditions-practice" />
+
+<Exercise id="rows-and-column-practice" />

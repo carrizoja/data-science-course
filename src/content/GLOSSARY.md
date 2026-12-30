@@ -77,3 +77,20 @@ Terms used consistently across the Spanish course. Write neutral Spanish and add
 | convert | convertir | |
 | loop over | recorrer | |
 | single / double quotes | comillas simples / dobles | |
+| package | paquete | A set of Python modules, such as NumPy or pandas. |
+| array | array | Masculine: "un array", plural "los arrays". |
+| mean | promedio | `mean()` stays as code. Same word as "average". |
+| DataFrame | DataFrame | Masculine: "un DataFrame". After the first mention, "tabla" is fine. |
+| Series | Series | Feminine: "una Series". One column of a table. |
+| column type | tipo de la columna | `dtype` in pandas output. |
+| row number | número de fila | The numbers pandas shows on the left. |
+| label | etiqueta | The names on the left of a summary. |
+| summary / summarize | resumen / resumir | |
+| calculate on every value | calcular con todos los valores | |
+| keep (rows) | conservar | The rows that meet a condition. |
+| sort | ordenar | `sort_values()`. |
+| ascending | ascendente | From lowest to highest. |
+| setting (named argument) | ajuste / argumento con nombre | Such as `ascending=False`. |
+| gap | hueco | A missing value in a table. The heading term is "valor que falta". |
+| drop (rows) | eliminar | `dropna()`. |
+| fill | rellenar | `fillna()`. |

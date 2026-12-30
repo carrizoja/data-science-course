@@ -1,0 +1,196 @@
+---
+title: Arrays de NumPy
+description: Calcula con muchos números a la vez, sin escribir un bucle.
+goals:
+  - Guardar números en un array y calcular con todos a la vez.
+  - Comparar todos los valores y contar cuántos cumplen una condición.
+  - Resumir un array con su total, su promedio, su valor más bajo y su valor más alto.
+---
+
+En el módulo anterior usaste bucles para calcular con todas las filas de una tabla. Los bucles funcionan, pero escribes las mismas líneas una y otra vez. En este módulo usas herramientas que hacen el bucle por ti.
+
+La primera es **NumPy**. Trabaja con muchos números a la vez, y la mayoría de las herramientas de datos de Python se basan en ella.
+
+## Cargar NumPy
+
+NumPy es un **paquete**: un conjunto de módulos de Python que otras personas escribieron y compartieron. Lo cargas con `import`, como hiciste con `csv`:
+
+```python
+import numpy as np
+```
+
+Las palabras `as np` le dan a NumPy un nombre más corto en tu programa. Así puedes escribir `np` en lugar de `numpy`. Casi todo el mundo usa este nombre corto, así que lo verás en la mayoría de los ejemplos.
+
+El primer ejercicio que ejecutes en esta lección también descarga NumPy, así que puede tardar en empezar más de lo habitual.
+
+## Crear un array
+
+Un **array** es un grupo de valores en orden, como una lista. Lo creas a partir de una lista con `np.array()`:
+
+```python
+import numpy as np
+
+prices = np.array([3, 2, 4])
+print(prices)
+print(len(prices))
+print(prices[0])
+```
+
+```text
+[3 2 4]
+3
+3
+```
+
+`len()` y las posiciones funcionan igual que con una lista. Cuando muestras un array, los valores no tienen comas entre ellos. Así puedes distinguir un array de una lista.
+
+Todos los valores de un array tienen el mismo tipo. Si un número tiene decimales, NumPy convierte todos los números en números decimales:
+
+```python
+import numpy as np
+
+prices = np.array([3, 2.5, 4])
+print(prices)
+```
+
+```text
+[3.  2.5 4. ]
+```
+
+Aquí, `3.` significa `3.0`.
+
+## Calcular con todos los valores
+
+Imagina que todos los precios suben 1. Con una lista, necesitas un bucle. Aquí, `prices` son los precios y `new_prices` son los precios nuevos:
+
+```python
+prices = [3, 2, 4]
+
+new_prices = []
+for price in prices:
+    new_prices.append(price + 1)
+print(new_prices)
+```
+
+```text
+[4, 3, 5]
+```
+
+Con un array, escribes el cálculo una vez y NumPy lo hace con todos los valores:
+
+```python
+import numpy as np
+
+prices = np.array([3, 2, 4])
+new_prices = prices + 1
+print(new_prices)
+print(prices * 2)
+print(prices)
+```
+
+```text
+[4 3 5]
+[6 4 8]
+[3 2 4]
+```
+
+El resultado es un array nuevo. El array original `prices` no cambia, así que guarda el resultado en una variable si lo necesitas más adelante.
+
+Esto solo funciona con arrays. Una lista hace algo diferente con `*`: `[3, 2, 4] * 2` repite la lista y da `[3, 2, 4, 3, 2, 4]`.
+
+## Calcular con dos arrays
+
+También puedes combinar dos arrays. NumPy empareja los valores por posición: el primero con el primero, el segundo con el segundo, y así sucesivamente. Aquí, `units` son las unidades vendidas e `income` son los ingresos:
+
+```python
+import numpy as np
+
+prices = np.array([3, 2, 4])
+units = np.array([10, 5, 6])
+income = prices * units
+print(income)
+```
+
+```text
+[30 10 24]
+```
+
+El primer producto tiene un precio de 3 y vendió 10 unidades, así que sus ingresos son 30.
+
+Los dos arrays necesitan la misma cantidad de valores. Si `units` tuviera solo dos, Python se detendría con este error:
+
+```text
+ValueError: operands could not be broadcast together with shapes (3,) (2,)
+```
+
+El mensaje dice que los dos arrays no se pueden combinar por su tamaño. Los números del final son la parte útil: un array tiene 3 valores y el otro tiene 2.
+
+## Resumir un array
+
+Los arrays tienen métodos que calculan un resultado a partir de todos los valores:
+
+```python
+import numpy as np
+
+income = np.array([30, 10, 24, 16])
+print(income.sum())
+print(income.mean())
+print(income.min())
+print(income.max())
+```
+
+```text
+80
+20.0
+10
+30
+```
+
+`sum()` suma los valores y `mean()` calcula el promedio (*mean* en inglés). `min()` y `max()` encuentran el valor más bajo y el más alto.
+
+## Comparar todos los valores
+
+Una comparación también funciona con todo el array. La respuesta es un array de `True` y `False`, uno por cada valor. En este ejemplo, `temperatures` son las temperaturas y `hot` indica cuáles son altas:
+
+```python
+import numpy as np
+
+temperatures = np.array([18, 31, 25, 33])
+hot = temperatures > 30
+print(hot)
+print(hot.sum())
+```
+
+```text
+[False  True False  True]
+2
+```
+
+La segunda y la cuarta temperatura son mayores que 30, así que esas posiciones son `True`.
+
+La última línea las cuenta. Cuando sumas `True` y `False`, Python usa 1 para `True` y 0 para `False`. Por eso, la suma es la cantidad de valores que cumplen la condición.
+
+Puedes escribir los dos pasos en una línea. Los paréntesis hacen que Python primero compare y después sume:
+
+```python
+import numpy as np
+
+temperatures = np.array([18, 31, 25, 33])
+print((temperatures > 30).sum())
+```
+
+```text
+2
+```
+
+Recuerda esta idea: trabaja con todo el grupo de valores, no con uno cada vez. Las próximas lecciones la usan con tablas completas.
+
+## Práctica
+
+Calcula con todos los valores de un array, después combina dos arrays y después cuenta los valores que cumplen una condición.
+
+<Exercise id="array-prices-practice" />
+
+<Exercise id="array-income-practice" />
+
+<Exercise id="hot-days-practice" />
