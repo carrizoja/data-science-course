@@ -15,7 +15,9 @@ export type CheckProblem =
   /** The code no longer has a variable that the check needs. */
   | { type: "missing-variable"; name: string }
   /** The check itself failed. Usually the value has an unexpected type. */
-  | { type: "check-error"; name: string };
+  | { type: "check-error"; name: string }
+  /** The student's code failed while the check called one of its functions or ran it again. */
+  | { type: "student-error"; error: PythonError };
 
 export type CheckReport = {
   /** Key of the check's text in `lab.json`. */

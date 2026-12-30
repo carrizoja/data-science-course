@@ -2,10 +2,10 @@
 
 ## 1. Errors during checks
 
-- [ ] 1.1 Report errors from the student's code during a check as `student-error`, including `input()` and failed reruns, and verify runner tests cover a function that raises, a function that calls `input()`, a rerun that fails, and a wrong number of parameters
-- [ ] 1.2 Discard text printed while a check calls a function, and verify a runner test shows it does not reach the student's output
-- [ ] 1.3 Show student errors inside the failed check with the line and explanation, and verify component tests cover it in both languages
-- [ ] 1.4 Add explanations in both languages for missing key, missing file, unknown attribute, and unknown module errors, and verify a test triggers each one with real Python code
+- [x] 1.1 Report errors from the student's code during a check as `student-error`, including `input()` and failed reruns, and verify runner tests cover a function that raises, a function that calls `input()`, a rerun that fails, and a wrong number of parameters
+- [x] 1.2 Discard text printed while a check calls a function, and verify a runner test shows it does not reach the student's output
+- [x] 1.3 Show student errors inside the failed check with the line and explanation, and verify component tests cover it in both languages
+- [x] 1.4 Add explanations in both languages for missing key, missing file, unknown attribute, and unknown module errors, and verify a test triggers each one with real Python code
 
 ## 2. Data files in exercises
 

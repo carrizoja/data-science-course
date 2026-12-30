@@ -26,6 +26,8 @@ class InputNotSupported(BaseException):
 
 # Where the current run first called input(), because `except:` can hide the exception.
 _input_error = None
+# The first error of a rerun that the current check started.
+_rerun_error = None
 
 
 def _input(*args):
@@ -109,7 +111,10 @@ class Result:
 
     def rerun(self, **values):
         """Runs the code again with other starting values for its variables."""
-        return _execute(self._code, Output(), values)
+        global _rerun_error
+        again = _execute(self._code, Output(), values)
+        _rerun_error = _rerun_error or again.error
+        return again
 
 
 def _sets(statement, name):
@@ -213,8 +218,14 @@ def _load_checks(source):
 
 
 def _run_check(function, result):
+    global _input_error, _rerun_error
+    _input_error = _rerun_error = None
     problem = None
     passed = False
+    student_error = None
+    streams = sys.stdout, sys.stderr
+    # Text that the student's functions print while a check calls them is not program output.
+    sys.stdout = sys.stderr = Output()
     try:
         answer = function(result)
         if isinstance(answer, bool):
@@ -223,9 +234,20 @@ def _run_check(function, result):
             problem = {"type": "check-error", "name": "The check did not return True or False"}
     except MissingVariable as reason:
         problem = {"type": "missing-variable", "name": reason.args[0]}
-    except Exception as reason:
+    except (Exception, InputNotSupported, SystemExit) as reason:
         text = f"{type(reason).__name__}: {reason}"
         problem = {"type": "check-error", "name": text[:MESSAGE_LIMIT]}
+        error = _describe(reason)
+        # Without a line in the student's code, the check itself failed.
+        if error["line"] is not None:
+            student_error = error
+    finally:
+        sys.stdout, sys.stderr = streams
+    if not passed:
+        # The student's own error explains more than what the check noticed because of it.
+        student_error = _input_error or _rerun_error or student_error
+        if student_error:
+            problem = {"type": "student-error", "error": student_error}
     return {"id": function.__name__.replace("_", "-"), "passed": passed, "problem": problem}
 
 

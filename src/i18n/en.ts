@@ -83,7 +83,7 @@ export const en = {
   checkPassed: "Passed:",
   checkFailed: "Not passed:",
   missingVariable: (name: string) =>
-    `This check needs the variable "${name}". Keep it in your code, with the same name, and give it a value on a line that is not indented.`,
+    `This check needs the variable or function "${name}". Keep it in your code, with the same name, and create it on a line that is not indented.`,
   exercisePassed: "Exercise passed",
   showHint: (next: number, total: number) => `Show a hint (${next} of ${total})`,
   noMoreHints: "No more hints",
@@ -100,12 +100,16 @@ export const en = {
     syntax:
       "Python cannot read this line. Look for a missing colon, quote, or parenthesis, on this line or the one before it.",
     indentation:
-      "The spaces at the start of the line are not what Python expects. Lines inside an if or a loop need four more spaces, and lines that belong together must start at the same place.",
+      "The spaces at the start of the line are not what Python expects. Lines inside an if, a loop, or a function need four more spaces, and lines that belong together must start at the same place.",
     name: "Python does not know this name. Check the spelling, including capital letters, and make sure the variable was created on an earlier line. Text needs quotes around it.",
     type: "This operation does not work with these types of values. For example, you cannot add text and a number. Convert one of them with str(), int(), or float().",
     value: 'The type is right, but the value cannot be used here. For example, int("hello") fails because "hello" is not a number.',
     index: "The list has no item at this position. Positions start at 0, so the last one is the length of the list minus 1.",
     division: "The code divides by zero, which has no answer. Check the value after the / sign.",
+    key: "The dictionary does not have this key. Check the spelling, including capital letters and spaces.",
+    file: "There is no file with this name. Compare it with the names of the files shown in the exercise, including the ending, such as .csv.",
+    attribute: "This value does not have what comes after the dot. Check the spelling, and check that the value has the type you expect. For example, text has lower(), but a list does not.",
+    module: "Python cannot find this module, or the name you import from it. Check the spelling after import.",
     input: "Exercises use variables instead of input(). Give the variable a value in your code, such as name = \"Ana\".",
   },
   exerciseNeedsScript: "Turn on JavaScript in your browser to run and check this exercise.",

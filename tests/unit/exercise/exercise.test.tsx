@@ -207,6 +207,24 @@ describe("checking", () => {
     expect(progressStore.read().progress.labs.one).toEqual({ attempted: true });
   });
 
+  test.each([
+    ["en", "Check", "Not passed:", "Error on line 2", /divides by zero/],
+    ["es", "Comprobar", "No superada:", "Error en la línea 2", /divide entre cero/],
+  ] as const)("a student error is shown inside the check that failed (%s)", async (locale, check, label, title, explanation) => {
+    show({}, locale);
+    await edit("def share(n):\n    return 1 / n");
+    await click(check);
+    const error = { type: "ZeroDivisionError", message: "division by zero", line: 2 };
+    await finished(null, [report("prints-hello", true), report("uses-score", false, { type: "student-error", error })]);
+    const failed = within(screen.getByText(label).closest("li")!);
+    expect(failed.getByText("Use the score.")).toBeTruthy();
+    expect(failed.getByText(title)).toBeTruthy();
+    expect(failed.getByText("ZeroDivisionError: division by zero")).toBeTruthy();
+    expect(failed.getByText("return 1 / n", { selector: "[data-error-line] code" })).toBeTruthy();
+    expect(failed.getByText(explanation)).toBeTruthy();
+    expect(screen.getAllByText(title)).toHaveLength(1);
+  });
+
   test("the solution appears only after the first check", async () => {
     show();
     expect(screen.queryByText("Show a sample solution")).toBeNull();

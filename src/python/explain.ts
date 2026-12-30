@@ -11,6 +11,11 @@ const kinds: Record<string, keyof Dictionary["errors"]> = {
   ValueError: "value",
   IndexError: "index",
   ZeroDivisionError: "division",
+  KeyError: "key",
+  FileNotFoundError: "file",
+  AttributeError: "attribute",
+  ModuleNotFoundError: "module",
+  ImportError: "module",
   InputNotSupported: "input",
 };
 

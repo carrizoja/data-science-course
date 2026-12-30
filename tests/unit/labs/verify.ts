@@ -1,7 +1,12 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { labSchema } from "../../../src/course/schema";
-import type { PythonRunner } from "../../../src/python/runtime";
+import type { CheckProblem, PythonRunner } from "../../../src/python/runtime";
+
+function describe(problem: CheckProblem): string {
+  const detail = problem.type === "student-error" ? `${problem.error.type}: ${problem.error.message}` : problem.name;
+  return `${problem.type}: ${detail}`;
+}
 
 /**
  * Proves that a lab can be solved and that its checks work. Returns one message per
@@ -19,7 +24,7 @@ export async function verifyLab(python: PythonRunner, folder: string): Promise<s
     if (result.error) return problems.push(`${path} fails: ${result.error.type}: ${result.error.message}`);
     for (const { id, passed, problem } of result.checks) {
       ids.add(id);
-      if (!passed) problems.push(`${path} does not pass ${id}${problem ? ` (${problem.type}: ${problem.name})` : ""}`);
+      if (!passed) problems.push(`${path} does not pass ${id}${problem ? ` (${describe(problem)})` : ""}`);
     }
   };
   const expectFailure = async (path: string) => {

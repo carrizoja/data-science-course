@@ -117,7 +117,7 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
       {reports.length > 0 && (
         <ul role="list" className="mt-4 space-y-2">
           {reports.map((report) => (
-            <Report key={report.id} report={report} message={data.messages[report.id]} lang={contentLocale} text={text} />
+            <Report key={report.id} report={report} message={data.messages[report.id]} lang={contentLocale} code={result!.code} text={text} />
           ))}
         </ul>
       )}
@@ -203,18 +203,19 @@ function ErrorDetails({ error, code, text }: { error: PythonError; code: string;
   );
 }
 
-type ReportProps = { report: CheckReport; message: string | undefined; lang: Locale; text: Dictionary };
+type ReportProps = { report: CheckReport; message: string | undefined; lang: Locale; code: string; text: Dictionary };
 
-function Report({ report, message, lang, text }: ReportProps) {
+function Report({ report, message, lang, code, text }: ReportProps) {
   return (
     <li className="flex gap-3">
       <span aria-hidden="true" className="font-bold">
         {report.passed ? "✓" : "✗"}
       </span>
-      <div>
+      <div className="min-w-0 flex-1">
         <span className="font-bold">{report.passed ? text.checkPassed : text.checkFailed}</span>{" "}
         <span lang={lang}>{message}</span>
         {report.problem?.type === "missing-variable" && <p>{text.missingVariable(report.problem.name)}</p>}
+        {report.problem?.type === "student-error" && <ErrorDetails error={report.problem.error} code={code} text={text} />}
       </div>
     </li>
   );
