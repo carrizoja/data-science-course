@@ -32,7 +32,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: public/pyodide/*/*.whl
-          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json') }}
+          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json', 'scripts/copy-pyodide.mjs') }}
       - run: npm run check
       - run: npm test
       - run: npm run build
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: public/pyodide/*/*.whl
-          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json') }}
+          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json', 'scripts/copy-pyodide.mjs') }}
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run ${{ matrix.script }}
       - name: Save traces of failed tests
@@ -104,7 +104,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: public/pyodide/*/*.whl
-          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json') }}
+          key: python-packages-${{ hashFiles('node_modules/pyodide/pyodide-lock.json', 'scripts/copy-pyodide.mjs') }}
       # Gives the site's address, so a custom domain needs no change here.
       - id: pages
         uses: actions/configure-pages@v6

@@ -71,7 +71,7 @@ A `PythonError` gets an optional `library`, `"numpy"` or `"pandas"`, set when th
 |---|---|
 | Column does not exist | `KeyError` from pandas, or `AttributeError` for `df.name` |
 | `and`, `or`, `not`, or `if` with a whole column | `ValueError`, "The truth value of a … is ambiguous" |
-| No parentheses around conditions joined with `&` or `\|` | The same `ValueError`, or `TypeError` with "Cannot perform 'rand_'", "'ror_'", or "unsupported operand type(s) for \|" or "&" |
+| No parentheses around conditions joined with `&` or `\|` | The same `ValueError`, or `TypeError` with "Cannot perform 'rand_'", "'ror_'", "ufunc 'bitwise_and'" or "'bitwise_or'", or, from pandas, "unsupported operand type(s) for \|" or "&" |
 | Different lengths | `ValueError`, "could not be broadcast" or "Length of values" |
 | Calculation on text | `TypeError`, "Cannot perform reduction" |
 

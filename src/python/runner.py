@@ -124,11 +124,14 @@ def _watch_ignored_changes(lines):
     Only for use inside `warnings.catch_warnings()`.
     """
     warnings.simplefilter("ignore")
+    ignored_change = None
     if pandas := sys.modules.get("pandas"):
-        warnings.simplefilter("always", pandas.errors.ChainedAssignmentError)
+        ignored_change = pandas.errors.ChainedAssignmentError
+        warnings.simplefilter("always", ignored_change)
 
     def note(message, category, filename, lineno, file=None, line=None):
-        if filename == STUDENT_FILE and lineno not in lines:
+        # Student code can change the filters, so other warnings can arrive here too.
+        if category is ignored_change and filename == STUDENT_FILE and lineno not in lines:
             lines.append(lineno)
 
     warnings.showwarning = note

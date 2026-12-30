@@ -52,7 +52,7 @@ describe("package files", () => {
   const server = (changes: Record<string, Response> = {}) => async (url: string) => {
     requests.push(url);
     const file = url.split("/").at(-1)!;
-    return changes[file] ?? new Response(contents[file]);
+    return changes[file]?.clone() ?? new Response(contents[file]);
   };
   beforeEach(() => {
     requests = [];
@@ -73,15 +73,28 @@ describe("package files", () => {
     expect(await readFile(join(folder, "two.whl"), "utf8")).toBe("second");
   });
 
+  test("a download is tried three times before it fails", async () => {
+    const answers = [new Response("", { status: 503 }), new Response("sec")];
+    const recovering = async (url: string) => {
+      requests.push(url);
+      if (requests.length === 3) throw new Error("Connection lost");
+      return answers[requests.length - 1] ?? new Response("second");
+    };
+    await expect(downloadPackages(folder, ["two"], lock, recovering, 0)).rejects.toThrow(/two\.whl.*Connection lost/);
+    await downloadPackages(folder, ["two"], lock, recovering, 0);
+    expect(requests).toHaveLength(4);
+    expect(await readdir(folder)).toEqual(["two.whl"]);
+  });
+
   test("a file with the wrong contents is rejected and not kept", async () => {
     const changed = server({ "two.whl": new Response("changed") });
-    await expect(downloadPackages(folder, ["two"], lock, changed)).rejects.toThrow(/two\.whl.*contents/);
+    await expect(downloadPackages(folder, ["two"], lock, changed, 0)).rejects.toThrow(/two\.whl.*contents/);
     expect(await readdir(folder)).toEqual([]);
   });
 
   test("a failed download is reported", async () => {
     const down = server({ "two.whl": new Response("", { status: 503 }) });
-    await expect(downloadPackages(folder, ["two"], lock, down)).rejects.toThrow(/two\.whl.*503/);
+    await expect(downloadPackages(folder, ["two"], lock, down, 0)).rejects.toThrow(/two\.whl.*503/);
     expect(await readdir(folder)).toEqual([]);
   });
 

@@ -110,7 +110,10 @@ describe("changes that pandas ignores", () => {
       output: "4.0\n",
       notices: [],
     });
-    expect(run('import warnings\nwarnings.warn("x")\nnp.array([1]) / 0')).toMatchObject({ error: null, notices: [] });
+    for (const filter of ["", 'warnings.simplefilter("always")\n']) {
+      const code = `import warnings\n${filter}warnings.warn("x")\nnp.array([1]) / 0`;
+      expect(run(code)).toMatchObject({ error: null, notices: [] });
+    }
   });
 });
 
@@ -131,6 +134,8 @@ test.each([
   ["condition", 'c = pd.DataFrame({"a": [1, 2], "b": [3, 4]})\nc[c["a"] > 1 & c["b"] > 3]'],
   ["condition", 'df[df["product"] == "tea" | df["product"] == "juice"]'],
   ["condition", 'df[df["product"] == "tea" & df["product"] == "juice"]'],
+  ["condition", "a = np.array([1.5, 2.5])\na[a > 1 & a < 2]"],
+  ["condition", "a = np.array([1.5, 2.5])\na[a > 1 | a < 2]"],
   ["length", 'df["shop"] = [1, 2]'],
   ["length", "np.array([1, 2]) + np.array([1, 2, 3])"],
   ["columnType", 'df["product"].mean()'],
@@ -145,6 +150,7 @@ test.each([
   ["attribute", 'df["units"].avg()'],
   ["attribute", "pd.read_cvs"],
   ["type", '"a" + 1'],
+  ["type", '3 & "a"'],
   ["module", "from pandas import read_cvs"],
 ] as const)("a real %s mistake is explained in both languages: %s", (kind, code) => {
   const { error } = run(code);

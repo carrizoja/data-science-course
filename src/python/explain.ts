@@ -23,7 +23,7 @@ const kinds: Record<string, keyof Dictionary["errors"]> = {
 const tableMistakes: [type: string, message: RegExp, kind: keyof Dictionary["errors"]][] = [
   // Without parentheses around conditions, the error depends on the types of the columns.
   ["ValueError", /^The truth value of an? .+ is ambiguous/, "condition"],
-  ["TypeError", /^Cannot perform 'r?(and|or)_'|^unsupported operand type\(s\) for [&|]:/, "condition"],
+  ["TypeError", /^Cannot perform 'r?(and|or)_'|^ufunc 'bitwise_(and|or)'/, "condition"],
   ["ValueError", /could not be broadcast together|^Length of values/, "length"],
   ["TypeError", /^Cannot perform reduction|not supported for dtype|resolved dtypes are not compatible|^ufunc |multiply ufunc/, "columnType"],
   ["AttributeError", /^'DataFrame' object has no attribute/, "column"],
@@ -35,7 +35,8 @@ export function explainError(error: PythonError, text: Dictionary): string | und
   const mistake = tableMistakes.find(([type, message]) => type === error.type && message.test(error.message));
   if (mistake) return text.errors[mistake[2]];
 
-  if (error.library && /^unsupported operand type/.test(error.message)) return text.errors.columnType;
+  const operator = /^unsupported operand type\(s\) for (\S+):/.exec(error.message)?.[1];
+  if (error.library && operator) return "&|".includes(operator) ? text.errors.condition : text.errors.columnType;
 
   // Python uses TypeError both for values of the wrong type and for a wrong number of arguments.
   const wrongCall = error.type === "TypeError" && /\bpositional arguments?\b/.test(error.message);
