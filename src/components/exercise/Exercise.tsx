@@ -4,6 +4,7 @@ import { recordCheck, saveCode } from "../../progress/labs";
 import { progressStore, useProgress } from "../../progress/use-progress";
 import { python as sharedPython, type PythonClient } from "../../python/client";
 import { explainError } from "../../python/explain";
+import type { PackageName } from "../../python/packages";
 import type { CheckReport, CheckResult, DataFiles, PythonError } from "../../python/runtime";
 import ConfirmDialog from "../progress/ConfirmDialog";
 import CodeEditor from "./CodeEditor";
@@ -17,6 +18,7 @@ export type ExerciseData = {
   solution: string;
   checks: string;
   files: DataFiles;
+  packages: PackageName[];
   hints: string[];
   messages: Record<string, string>;
 };
@@ -35,7 +37,7 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
   const { progress, ready } = useProgress();
   const lab = progress.labs[data.id];
   const code = lab?.code ?? data.starter;
-  const { phase, busy, output, result, start } = usePythonTask(python, data.checks, data.files);
+  const { phase, busy, output, result, start } = usePythonTask(python, data);
   const [hintCount, setHintCount] = useState(0);
   const [resetting, setResetting] = useState(false);
   const helpId = useId();
@@ -104,7 +106,9 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
       </div>
 
       <div role="status" className="mt-4 min-h-[1lh] font-bold">
-        {statusText(phase, result, output.text !== "", text)}
+        {phase === "loading" && data.packages.length > 0
+          ? text.loadingPackages
+          : statusText(phase, result, output.text !== "", text)}
       </div>
       {outcome?.status === "load-failed" && (
         <div className="mt-3">
@@ -128,6 +132,12 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
           {output.cut && <p className="mt-2">{text.outputCut}</p>}
         </div>
       )}
+      {finished?.notices.map(({ line }) => (
+        <div key={line} className="mt-4 border-s-8 border-line bg-mist px-5 py-4">
+          <p className="font-bold">{text.noticeOnLine(line)}</p>
+          <p className="mt-2">{text.ignoredChange}</p>
+        </div>
+      ))}
       {finished?.error && <ErrorDetails error={finished.error} code={result!.code} text={text} context={data.title} />}
       {reports.length > 0 && (
         <ul role="list" className="mt-4 space-y-2">

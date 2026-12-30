@@ -73,6 +73,8 @@ export const es: Dictionary = {
   stop: "Detener",
   tryAgain: "Reintentar",
   loadingPython: "Cargando Python. La primera vez puede tardar un poco.",
+  loadingPackages:
+    "Cargando Python y sus herramientas de datos. La primera vez puede tardar un minuto o más con una conexión lenta.",
   running: "Ejecutando tu código.",
   runningLong: "Está tardando mucho. Es posible que tu código tenga un bucle sin fin. Pulsa Detener para terminarlo.",
   finished: "Tu código terminó.",
@@ -100,6 +102,9 @@ export const es: Dictionary = {
   resetConfirm: "Restablecer",
   error: "Error",
   errorOnLine: (line) => `Error en la línea ${line}`,
+  noticeOnLine: (line) => `La línea ${line} no cambió la tabla`,
+  ignoredChange:
+    "Esta línea cambió una copia, así que la tabla original sigue igual. Para cambiar la tabla, elige las filas y la columna en un solo paso con .loc, o guarda el resultado de nuevo en la columna.",
   errors: {
     syntax:
       "Python no puede leer esta línea. Busca dos puntos, comillas o paréntesis que falten, en esta línea o en la anterior.",
@@ -112,6 +117,12 @@ export const es: Dictionary = {
     index: "La lista no tiene ningún elemento en esta posición. Las posiciones empiezan en 0, así que la última es la longitud de la lista menos 1.",
     division: "El código divide entre cero, y eso no tiene resultado. Revisa el valor que va después del signo /.",
     key: "El diccionario no tiene esta clave. Revisa la ortografía, incluidas las mayúsculas y los espacios.",
+    column: "La tabla no tiene nada con este nombre. Compáralo con los nombres de las columnas de la tabla, incluidas las mayúsculas y los espacios.",
+    condition:
+      "Las condiciones sobre una columna completa llevan sus propios signos. Usa & en lugar de and, | en lugar de or y ~ en lugar de not, y pon cada condición entre sus propios paréntesis. Un if no puede revisar una columna completa de una vez.",
+    length: "Los dos lados no tienen la misma cantidad de valores. Revisa cuántos tiene cada uno. Una columna nueva necesita un valor por cada fila de la tabla.",
+    columnType:
+      "Este cálculo necesita números, pero al menos una columna o un array contiene texto. Revisa el tipo de cada columna y elige solo las que tienen números.",
     file: "No hay ningún archivo con este nombre. Compáralo con los nombres de los archivos que muestra el ejercicio, incluida la terminación, por ejemplo .csv.",
     attribute: "Este valor no tiene lo que aparece después del punto. Revisa la ortografía y que el valor sea del tipo que esperas. Por ejemplo, un texto tiene lower(), pero una lista no.",
     module: "Python no encuentra este módulo, o el nombre que importas de él. Revisa la ortografía después de import.",

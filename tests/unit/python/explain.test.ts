@@ -1,12 +1,12 @@
-import { loadPyodide } from "pyodide";
 import { beforeAll, expect, test } from "vitest";
 import { ui } from "../../../src/i18n";
 import { explainError } from "../../../src/python/explain";
-import { createRunner, type PythonRunner } from "../../../src/python/runtime";
+import type { PythonRunner } from "../../../src/python/runtime";
+import { loadPython } from "./load";
 
 let python: PythonRunner;
 beforeAll(async () => {
-  python = createRunner(await loadPyodide());
+  python = await loadPython();
 }, 60_000);
 
 test.each([

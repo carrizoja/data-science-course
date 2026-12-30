@@ -157,3 +157,29 @@ test("a failed download offers a retry that works", async ({ page, context }) =>
   await expect(page.getByRole("region", { name: "Output" })).toHaveText("5\n");
   await expect(editor(page)).toHaveText("print(5)");
 });
+
+test("a student uses a table, and an ignored change is pointed out", async ({ page }) => {
+  await page.goto("/learn/english-only/alone/");
+  const exercise = page.locator("[data-exercise]", { hasText: "Read a table with pandas" });
+  const press = (name: string) => exercise.getByRole("button", { name, exact: true }).click();
+  const type = async (code: string) => {
+    await exercise.getByRole("textbox").click();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.insertText(code);
+  };
+  const read = 'import pandas as pd\ndf = pd.read_csv("sales.csv")\n';
+
+  await type(`${read}df[df["units"] > 3]["price"] = 0\nprint(df)`);
+  await press("Run");
+  await expect(exercise.getByText("Loading Python and its data tools.")).toBeVisible();
+  await expect(exercise.getByText("Line 3 did not change the table")).toBeVisible();
+  await expect(exercise.getByRole("region", { name: /^Output/ })).toContainText("juice    4.0    3.0");
+  await expectAccessible(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+
+  await type(`${read}total = df["units"].sum()`);
+  await press("Check");
+  await expect(exercise.getByText("All checks passed.")).toBeVisible();
+  await expect(exercise.getByText("did not change the table")).toHaveCount(0);
+});

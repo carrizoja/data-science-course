@@ -87,6 +87,7 @@ export async function exerciseData(lab: LabData & { id: string }, locale: Locale
     solution: solution!,
     checks: checks!,
     files: await readLabFiles(folder),
+    packages: lab.packages ?? [],
     hints: lab.hints.map((hint) => pick(hint, locale)),
     messages: Object.fromEntries(Object.entries(lab.messages).map(([id, message]) => [id, pick(message, locale)])),
   };

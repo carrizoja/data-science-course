@@ -23,6 +23,7 @@ test.each([
   ["lesson without goals", lessonSchema, { ...lesson, goals: [] }],
   ["lesson with an unknown field", lessonSchema, { ...lesson, minuts: 5 }],
   ["lab with an unknown kind", labSchema, { ...lab, kind: "exam" }],
+  ["lab with an unknown package", labSchema, { ...lab, packages: ["scipy"] }],
   ["lab without messages", labSchema, { ...lab, messages: {} }],
   ["lab with empty English text", labSchema, { ...lab, title: { en: "", es: "x" } }],
   ["quiz with fewer than 8 questions", quizSchema, { questions: quiz.questions.slice(0, 7) }],

@@ -1,0 +1,22 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Read a table with pandas"
+  },
+  "instructions": {
+    "en": "Store the sum of the units in total."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Use a method."
+    }
+  ],
+  "messages": {
+    "calculates-total": {
+      "en": "Calculate the sum from the file."
+    }
+  }
+}

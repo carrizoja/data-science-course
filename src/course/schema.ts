@@ -1,5 +1,6 @@
 import { z } from "astro/zod";
 import { locales } from "../i18n/locale";
+import { packageNames } from "../python/packages";
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase words joined with hyphens");
 const minutes = z.number().int().positive();
@@ -39,6 +40,8 @@ export const labSchema = z.strictObject({
   kind: z.enum(["practice", "graded"]),
   title: localized,
   instructions: localized,
+  /** Python packages that the exercise uses. They are downloaded when a student first runs it. */
+  packages: z.array(z.enum(packageNames)).min(1).optional(),
   hints: z.array(localized).min(1),
   /** Text shown for each check, keyed by the ID the check returns. */
   messages: z
