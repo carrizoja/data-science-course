@@ -6,7 +6,7 @@ You are a coding agent taking over this project. The platform, Module 1, and Mod
 
 Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
 
-The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The active change is `add-module-2-python-for-data`: Module 2, plus data files and clearer check errors in exercises. The owner approved its plan on 2026-12-30.
+The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The second change, `add-module-2-python-for-data`, is also finished and archived: Module 2, plus data files and clearer check errors in exercises. There is no active change. The next one is Module 3, which needs a proposal that the owner approves.
 
 ## Current state
 
@@ -20,17 +20,17 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
 - All 47 tasks of the first change are done. The owner follow-ups are under "Waiting on the owner" below.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
-- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. The active change is in `openspec/changes/add-module-2-python-for-data/`.
+- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. There is no active change.
 
 ## What is left
 
-All tasks of `add-module-2-python-for-data` are done. The platform and English pull requests are merged. Merge the third one (`feat/module-2-spanish`: Spanish and integration checks), then archive the change and propose Module 3. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+Modules 1 and 2 are published in English and Spanish. Next, propose Module 3 (NumPy and pandas) as a new OpenSpec change, and ask the owner to approve it before you build anything. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
 ## Read these first
 
-For the active change, read `proposal.md`, `design.md`, `specs/`, and `tasks.md` in `openspec/changes/add-module-2-python-for-data/`. For background, the current requirements are in `openspec/specs/*/spec.md`, and the files of the first change are under `openspec/changes/archive/2026-12-30-add-course-platform-and-module-1/`.
+Run `openspec list` to find the active change, and read its files in the order below. For background, the finished changes are under `openspec/changes/archive/`: `2026-12-30-add-course-platform-and-module-1` for the platform, and `2026-12-30-add-module-2-python-for-data` as the model for a new module.
 
 | Order | File | What it tells you |
 |---|---|---|
@@ -120,6 +120,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** Copied the requirements of `add-module-2-python-for-data` to `openspec/specs/` (2 added, 7 changed) and archived the change. Updated this file and `.github/copilot-instructions.md` to match. No code changes. `openspec validate --all --strict` passes. Next: owner follow-ups, then a proposal for Module 3.
 
 - **2026-12-30, Claude Code:** Groups 4 and 5 done, so all tasks of `add-module-2-python-for-data` are finished. Module 2 is in Spanish; a script copied the code blocks from the English lessons, so they are identical. Lessons and labs explain English column names in Spanish. The real-content browser tests now complete both modules in each language, check every Module 2 page, and load progress saved before Module 2 that includes removed items. Type check, 244 unit tests, build, and all three browser suites (148, 80, and 6 tests) pass. Next: the owner opens and merges the pull request, then archive the change. A fluent speaker still has to review the Spanish.
 

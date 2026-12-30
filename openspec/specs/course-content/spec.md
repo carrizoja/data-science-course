@@ -21,6 +21,10 @@ The course outline SHALL list every published module in order, with its lessons,
 - **THEN** Module 1 appears with its five lessons, graded lab, and quiz in teaching order
 - **AND** each item links to its page
 
+#### Scenario: Outline has two modules
+- **WHEN** a student opens the course outline after Module 2 is published
+- **THEN** Module 2 appears after Module 1 with its six lessons, graded lab, and quiz in teaching order
+
 ### Requirement: Lessons are open in any order
 The system SHALL let students open any published lesson, lab, or quiz without completing earlier items.
 
@@ -46,6 +50,10 @@ Each lesson, graded lab, and quiz page SHALL link to the previous and next items
 #### Scenario: Student is on the first item
 - **WHEN** a student views the first lesson of the course
 - **THEN** no previous link is shown
+
+#### Scenario: Student finishes a module
+- **WHEN** a student follows the next link on the Module 1 quiz page
+- **THEN** the first lesson of Module 2 opens
 
 ### Requirement: Lesson text works without scripts
 Lesson text, code examples, and navigation SHALL be readable and usable when JavaScript is unavailable. Interactive areas SHALL explain that they need JavaScript.
