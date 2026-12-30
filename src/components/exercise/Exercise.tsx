@@ -4,7 +4,7 @@ import { recordCheck, saveCode } from "../../progress/labs";
 import { progressStore, useProgress } from "../../progress/use-progress";
 import { python as sharedPython, type PythonClient } from "../../python/client";
 import { explainError } from "../../python/explain";
-import type { CheckReport, CheckResult, PythonError } from "../../python/runtime";
+import type { CheckReport, CheckResult, DataFiles, PythonError } from "../../python/runtime";
 import ConfirmDialog from "../progress/ConfirmDialog";
 import CodeEditor from "./CodeEditor";
 import { usePythonTask, type Action, type TaskResult } from "./usePythonTask";
@@ -16,6 +16,7 @@ export type ExerciseData = {
   starter: string;
   solution: string;
   checks: string;
+  files: DataFiles;
   hints: string[];
   messages: Record<string, string>;
 };
@@ -34,7 +35,7 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
   const { progress, ready } = useProgress();
   const lab = progress.labs[data.id];
   const code = lab?.code ?? data.starter;
-  const { phase, busy, output, result, start } = usePythonTask(python, data.checks);
+  const { phase, busy, output, result, start } = usePythonTask(python, data.checks, data.files);
   const [hintCount, setHintCount] = useState(0);
   const [resetting, setResetting] = useState(false);
   const helpId = useId();
@@ -60,6 +61,20 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
 
   return (
     <div lang={locale} className="mt-4">
+      {Object.entries(data.files).map(([name, contents]) => (
+        <div key={name} className="mb-4">
+          <p className="font-bold">{text.dataFile(name)}</p>
+          <pre
+            lang="en"
+            className="code mt-2 max-h-80 overflow-auto"
+            tabIndex={0}
+            role="region"
+            aria-label={`${text.dataFile(name)}: ${data.title}`}
+          >
+            <code>{contents}</code>
+          </pre>
+        </div>
+      ))}
       {mounted ? (
         <CodeEditor
           value={code}
@@ -182,14 +197,23 @@ function Control({ onClick, off, secondary = false, children }: ControlProps) {
   );
 }
 
-function ErrorDetails({ error, code, text }: { error: PythonError; code: string; text: Dictionary }) {
+type ErrorDetailsProps = {
+  error: PythonError;
+  code: string;
+  text: Dictionary;
+  /** Text of the check that failed. Several checks can show the same line, and each region needs its own name. */
+  check?: string;
+};
+
+function ErrorDetails({ error, code, text, check }: ErrorDetailsProps) {
   const explanation = explainError(error, text);
   const line = error.line === null ? undefined : code.split("\n")[error.line - 1];
+  const title = error.line === null ? text.error : text.errorOnLine(error.line);
   return (
     <div className="mt-4 border-s-8 border-ink bg-mist px-5 py-4">
-      <p className="font-bold">{error.line === null ? text.error : text.errorOnLine(error.line)}</p>
+      <p className="font-bold">{title}</p>
       {line !== undefined && (
-        <pre data-error-line className="mt-2 overflow-x-auto font-mono text-base" tabIndex={0} role="region" aria-label={text.errorOnLine(error.line!)}>
+        <pre data-error-line className="mt-2 overflow-x-auto font-mono text-base" tabIndex={0} role="region" aria-label={check ? `${title}: ${check}` : title}>
           <code>{line}</code>
         </pre>
       )}
@@ -215,7 +239,9 @@ function Report({ report, message, lang, code, text }: ReportProps) {
         <span className="font-bold">{report.passed ? text.checkPassed : text.checkFailed}</span>{" "}
         <span lang={lang}>{message}</span>
         {report.problem?.type === "missing-variable" && <p>{text.missingVariable(report.problem.name)}</p>}
-        {report.problem?.type === "student-error" && <ErrorDetails error={report.problem.error} code={code} text={text} />}
+        {report.problem?.type === "student-error" && (
+          <ErrorDetails error={report.problem.error} code={code} text={text} check={message} />
+        )}
       </div>
     </li>
   );

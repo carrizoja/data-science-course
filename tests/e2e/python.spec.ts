@@ -53,6 +53,22 @@ test("code can be checked", async ({ page }) => {
   });
 });
 
+test("code reads its own files, and another exercise cannot open them", async ({ page }) => {
+  const read = 'print(open("sales.csv").read())';
+  const result = await page.evaluate(async (code) => {
+    let output = "";
+    const events = { onOutput: (text: string) => (output += text) };
+    const first = await window.python.run(code, events, { "sales.csv": "Bogotá,3" });
+    const second = await window.python.run(code, {}, { "other.csv": "" });
+    return { output, first, second };
+  }, read);
+  expect(result).toMatchObject({
+    output: "Bogotá,3\n",
+    first: { result: { error: null } },
+    second: { result: { error: { type: "FileNotFoundError", line: 1 } } },
+  });
+});
+
 test("an endless loop leaves the page responsive and can be stopped", async ({ page }) => {
   await start(page, 'print("before")\nwhile True: pass');
   await waitFor(page, "before\n");

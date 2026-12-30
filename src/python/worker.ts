@@ -1,9 +1,9 @@
 import { version } from "pyodide/package.json";
 import { basePath } from "../config/base-path";
-import { createRunner, type CheckResult, type PythonRunner, type RunResult } from "./runtime";
+import { createRunner, type CheckResult, type DataFiles, type PythonRunner, type RunResult } from "./runtime";
 
 /** `checks` is the source of the lab's checks. Without it, the code only runs. */
-export type WorkerRequest = { code: string; checks?: string };
+export type WorkerRequest = { code: string; checks?: string; files: DataFiles };
 
 export type WorkerMessage =
   /** Python is ready and the code starts. */
@@ -37,7 +37,7 @@ function wasmFailure(): Promise<never> {
   });
 }
 
-self.onmessage = async ({ data: { code, checks } }: MessageEvent<WorkerRequest>) => {
+self.onmessage = async ({ data: { code, checks, files } }: MessageEvent<WorkerRequest>) => {
   try {
     runner ??= await load();
   } catch (error) {
@@ -47,7 +47,8 @@ self.onmessage = async ({ data: { code, checks } }: MessageEvent<WorkerRequest>)
   send({ type: "started" });
   try {
     const onOutput = (text: string, cut: boolean) => send({ type: "output", text, cut });
-    const result = checks === undefined ? runner.run(code, onOutput) : runner.check(code, checks, onOutput);
+    const result =
+      checks === undefined ? runner.run(code, onOutput, files) : runner.check(code, checks, onOutput, files);
     send({ type: "finished", result });
   } catch (error) {
     // Errors in student code are results. This is a failure of Python itself or of the lab's checks.

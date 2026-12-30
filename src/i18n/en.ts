@@ -62,6 +62,7 @@ export const en = {
   goalsTitle: "In this lesson you will",
   practice: "Practice",
   starterCode: "Starter code",
+  dataFile: (name: string) => `Data file ${name}`,
   codeEditor: "Code editor",
   editorHelp: "Press Tab to leave the editor. To indent a line, type four spaces or press Ctrl + ] (Cmd + ] on a Mac).",
   run: "Run",

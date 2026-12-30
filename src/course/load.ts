@@ -5,6 +5,7 @@ import { localePath, pick, ui, type Locale } from "../i18n";
 import type { ExerciseData } from "../components/exercise/Exercise";
 import type { QuizData } from "../components/quiz/Quiz";
 import { contentRoot } from "./content-root";
+import { readLabFiles } from "./lab-files";
 import { courseItems, sortModules, type CourseItem, type ItemLink } from "./order";
 import type { LabData, QuizData as QuizContent } from "./schema";
 import { validateCourse, type CourseData, type CourseModule } from "./validate";
@@ -76,7 +77,8 @@ export async function courseLinks(course: Course, locale: Locale): Promise<ItemL
 
 /** Everything the exercise component needs, with text in one language. */
 export async function exerciseData(lab: LabData & { id: string }, locale: Locale): Promise<ExerciseData> {
-  const read = async (file: string) => (await readFile(join(contentRoot, "labs", lab.id, file), "utf8")).trimEnd();
+  const folder = join(contentRoot, "labs", lab.id);
+  const read = async (file: string) => (await readFile(join(folder, file), "utf8")).trimEnd();
   const [starter, solution, checks] = await Promise.all(["starter.py", "solution.py", "checks.py"].map(read));
   return {
     id: lab.id,
@@ -84,6 +86,7 @@ export async function exerciseData(lab: LabData & { id: string }, locale: Locale
     starter: starter!,
     solution: solution!,
     checks: checks!,
+    files: await readLabFiles(folder),
     hints: lab.hints.map((hint) => pick(hint, locale)),
     messages: Object.fromEntries(Object.entries(lab.messages).map(([id, message]) => [id, pick(message, locale)])),
   };

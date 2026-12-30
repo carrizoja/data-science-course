@@ -1,9 +1,11 @@
+import type { DataFiles } from "../../../src/python/runtime";
 import type { Outcome, PythonClient, RunEvents } from "../../../src/python/client";
 
 /** A Python client that tests control step by step. */
 export class FakePython implements PythonClient {
   events: RunEvents = {};
   code = "";
+  files: DataFiles | undefined;
   runs = 0;
   private listeners = new Set<() => void>();
   private resolve: ((outcome: Outcome<any>) => void) | undefined;
@@ -15,8 +17,9 @@ export class FakePython implements PythonClient {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
   };
-  run = (code: string, events: RunEvents = {}) => this.start(code, events);
-  check = (code: string, _checks: string, events: RunEvents = {}) => this.start(code, events);
+  run = (code: string, events: RunEvents = {}, files?: DataFiles) => this.start(code, events, files);
+  check = (code: string, _checks: string, events: RunEvents = {}, files?: DataFiles) =>
+    this.start(code, events, files);
   stop = () => this.finish({ status: "stopped" });
 
   finish(outcome: Outcome<any>) {
@@ -26,9 +29,10 @@ export class FakePython implements PythonClient {
     resolve?.(outcome);
   }
 
-  private start(code: string, events: RunEvents): Promise<Outcome<any>> {
+  private start(code: string, events: RunEvents, files?: DataFiles): Promise<Outcome<any>> {
     if (this.busy) throw new Error("Already running");
     this.code = code;
+    this.files = files;
     this.events = events;
     this.runs++;
     const done = new Promise<Outcome<any>>((resolve) => (this.resolve = resolve));

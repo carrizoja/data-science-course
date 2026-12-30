@@ -9,12 +9,12 @@
 
 ## 2. Data files in exercises
 
-- [ ] 2.1 Rebuild the working folder with the given files before every execution, and verify runner tests cover reading, overwriting, an extra file left by an earlier run, and a lab without files
-- [ ] 2.2 Add `rerun_with_files` for checks, and verify tests cover changed contents and an unknown file name
-- [ ] 2.3 Read `files/` from lab folders and enforce the limits on number, size, encoding, and names, and verify the content tests report each violation
-- [ ] 2.4 Pass files through the client and worker, and verify a browser test reads a file in Chromium and WebKit and that another exercise on the page cannot open it
-- [ ] 2.5 Show files in the exercise, and verify browser tests cover keyboard scrolling, axe, and a 320-pixel screen with a long line
-- [ ] 2.6 Load files in the lab test, add a fixture lab that uses one, and document data files, `rerun_with_files`, and function checks in the authoring guide, and verify all Module 1 labs still pass
+- [x] 2.1 Rebuild the working folder with the given files before every execution, and verify runner tests cover reading, overwriting, an extra file left by an earlier run, and a lab without files
+- [x] 2.2 Add `rerun_with_files` for checks, and verify tests cover changed contents and an unknown file name
+- [x] 2.3 Read `files/` from lab folders and enforce the limits on number, size, encoding, and names, and verify the content tests report each violation
+- [x] 2.4 Pass files through the client and worker, and verify a browser test reads a file in Chromium and WebKit and that another exercise on the page cannot open it
+- [x] 2.5 Show files in the exercise, and verify browser tests cover keyboard scrolling, axe, and a 320-pixel screen with a long line
+- [x] 2.6 Load files in the lab test, add a fixture lab that uses one, and document data files, `rerun_with_files`, and function checks in the authoring guide, and verify all Module 1 labs still pass
 
 ## 3. Module 2 in English
 

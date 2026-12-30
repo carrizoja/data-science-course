@@ -13,7 +13,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
 - Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build Module 1. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
-- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
+- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
 - It is a Git repository. All finished work is merged into `main`. The remote `origin` is a public GitHub repository, and every push to `main` is published to `https://carrizoja.github.io/data-science-course/` after the tests pass.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
@@ -119,6 +119,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** Groups 1 and 2 of `add-module-2-python-for-data` done: student errors are shown inside the failed check, four more errors are explained, and labs can include data files. The fixture lab `numbers-practice` now uses a CSV file. Type check, 221 unit tests, and all three browser suites (148, 46, and 6 tests) pass. A check that compares only the output passes when a rerun prints the right answer and then fails, so compare `error` too when that matters. To run the browser suites at the same time, give each its own copy of the project, because Astro's content cache is shared. Next: task 3.1.
 
 - **2026-12-30, Claude Code:** Planned Module 2 as `add-module-2-python-for-data`; the owner approved it. No code changes. `openspec validate --all --strict` passes. Next: task 1.1.
 

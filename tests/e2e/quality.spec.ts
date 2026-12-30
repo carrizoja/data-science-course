@@ -6,6 +6,7 @@ const pages = [
   "/",
   "/course/",
   "/learn/first-steps/hello/",
+  "/learn/first-steps/numbers/",
   "/learn/first-steps/lab/",
   "/learn/first-steps/quiz/",
   "/es/",

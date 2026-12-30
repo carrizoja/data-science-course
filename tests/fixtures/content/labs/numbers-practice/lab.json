@@ -5,19 +5,23 @@
     "es": "Work with numbers (es)"
   },
   "instructions": {
-    "en": "Print the word Hello.",
-    "es": "Muestra la palabra Hello."
+    "en": "Print the sum of the units in sales.csv.",
+    "es": "Muestra la suma de units en sales.csv."
   },
   "hints": [
     {
-      "en": "Use print.",
-      "es": "Usa print."
+      "en": "Use csv.DictReader.",
+      "es": "Usa csv.DictReader."
     }
   ],
   "messages": {
-    "prints-hello": {
-      "en": "Print Hello.",
-      "es": "Muestra Hello."
+    "prints-total": {
+      "en": "Print the sum of the units.",
+      "es": "Muestra la suma de units."
+    },
+    "uses-file": {
+      "en": "Calculate the sum from the file.",
+      "es": "Calcula la suma a partir del archivo."
     }
   }
 }

@@ -14,6 +14,7 @@ const data: ExerciseData = {
   starter: "# Start",
   solution: 'print("solved")',
   checks: "",
+  files: {},
   hints: ["First hint", "Second hint"],
   messages: { "prints-hello": "Print Hello.", "uses-score": "Use the score." },
 };
@@ -236,6 +237,25 @@ describe("checking", () => {
     expect(screen.getByText("Show a sample solution")).toBeTruthy();
     expect(screen.getByText(data.solution)).toBeTruthy();
   });
+});
+
+test("data files are shown and given to the code", async () => {
+  const files = { "sales.csv": "city, units\nLima, 3\n" };
+  show({ files });
+  expect(screen.getByText("Data file sales.csv")).toBeTruthy();
+  const region = screen.getByRole("region", { name: "Data file sales.csv: Title" });
+  expect(region.textContent).toBe(files["sales.csv"]);
+  expect(region.tabIndex).toBe(0);
+  for (const action of ["Run", "Check"]) {
+    await click(action);
+    expect(python.files).toEqual(files);
+    await finished();
+  }
+});
+
+test("an exercise without data files shows no file area", () => {
+  show();
+  expect(screen.queryByText(/Data file/)).toBeNull();
 });
 
 test("hints appear one at a time", async () => {

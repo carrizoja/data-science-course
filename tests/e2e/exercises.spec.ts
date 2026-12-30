@@ -51,6 +51,33 @@ test("a student runs, fixes, checks, and passes an exercise", async ({ page }) =
   expect(await overflow()).toBe(0);
 });
 
+test("a student reads a data file, sees why a check failed, and passes", async ({ page }) => {
+  await page.goto("/learn/first-steps/numbers/");
+  const file = page.getByRole("region", { name: /^Data file sales\.csv/ });
+  await expect(file).toContainText("coffee,3");
+  await file.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => file.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+
+  const program = (total: string) => `import csv\ntotal = 0\nfor row in csv.DictReader(open("sales.csv")):\n${total}\nprint(total)`;
+  // Works for the file on the page, but not for the shorter file that the check uses.
+  await write(page, program("    total = total + int(row['units'])\n1 / (total // 100)"));
+  await button(page, "Check").click();
+  await expect(page.getByText("1 of 2 checks passed.")).toBeVisible();
+  const failed = page.locator("li", { hasText: "Not passed:" });
+  await expect(failed).toContainText("Calculate the sum from the file.");
+  await expect(failed).toContainText("Error on line 5");
+  await expect(failed).toContainText("ZeroDivisionError");
+  await expectAccessible(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+
+  await write(page, program("    total = total + int(row['units'])"));
+  await button(page, "Check").click();
+  await expect(page.getByText("All checks passed.")).toBeVisible();
+});
+
 test("an endless loop can be stopped from the page", async ({ page }) => {
   await page.goto(lesson);
   await write(page, "while True: pass");

@@ -64,6 +64,7 @@ export const es: Dictionary = {
   goalsTitle: "En esta lección vas a",
   practice: "Práctica",
   starterCode: "Código inicial",
+  dataFile: (name) => `Archivo de datos ${name}`,
   codeEditor: "Editor de código",
   editorHelp:
     "Pulsa Tab para salir del editor. Para añadir sangría a una línea, escribe cuatro espacios o pulsa Ctrl + ] (Cmd + ] en Mac).",
