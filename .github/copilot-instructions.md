@@ -1,12 +1,12 @@
 # Instructions for GitHub Copilot
 
-You are implementing the OpenSpec change `add-course-platform-and-module-1`: a bilingual data science course site for people who have never programmed. You are the only agent working on it. Other tools, such as OpenCode, can follow these instructions too.
+This project is a bilingual data science course site for people who have never programmed. You are the only agent working on it. Other tools, such as OpenCode, can follow these instructions too.
 
-Groups 1 to 9 are done. All tasks in `tasks.md` are complete; the remaining items are the owner follow-ups under "Workflow follow-up".
+The first OpenSpec change, `add-course-platform-and-module-1`, is finished and archived in `openspec/changes/archive/2026-12-30-add-course-platform-and-module-1/`. Run `openspec list` to find the active change. If there is none, ask the owner before you build anything.
 
 ## Before you write code
 
-1. Start from the branch `feat/course-platform-module-1`. `main` has only early planning files. The branch must contain the commit `feat: let students run, check, and reset exercises and graded labs`. If it does not, stop and ask the owner to push.
+1. Create a feature branch from an up-to-date `main`.
 2. Read `HANDOFF.md`, then the files it lists under "Read these first".
 3. Set up and confirm that everything passes before you change anything:
 
@@ -30,7 +30,7 @@ Groups 1 to 9 are done. All tasks in `tasks.md` are complete; the remaining item
   npm run check
   npm test
   npm run test:e2e
-  openspec validate add-course-platform-and-module-1 --strict
+  openspec validate --all --strict
   ```
 
 - Commit each finished piece of behavior with its tests and documentation, using Conventional Commits. Do not add `Co-Authored-By` or other AI attribution.
@@ -39,7 +39,7 @@ Groups 1 to 9 are done. All tasks in `tasks.md` are complete; the remaining item
 ## Limits
 
 - Do not merge, deploy, archive the change, or commit to `main`.
-- Do not push unless the owner asks. If you run as the cloud agent, use your own branch and a draft pull request that targets `feat/course-platform-module-1`.
+- Do not push unless the owner asks. If you run as the cloud agent, use your own branch and a draft pull request that targets `main`.
 - Do not build anything listed as out of scope in `proposal.md`.
 - Do not weaken a test, a schema, or `validateCourse` to make a check pass.
 - Do not run `npm audit fix --force`. It downgrades Astro.
@@ -63,7 +63,9 @@ Groups 1 to 9 are done. All tasks in `tasks.md` are complete; the remaining item
 | Exercise in a lesson | `<Exercise id="lab-id" />` in the MDX file |
 | Colors, type, buttons, code areas | `src/styles/global.css`. Do not add new colors without a reason |
 
-## Notes for each group
+## Notes from the first change
+
+These groups are finished. The notes on content, quizzes, and translation still apply to new modules.
 
 **Group 6, quizzes**
 - Save results under the module ID: `quizzes[moduleId] = { bestScore, passedAt }`. `bestScore` is a percentage from 0 to 100 that is not rounded, so compare it with 70 directly.
@@ -73,7 +75,7 @@ Groups 1 to 9 are done. All tasks in `tasks.md` are complete; the remaining item
 - Remove the "not ready yet" message from the quiz page, and delete `notReady` from both dictionaries. Keep the `<noscript>` message.
 
 **Group 7, Module 1 in English**
-- Real content goes in `src/content/`, with the same structure as `tests/fixtures/content/`. Use the module ID `python-basics`. The folder does not exist yet.
+- Real content goes in `src/content/`, with the same structure as `tests/fixtures/content/`. Use the module ID `python-basics`.
 - Each lab folder needs `lab.json`, `starter.py`, `solution.py`, `checks.py`, another correct solution in `accepted/`, and a wrong answer in `rejected/`. `npm test` runs them all with real Python.
 - A check is a function that takes `result` and returns `True` or `False`. `prints_total` uses the message `prints-total`. `result` has `output`, `variables`, `tree`, `error`, and `rerun(name=value)`. See decision 6 in `design.md`.
 - For decisions and loops, use `rerun` with other values, and put a hard-coded answer in `rejected/`.
@@ -90,4 +92,4 @@ Groups 1 to 9 are done. All tasks in `tasks.md` are complete; the remaining item
 
 ## When you finish
 
-Report what works, the result of each check, and anything that is still open. Leave the items under "Workflow follow-up" in `tasks.md` to the owner.
+Report what works, the result of each check, and anything that is still open. Leave the items under "Waiting on the owner" in `HANDOFF.md` to the owner.
