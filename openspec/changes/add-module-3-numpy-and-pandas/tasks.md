@@ -19,8 +19,8 @@
 
 ## 3. Module 3 in English
 
-- [ ] 3.1 Create the module file and write lesson 1, NumPy Arrays, with at least two exercises, and verify the lab tests pass
-- [ ] 3.2 Write lesson 2, Your First DataFrame, with at least two exercises, and verify answers copied from the file fail the lab tests
+- [x] 3.1 Create the module file and write lesson 1, NumPy Arrays, with at least two exercises, and verify the lab tests pass
+- [x] 3.2 Write lesson 2, Your First DataFrame, with at least two exercises, and verify answers copied from the file fail the lab tests
 - [ ] 3.3 Write lesson 3, Choosing Rows and Columns, with three exercises, and verify the lab tests pass
 - [ ] 3.4 Write lesson 4, New Columns and Sorting, with at least two exercises, and verify an answer that changes only a filtered copy fails the lab tests
 - [ ] 3.5 Write lesson 5, Missing Values, with at least two exercises, and verify an answer that treats missing values as 0 fails the lab tests
