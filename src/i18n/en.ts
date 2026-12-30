@@ -104,6 +104,7 @@ export const en = {
       "The spaces at the start of the line are not what Python expects. Lines inside an if, a loop, or a function need four more spaces, and lines that belong together must start at the same place.",
     name: "Python does not know this name. Check the spelling, including capital letters, and make sure the variable was created on an earlier line. Text needs quotes around it.",
     type: "This operation does not work with these types of values. For example, you cannot add text and a number. Convert one of them with str(), int(), or float().",
+    arguments: "The call does not give the function the number of values it needs. Compare the values between the parentheses of the call with the parameters after def.",
     value: 'The type is right, but the value cannot be used here. For example, int("hello") fails because "hello" is not a number.',
     index: "The list has no item at this position. Positions start at 0, so the last one is the length of the list minus 1.",
     division: "The code divides by zero, which has no answer. Check the value after the / sign.",

@@ -121,18 +121,18 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
             className="max-h-80 overflow-auto bg-ink px-5 py-3 font-mono text-base text-white"
             tabIndex={0}
             role="region"
-            aria-label={text.sampleOutput}
+            aria-label={`${text.sampleOutput}: ${data.title}`}
           >
             {output.text}
           </pre>
           {output.cut && <p className="mt-2">{text.outputCut}</p>}
         </div>
       )}
-      {finished?.error && <ErrorDetails error={finished.error} code={result!.code} text={text} />}
+      {finished?.error && <ErrorDetails error={finished.error} code={result!.code} text={text} context={data.title} />}
       {reports.length > 0 && (
         <ul role="list" className="mt-4 space-y-2">
           {reports.map((report) => (
-            <Report key={report.id} report={report} message={data.messages[report.id]} lang={contentLocale} code={result!.code} text={text} />
+            <Report key={report.id} report={report} message={data.messages[report.id]} lang={contentLocale} code={result!.code} text={text} title={data.title} />
           ))}
         </ul>
       )}
@@ -201,11 +201,11 @@ type ErrorDetailsProps = {
   error: PythonError;
   code: string;
   text: Dictionary;
-  /** Text of the check that failed. Several checks can show the same line, and each region needs its own name. */
-  check?: string;
+  /** Where the error is shown. A page can show the same line number several times, and each region needs its own name. */
+  context: string;
 };
 
-function ErrorDetails({ error, code, text, check }: ErrorDetailsProps) {
+function ErrorDetails({ error, code, text, context }: ErrorDetailsProps) {
   const explanation = explainError(error, text);
   const line = error.line === null ? undefined : code.split("\n")[error.line - 1];
   const title = error.line === null ? text.error : text.errorOnLine(error.line);
@@ -213,7 +213,7 @@ function ErrorDetails({ error, code, text, check }: ErrorDetailsProps) {
     <div className="mt-4 border-s-8 border-ink bg-mist px-5 py-4">
       <p className="font-bold">{title}</p>
       {line !== undefined && (
-        <pre data-error-line className="mt-2 overflow-x-auto font-mono text-base" tabIndex={0} role="region" aria-label={check ? `${title}: ${check}` : title}>
+        <pre data-error-line className="mt-2 overflow-x-auto font-mono text-base" tabIndex={0} role="region" aria-label={`${title}: ${context}`}>
           <code>{line}</code>
         </pre>
       )}
@@ -227,9 +227,17 @@ function ErrorDetails({ error, code, text, check }: ErrorDetailsProps) {
   );
 }
 
-type ReportProps = { report: CheckReport; message: string | undefined; lang: Locale; code: string; text: Dictionary };
+type ReportProps = {
+  report: CheckReport;
+  message: string | undefined;
+  lang: Locale;
+  code: string;
+  text: Dictionary;
+  /** Title of the exercise. */
+  title: string;
+};
 
-function Report({ report, message, lang, code, text }: ReportProps) {
+function Report({ report, message, lang, code, text, title }: ReportProps) {
   return (
     <li className="flex gap-3">
       <span aria-hidden="true" className="font-bold">
@@ -240,7 +248,7 @@ function Report({ report, message, lang, code, text }: ReportProps) {
         <span lang={lang}>{message}</span>
         {report.problem?.type === "missing-variable" && <p>{text.missingVariable(report.problem.name)}</p>}
         {report.problem?.type === "student-error" && (
-          <ErrorDetails error={report.problem.error} code={code} text={text} check={message} />
+          <ErrorDetails error={report.problem.error} code={code} text={text} context={`${title}, ${message}`} />
         )}
       </div>
     </li>

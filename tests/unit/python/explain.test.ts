@@ -16,6 +16,8 @@ test.each([
   ["name", "print(nme)"],
   ["name", "def f():\n    x += 1\nf()"],
   ["type", '"a" + 1'],
+  ["arguments", "def f(a, b):\n    return a\nf(1)"],
+  ["arguments", "def f():\n    return 1\nf(1)"],
   ["value", 'int("a")'],
   ["index", "[1][5]"],
   ["division", "1 / 0"],

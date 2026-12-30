@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Calculate income from a file"
+  },
+  "instructions": {
+    "en": "The file sales.csv has the columns product, price, and units. Calculate the income of the whole file: the price multiplied by the units of every row, added together. Store it in income and print it."
+  },
+  "hints": [
+    {
+      "en": "Values from a file are text. Use float(row[\"price\"]) and int(row[\"units\"]) before you multiply."
+    },
+    {
+      "en": "Start with income = 0 before you open the file, and add to it inside the loop."
+    },
+    {
+      "en": "Print income once, after the loop, without indentation."
+    }
+  ],
+  "messages": {
+    "calculates-the-income": {
+      "en": "Store the total income in income. For this file it is 59.5. Convert the price with float() and the units with int()."
+    },
+    "prints-the-income": {
+      "en": "Print income once, after the loop. Your program prints 59.5."
+    },
+    "reads-the-file": {
+      "en": "Calculate the income from sales.csv instead of writing the number yourself. Your code must work with any file that has the same columns."
+    }
+  }
+}

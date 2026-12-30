@@ -1,0 +1,28 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Print one column"
+  },
+  "instructions": {
+    "en": "The file cities.csv has the columns city, country, and visitors. Read it and print the name of each city, one on each line."
+  },
+  "hints": [
+    {
+      "en": "Start with import csv, and open the file with with open(\"cities.csv\") as file:."
+    },
+    {
+      "en": "Inside the with block, write for row in csv.DictReader(file):."
+    },
+    {
+      "en": "Each row is a dictionary. Read the column with row[\"city\"]."
+    }
+  ],
+  "messages": {
+    "prints-the-cities": {
+      "en": "Print the value of the column city for each row, one on each line. Your program prints Lima first and Kyoto last."
+    },
+    "reads-the-file": {
+      "en": "Take the names from cities.csv instead of writing them yourself. Your code must work with any file that has the same columns."
+    }
+  }
+}

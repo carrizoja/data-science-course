@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Calculate the income"
+  },
+  "instructions": {
+    "en": "Each row of the table sales has a product, a price, and the units sold. Use a loop to calculate the income of the whole table: the price multiplied by the units of every row, added together. Store it in income and print it."
+  },
+  "hints": [
+    {
+      "en": "Start with income = 0 before the loop, and write for row in sales:."
+    },
+    {
+      "en": "Read the columns of a row with row[\"price\"] and row[\"units\"]."
+    },
+    {
+      "en": "Inside the loop, add row[\"price\"] * row[\"units\"] to income. Print income after the loop."
+    }
+  ],
+  "messages": {
+    "calculates-the-income": {
+      "en": "Store the total income in income. For this table it is 62."
+    },
+    "works-with-another-table": {
+      "en": "Your code must work with any table that has these columns. Use a loop over sales instead of writing the numbers yourself."
+    },
+    "prints-the-income": {
+      "en": "Print income once, after the loop. Do not indent print(income)."
+    }
+  }
+}

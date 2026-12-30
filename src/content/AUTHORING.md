@@ -69,7 +69,7 @@ Each lab is a folder at `labs/<lab-id>/`.
   - Names that start with `_` are helpers and are not checks.
   - `result` has `output` (printed text), `variables` (the student's variables), `tree` (the parsed syntax tree, for exercises that require a specific technique), `error`, and `rerun(**values)`.
   - `rerun(name=value)` runs the student's code again with a different starting value for a top-level variable. Use it in decision and loop exercises so a hard-coded answer fails. The variable must be assigned at the top level of the code, such as in the starter.
-  - `result.variables["name"]` also returns the student's functions, so a check can call them: `result.variables["average"]([2, 4]) == 3`. Call each function with more than one set of values. Text it prints during a check is not shown to the student.
+  - `result.variables["name"]` also returns the student's functions, so a check can call them: `result.variables["average"]([2, 4]) == 3`. Call each function with more than one set of values. Text it prints during a check is not shown to the student and is not in `result.output`. To check that text, capture it as `_printed` does in `labs/greeting-function-practice/checks.py`.
   - `rerun_with_files({"sales.csv": "..."})` runs the student's code again with other contents for a data file. Use it in every lab with data files so that an answer copied from the file fails.
   - Every check starts with the lab's original files. After a rerun, files have the contents of that rerun until the check ends.
   - If the student's code fails while a check uses it, the page shows the error and the line. A wrong number of parameters has no such line, so the check's message must state the function's name and parameters.
@@ -78,7 +78,7 @@ Each lab is a folder at `labs/<lab-id>/`.
 - `accepted/`: at least one more correct solution that passes every check. It should use a different approach from `solution.py`.
 - `rejected/`: at least one wrong solution that runs without errors but fails at least one check. For decision and loop exercises, include a hard-coded answer. When a check reruns the code, compare the printed output too, and include an answer that calculates the variables but prints fixed values.
 
-`input()` does not work in exercises because Python runs in a worker. Put the starting values in the starter code and let students use variables instead. Module 1 students have not learned functions, so exercises must not require defining functions or use function calls other than the ones taught in the lessons.
+`input()` does not work in exercises because Python runs in a worker. Put the starting values in the starter code and let students use variables instead. Module 1 students have not learned functions, so Module 1 exercises must not require defining functions or use function calls other than the ones taught in the lessons.
 
 ## Quiz files
 
@@ -121,3 +121,16 @@ Checked on 2026-12-29: every Module 1 lesson, practice lab, graded lab, and quiz
 | 3. Making Decisions (`making-decisions`) | booleans `True` and `False`, comparisons `== != < > <= >=`, `if`, `elif`, `else`, indentation and blocks |
 | 4. Lists (`lists`) | list literals, printing a list, indexing from 0, last item with `-1`, `len()`, changing an item, `append()` |
 | 5. Loops (`loops`) | `for` over a list, `range()`, accumulator pattern, `if` inside a loop, `while` loop, updating a counter |
+
+Module 2, Python for Data. Checked on 2026-12-30: every lesson, practice lab, graded lab, and quiz question uses only concepts introduced in its lesson or earlier. Nothing uses classes, comprehensions, `lambda`, `try`, `+=`, or writing files.
+
+| Lesson | Concepts introduced |
+|---|---|
+| 1. Functions (`functions`) | `def`, function body, calling a function, parameters and arguments, several parameters, `TypeError` for a missing argument |
+| 2. Functions That Return Values (`return-values`) | `return`, `return` compared with `print()`, `None`, leaving a function early, variables inside a function, `sum()`, `max()`, `min()`, `round()` |
+| 3. Dictionaries (`dictionaries`) | dictionary literals, keys and values, reading a value, `KeyError`, changing a value and adding a key, `in` for keys, looping over keys, empty dictionary `{}`, counting with a dictionary |
+| 4. Working with Text (`working-with-text`) | methods, `upper()`, `lower()`, `strip()`, storing the result of a method, calling a method on a result, `replace()`, empty string, `split()`, f-strings |
+| 5. Tables as Lists of Dictionaries (`tables`) | rows and columns, list of dictionaries, reading a value with `table[0]["column"]`, looping over rows, single quotes inside an f-string, filtering, `and`, `or`, `not`, totals per group |
+| 6. Reading CSV Files (`csv-files`) | CSV format, modules and `import`, `with open(...) as file`, `csv.DictReader`, `FileNotFoundError`, converting text from a file, storing rows in a list, skipping empty values |
+
+Error messages in lessons must match the browser's Python. For example, a missing file shows `[Errno 44]` there and `[Errno 2]` on most computers.

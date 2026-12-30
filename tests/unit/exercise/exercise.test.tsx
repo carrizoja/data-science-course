@@ -64,7 +64,7 @@ describe("running", () => {
       python.events.onOutput!("Bye\n", false);
     });
     await finished();
-    expect(screen.getByRole("region", { name: "Output" }).textContent).toBe("Hello\nBye\n");
+    expect(screen.getByRole("region", { name: "Output: Title" }).textContent).toBe("Hello\nBye\n");
     expect(status()).toBe("Your code finished.");
     expect(isOff("Run")).toBe(false);
     expect(isOff("Stop")).toBe(true);
@@ -237,6 +237,19 @@ describe("checking", () => {
     expect(screen.getByText("Show a sample solution")).toBeTruthy();
     expect(screen.getByText(data.solution)).toBeTruthy();
   });
+});
+
+test("areas of two exercises on a page have different names", async () => {
+  for (const [id, title] of [["one", "First"], ["two", "Second"]] as const) {
+    const exercise = within(show({ id, title, files: { "sales.csv": "a" } }).container);
+    await act(async () => void fireEvent.click(exercise.getByRole("button", { name: "Run" })));
+    act(() => python.events.onOutput!("Hi", false));
+    await finished({ type: "NameError", message: "", line: 1 });
+  }
+  const names = screen.getAllByRole("region").map((region) => region.getAttribute("aria-label"));
+  expect(names).toContain("Output: First");
+  expect(names).toContain("Error on line 1: Second");
+  expect(new Set(names).size).toBe(names.length);
 });
 
 test("data files are shown and given to the code", async () => {

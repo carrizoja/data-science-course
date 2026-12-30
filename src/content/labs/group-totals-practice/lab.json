@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Add up units by category"
+  },
+  "instructions": {
+    "en": "Use a loop to add up the units sold in each category of the table sales. Store the result in a dictionary called totals, with the categories as keys, and print totals."
+  },
+  "hints": [
+    {
+      "en": "Before the loop, create an empty dictionary with totals = {}."
+    },
+    {
+      "en": "Inside the loop, store row[\"category\"] in a variable, and check whether it is already a key of totals."
+    },
+    {
+      "en": "If it is, add row[\"units\"] to its total. If it is not, its total starts at row[\"units\"]."
+    }
+  ],
+  "messages": {
+    "adds-up-each-category": {
+      "en": "Store the units of each category in totals. For this table, drink is 16, food is 13, and gift is 2."
+    },
+    "works-with-another-table": {
+      "en": "Your code must work with any table that has these columns, including new categories. Use a loop over sales instead of writing the numbers yourself."
+    },
+    "prints-the-totals": {
+      "en": "Print totals once, after the loop. Do not indent print(totals)."
+    }
+  }
+}

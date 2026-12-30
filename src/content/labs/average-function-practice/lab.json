@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Calculate an average"
+  },
+  "instructions": {
+    "en": "Write a function called average with one parameter, numbers, which is a list. It returns the sum of the numbers divided by how many there are. When the list is empty, it returns 0. Then print the average of scores."
+  },
+  "hints": [
+    {
+      "en": "sum(numbers) adds the numbers, and len(numbers) counts them."
+    },
+    {
+      "en": "Python cannot divide by zero. Before the division, write if len(numbers) == 0: and return 0 inside it."
+    },
+    {
+      "en": "After the function, write print(average(scores))."
+    }
+  ],
+  "messages": {
+    "returns-the-average": {
+      "en": "average(numbers) returns the sum divided by the number of items. For example, average([2, 4]) returns 3.0. Use return, not print()."
+    },
+    "handles-an-empty-list": {
+      "en": "average([]) returns 0. Check for an empty list before you divide."
+    },
+    "prints-the-average": {
+      "en": "Print average(scores) after the function. For this list your program prints 7.5."
+    }
+  }
+}

@@ -1,0 +1,187 @@
+---
+title: Reading CSV Files
+description: Open a data file, turn its text into numbers, and handle values that are missing.
+goals:
+  - Read a CSV file one row at a time.
+  - Convert text from a file to numbers.
+  - Skip empty values so that they do not stop your program.
+---
+
+Until now you wrote the data inside your program. Real data usually comes in a file, and it can have thousands of rows. In this lesson you read a table from a file.
+
+## What a CSV file is
+
+A **CSV file** is a text file that holds a table. CSV means "comma-separated values". The file `sales.csv` contains:
+
+```text
+product,price,units
+coffee,3,10
+tea,2.5,4
+cake,4,6
+```
+
+The first line has the names of the columns. Every other line is a row, with commas between the values. Spreadsheet programs can save a table in this format, and many websites offer their data in it.
+
+## Read the rows
+
+Python has a **module** for this, called `csv`. A module is a set of ready-made tools that you load when you need them. The word `import` loads it:
+
+```python
+import csv
+
+with open("sales.csv") as file:
+    for row in csv.DictReader(file):
+        print(row)
+```
+
+```text
+{'product': 'coffee', 'price': '3', 'units': '10'}
+{'product': 'tea', 'price': '2.5', 'units': '4'}
+{'product': 'cake', 'price': '4', 'units': '6'}
+```
+
+Each row is a dictionary, with the column names as keys. This is the same kind of table you used in the last lesson.
+
+The program has these steps:
+
+- `import csv` loads the module. Write it once, at the top.
+- `open("sales.csv")` opens the file. The name must match exactly, including `.csv`.
+- `with ... as file:` calls the open file `file`, and closes it when the indented block ends.
+- `csv.DictReader(file)` reads the file and gives you one dictionary for each row. `DictReader` is a tool inside the `csv` module, so you write `csv.` before it.
+
+You could also split each line at the commas with `split(",")`. That fails when a value contains a comma, such as `"Cake, large"`. In a CSV file, quotes around a value show that its comma is part of the text, and `csv` understands them.
+
+If the name of the file is wrong, Python stops with a `FileNotFoundError`:
+
+```text
+FileNotFoundError: [Errno 44] No such file or directory: 'sale.csv'
+```
+
+The last part shows the name that Python looked for. The number after `Errno` can be different on another computer.
+
+## Convert text to numbers
+
+Look at the output again: `'price': '3'` has quotes around the `3`. A file contains only text, so **every value you read is a string**. Convert the ones you want to calculate with:
+
+```python
+import csv
+
+income = 0
+with open("sales.csv") as file:
+    for row in csv.DictReader(file):
+        price = float(row["price"])
+        units = int(row["units"])
+        income = income + price * units
+print(income)
+```
+
+```text
+64.0
+```
+
+Use `int()` for whole numbers and `float()` for numbers that can have decimals. The prices need `float()` because one of them is `2.5`.
+
+If you forget to convert, `income + row["units"]` stops with a `TypeError`, because Python cannot add a number and text.
+
+## Keep the rows for later
+
+You can only read the rows inside the `with` block. After it ends, the file is closed, and reading from it stops with a `ValueError`. To use the table more than once, store the rows in a list:
+
+```python
+import csv
+
+sales = []
+with open("sales.csv") as file:
+    for row in csv.DictReader(file):
+        sales.append(row)
+
+print(len(sales))
+print(sales[0]["product"])
+```
+
+```text
+3
+coffee
+```
+
+The last two lines are not indented. They run after the file is closed, and they work because `sales` is a normal list.
+
+## Skip empty values
+
+Real data is rarely complete. The file `visits.csv` contains the visitors of a museum, and nobody wrote down the number for Tuesday:
+
+```text
+day,visitors
+Monday,40
+Tuesday,
+Wednesday,50
+```
+
+Python reads the missing value as an empty string, `""`. You cannot convert it. `int("")` stops with this error:
+
+```text
+ValueError: invalid literal for int() with base 10: ''
+```
+
+The two quotes at the end of the message have nothing between them. That tells you the value was empty. Check for it before you convert:
+
+```python
+import csv
+
+total = 0
+days = 0
+with open("visits.csv") as file:
+    for row in csv.DictReader(file):
+        if row["visitors"] != "":
+            total = total + int(row["visitors"])
+            days = days + 1
+
+print(total)
+print(total / days)
+```
+
+```text
+90
+45.0
+```
+
+The program counts only the days that have a number. Do not replace a missing value with `0` without thinking about it. An empty value means "we do not know", and `0` means "nobody came". With `0`, the average would be `30.0`, which is wrong.
+
+## Clean text as you read
+
+Values from a file can also have extra spaces or mixed capital letters. The file `orders.csv` contains:
+
+```text
+drink
+Coffee
+ coffee
+TEA
+```
+
+Use the text methods you know on each value before you compare, count, or group it:
+
+```python
+import csv
+
+with open("orders.csv") as file:
+    for row in csv.DictReader(file):
+        print(row["drink"].strip().lower())
+```
+
+```text
+coffee
+coffee
+tea
+```
+
+You now have all the steps to answer a question with a data file: read the rows, clean the text, skip what is missing, convert the numbers, and calculate.
+
+## Practice
+
+Each exercise shows its data file above the editor. Your code opens it by name. First read one column, then calculate a total, then calculate an average with missing values.
+
+<Exercise id="read-csv-practice" />
+
+<Exercise id="csv-income-practice" />
+
+<Exercise id="missing-values-practice" />

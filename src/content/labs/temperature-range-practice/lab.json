@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Find the temperature range"
+  },
+  "instructions": {
+    "en": "Write a function called temperature_range with one parameter, temperatures, which is a list with at least one number. It returns the highest temperature minus the lowest, rounded to 1 decimal. Then store the result for week in difference, and print difference."
+  },
+  "hints": [
+    {
+      "en": "max(temperatures) returns the highest number, and min(temperatures) the lowest."
+    },
+    {
+      "en": "Return round(max(temperatures) - min(temperatures), 1)."
+    },
+    {
+      "en": "After the function, write difference = temperature_range(week) and then print(difference)."
+    }
+  ],
+  "messages": {
+    "returns-the-range": {
+      "en": "temperature_range(temperatures) returns the highest minus the lowest. For example, temperature_range([10, 25, 15]) returns 15."
+    },
+    "rounds-the-result": {
+      "en": "Round the result to 1 decimal with round(). For example, temperature_range([0.1, 0.4]) returns 0.3."
+    },
+    "prints-the-difference": {
+      "en": "Store temperature_range(week) in difference and print it. For this week your program prints 6.3."
+    }
+  }
+}

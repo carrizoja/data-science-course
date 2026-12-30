@@ -1,0 +1,179 @@
+---
+title: Working with Text
+description: Clean text, split it into parts, and build clear messages from your values.
+goals:
+  - Remove extra spaces and make capital letters consistent.
+  - Replace and split text.
+  - Build a message with an f-string.
+---
+
+People write the same thing in different ways. One person types `Coffee`, another types `coffee`, and a third adds a space at the end. For Python, these are three different strings:
+
+```python
+print("Coffee" == "coffee")
+print("coffee " == "coffee")
+```
+
+```text
+False
+False
+```
+
+If you count or compare text like this, the result is wrong. In this lesson you learn how to clean it first.
+
+## Methods
+
+A **method** is a function that belongs to a value. To call it, write the value, a dot, and the name of the method:
+
+```python
+product = "Coffee"
+print(product.upper())
+print(product.lower())
+```
+
+```text
+COFFEE
+coffee
+```
+
+`upper()` returns the text in capital letters, and `lower()` returns it in small letters. You already know one method: `append()`, which belongs to lists.
+
+Each type of value has its own methods. A number has no `upper()`, so `price.upper()` with a number in `price` stops with an `AttributeError`.
+
+## Remove spaces from the ends
+
+`strip()` returns the text without the spaces at the start and at the end. It keeps the spaces between words:
+
+```python
+product = "  green tea "
+print(product.strip())
+```
+
+```text
+green tea
+```
+
+## Store the result
+
+Text methods do not change the original text. They return a new one:
+
+```python
+product = "Coffee"
+product.lower()
+print(product)
+
+product = product.lower()
+print(product)
+```
+
+```text
+Coffee
+coffee
+```
+
+The first call calculated `"coffee"`, but the program did not store it. To keep the result, assign it to a variable. This is different from `append()`, which does change the list.
+
+## Use several methods
+
+A method returns a string, so you can call another method on the result:
+
+```python
+product = "  Green TEA "
+print(product.strip().lower())
+```
+
+```text
+green tea
+```
+
+Python works from left to right. First `strip()` removes the spaces, and then `lower()` changes the letters.
+
+## Replace part of a text
+
+`replace()` takes two arguments: the text to look for and the text to put in its place. It replaces every match:
+
+```python
+code = "2026/12/30"
+print(code.replace("/", "-"))
+
+price = "1,250"
+print(int(price.replace(",", "")))
+```
+
+```text
+2026-12-30
+1250
+```
+
+In the second example, the new text is `""`, an empty string, so the comma disappears. This matters because `int("1,250")` stops with a `ValueError`. Clean the text first, and then convert it.
+
+## Split a text into a list
+
+`split()` cuts a text into parts and returns them in a list. Its argument is the text that separates the parts:
+
+```python
+line = "coffee,3,20"
+parts = line.split(",")
+print(parts)
+print(parts[0])
+```
+
+```text
+['coffee', '3', '20']
+coffee
+```
+
+Every part is a string, even when it looks like a number. Convert it before you calculate:
+
+```python
+line = "coffee,3,20"
+parts = line.split(",")
+print(int(parts[1]) * int(parts[2]))
+```
+
+```text
+60
+```
+
+## Build a message with an f-string
+
+You can join text with `+`, but you must convert every number with `str()` and take care of every space. An **f-string** is easier to write and to read. Put an `f` before the first quote, and write each value between curly braces:
+
+```python
+product = "Coffee"
+price = 3
+print(f"{product} costs {price} per cup.")
+```
+
+```text
+Coffee costs 3 per cup.
+```
+
+Python replaces each pair of braces with the value inside them. You do not need `str()`.
+
+The braces can also contain a calculation or a call:
+
+```python
+product = "coffee"
+price = 3
+units = 4
+print(f"{product.upper()}: {price * units}")
+```
+
+```text
+COFFEE: 12
+```
+
+If you see the braces in your output, check that you wrote the `f`.
+
+An f-string is a normal string, so you can store it in a variable or return it from a function.
+
+## Practice
+
+Write a function that cleans text, then one that builds a message, then split a line of data and calculate with its parts.
+
+<Exercise id="clean-text-practice" />
+
+<Exercise id="price-label-practice" />
+
+<Exercise id="split-line-practice" />

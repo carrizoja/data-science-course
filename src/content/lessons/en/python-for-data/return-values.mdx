@@ -1,0 +1,174 @@
+---
+title: Functions That Return Values
+description: Get a result back from a function, store it, and use it in the rest of your program.
+goals:
+  - Return a value from a function and use it later.
+  - Explain the difference between return and print().
+  - Use sum(), max(), min(), and round() with your data.
+---
+
+The functions in the last lesson showed something on the screen. Often you need the result itself, so that you can store it, compare it, or use it in another calculation. For that, a function **returns** a value.
+
+## Return a result
+
+Write `return` followed by the value you want to give back:
+
+```python
+def add_tip(price):
+    return price + 2
+
+total = add_tip(10)
+print(total)
+```
+
+```text
+12
+```
+
+When Python runs `add_tip(10)`, it runs the body with `price` set to `10`. Then the call is replaced by the returned value, so `total = add_tip(10)` becomes `total = 12`.
+
+You already know functions that work this way. `len(colors)` returns a number, and you can store it in a variable.
+
+## Return is not print
+
+`print()` shows a value to a person. `return` gives a value back to the program. They can look similar when you run a small example, but they do different jobs.
+
+A function that returns shows nothing by itself:
+
+```python
+def double(number):
+    return number * 2
+
+double(5)
+print("The program ends here")
+```
+
+```text
+The program ends here
+```
+
+Python calculated `10`, but the program did not store or print it. To see the result, print the call: `print(double(5))`.
+
+A function that only prints has the opposite problem. It shows the value, but the program cannot use it:
+
+```python
+def show_double(number):
+    print(number * 2)
+
+result = show_double(5)
+print(result)
+```
+
+```text
+10
+None
+```
+
+`None` is Python's word for "no value". The function printed `10` but returned nothing, so `result` holds `None`. If you see `None` where you expected a value, check that your function has a `return`.
+
+## Use the result
+
+A returned value works anywhere a value does. You can use it in a calculation or a condition:
+
+```python
+def total_price(price, units):
+    return price * units
+
+coffee = total_price(3, 2)
+tea = total_price(2, 4)
+print(coffee + tea)
+
+if total_price(5, 10) > 40:
+    print("Large order")
+```
+
+```text
+14
+Large order
+```
+
+## Return ends the function
+
+When Python reaches `return`, it leaves the function. Any lines after it in the function do not run. This is useful for special cases:
+
+```python
+def share(total, people):
+    if people == 0:
+        return 0
+    return total / people
+
+print(share(30, 3))
+print(share(30, 0))
+```
+
+```text
+10.0
+0
+```
+
+When `people` is `0`, the function returns `0` right away, so Python never divides by zero. There is no need for `else`, because the last line only runs when the first `return` did not.
+
+## Variables inside a function
+
+A variable that you create inside a function exists only while the function runs:
+
+```python
+def total_with_tax(price):
+    tax = price * 0.5
+    return price + tax
+
+print(total_with_tax(10))
+```
+
+```text
+15.0
+```
+
+If you write `print(tax)` at the end of this program, Python stops with a `NameError`, because `tax` does not exist outside the function. This keeps functions separate: a name you use inside one cannot change a variable with the same name in the rest of your program. To get a value out of a function, return it.
+
+## Functions that summarize a list
+
+Python has more functions that return values. These work with a list of numbers:
+
+```python
+temperatures = [18, 24, 21]
+print(sum(temperatures))
+print(max(temperatures))
+print(min(temperatures))
+```
+
+```text
+63
+24
+18
+```
+
+`sum()` adds all the numbers. You wrote a loop for this in the last module, and now you know a shorter way. `max()` returns the largest number and `min()` the smallest.
+
+`max()` and `min()` need at least one item. With an empty list they stop with a `ValueError`. `sum()` of an empty list is `0`.
+
+## Round a number
+
+Computers store decimal numbers with small errors, so a result can have more decimals than you expect:
+
+```python
+print(0.1 + 0.2)
+print(round(0.1 + 0.2, 1))
+```
+
+```text
+0.30000000000000004
+0.3
+```
+
+`round()` takes the number and how many decimals to keep. Round at the end of a calculation, not in the middle, so that the small differences do not add up.
+
+## Practice
+
+Return a total, then write an average that handles an empty list, then find the difference between the highest and lowest temperature.
+
+<Exercise id="total-price-practice" />
+
+<Exercise id="average-function-practice" />
+
+<Exercise id="temperature-range-practice" />

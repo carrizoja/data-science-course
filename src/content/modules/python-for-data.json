@@ -1,0 +1,43 @@
+{
+  "order": 2,
+  "locales": ["en"],
+  "title": {
+    "en": "Python for Data"
+  },
+  "summary": {
+    "en": "Write your own functions, give names to your data, clean text, and read your first data file."
+  },
+  "lessons": [
+    {
+      "id": "functions",
+      "minutes": 35
+    },
+    {
+      "id": "return-values",
+      "minutes": 40
+    },
+    {
+      "id": "dictionaries",
+      "minutes": 40
+    },
+    {
+      "id": "working-with-text",
+      "minutes": 40
+    },
+    {
+      "id": "tables",
+      "minutes": 45
+    },
+    {
+      "id": "csv-files",
+      "minutes": 45
+    }
+  ],
+  "gradedLab": {
+    "id": "python-for-data-lab",
+    "minutes": 45
+  },
+  "quiz": {
+    "minutes": 15
+  }
+}

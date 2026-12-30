@@ -1,0 +1,170 @@
+---
+title: Dictionaries
+description: Store values under names instead of positions, and use a dictionary to count things.
+goals:
+  - Create a dictionary and read its values.
+  - Add and change values, and check whether a key exists.
+  - Count how many times each value appears in a list.
+---
+
+A list keeps values in order, and you read them by position. That works well for a list of prices. It is less clear when the values describe one thing:
+
+```python
+product = ["Coffee", 3, 20]
+print(product[1])
+```
+
+```text
+3
+```
+
+Is `3` the price or the number of units? You have to remember what each position means. A **dictionary** solves this by giving every value a name.
+
+## Create a dictionary
+
+Write the names and values between curly braces `{` and `}`:
+
+```python
+product = {"name": "Coffee", "price": 3, "stock": 20}
+print(product)
+```
+
+```text
+{'name': 'Coffee', 'price': 3, 'stock': 20}
+```
+
+Each name is a **key**, and what it points to is its **value**. Here, `"price"` is a key and `3` is its value. Write a colon `:` between a key and its value, and a comma between pairs.
+
+The keys in this lesson are strings, so they need quotes. A key can appear only once in a dictionary, but two keys can have the same value.
+
+## Read a value
+
+Write the key between square brackets, where you would write the position in a list:
+
+```python
+product = {"name": "Coffee", "price": 3, "stock": 20}
+print(product["name"])
+print(product["price"] * 2)
+```
+
+```text
+Coffee
+6
+```
+
+The key must match exactly, including capital letters. If you write `product["Price"]`, Python stops with this error:
+
+```text
+KeyError: 'Price'
+```
+
+A `KeyError` means that the dictionary does not have the key in the message. Compare it with the keys you wrote.
+
+## Add or change a value
+
+Assign a value to a key. If the key exists, Python replaces its value. If it does not, Python adds the key:
+
+```python
+product = {"name": "Coffee", "price": 3}
+product["price"] = 4
+product["stock"] = 20
+print(product)
+```
+
+```text
+{'name': 'Coffee', 'price': 4, 'stock': 20}
+```
+
+The first assignment changed the price. The second added a new key. Both look the same, so a spelling mistake in a key adds a new one without any error.
+
+## Check whether a key exists
+
+Use `in` to ask whether a dictionary has a key. The answer is `True` or `False`:
+
+```python
+prices = {"coffee": 3, "tea": 2}
+print("tea" in prices)
+print("juice" in prices)
+```
+
+```text
+True
+False
+```
+
+This dictionary is different from the last one. It does not describe one product. It stores the price of many products, with the product as the key. Both uses are common.
+
+Use `in` with an `if` to avoid a `KeyError`:
+
+```python
+prices = {"coffee": 3, "tea": 2}
+drink = "juice"
+
+if drink in prices:
+    print(prices[drink])
+else:
+    print("We do not sell", drink)
+```
+
+```text
+We do not sell juice
+```
+
+There are no quotes in `prices[drink]`. Python uses the value of the variable `drink` as the key. With quotes, `prices["drink"]` would look for a key called `drink`.
+
+## Repeat steps for every key
+
+A `for` loop over a dictionary visits its keys. Use each key to read its value:
+
+```python
+prices = {"coffee": 3, "tea": 2, "juice": 4}
+for drink in prices:
+    print(drink, "costs", prices[drink])
+```
+
+```text
+coffee costs 3
+tea costs 2
+juice costs 4
+```
+
+The keys come in the order in which you added them.
+
+## Count with a dictionary
+
+How many times does each drink appear in a list of orders? You could use one variable for each drink, but then you would need to know every drink before you start. A dictionary can add a key when it finds a new one:
+
+```python
+orders = ["tea", "coffee", "tea"]
+counts = {}
+
+for drink in orders:
+    if drink in counts:
+        counts[drink] = counts[drink] + 1
+    else:
+        counts[drink] = 1
+
+print(counts)
+```
+
+```text
+{'tea': 2, 'coffee': 1}
+```
+
+`{}` is an empty dictionary. The loop then follows these steps:
+
+1. The first `tea` is not in `counts`, so Python adds it with the value `1`.
+2. `coffee` is not in `counts` either, so Python adds it with the value `1`.
+3. The second `tea` is already there, so its value goes from `1` to `2`.
+
+This is the accumulator you used with loops, with one total for each key. You will use it often, because many questions about data start with "how many of each?".
+
+## Practice
+
+Change a dictionary, then write a function that looks up a price, then count the items in a list.
+
+<Exercise id="product-dictionary-practice" />
+
+<Exercise id="price-lookup-practice" />
+
+<Exercise id="count-orders-practice" />

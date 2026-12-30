@@ -1,0 +1,31 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Free delivery"
+  },
+  "instructions": {
+    "en": "Write a function called show_delivery with two parameters, price and units, in that order. It multiplies them to get the total and prints Free delivery when the total is 20 or more, and Delivery costs 5 otherwise. Then call it once with a price of 4 and 3 units."
+  },
+  "hints": [
+    {
+      "en": "Start with def show_delivery(price, units): and calculate total = price * units inside the function."
+    },
+    {
+      "en": "Use if total >= 20: and else:, both indented inside the function. Indent each print() one level further."
+    },
+    {
+      "en": "After the function, write show_delivery(4, 3)."
+    }
+  ],
+  "messages": {
+    "free-from-twenty": {
+      "en": "show_delivery(price, units) prints Free delivery when price * units is 20 or more. For example, show_delivery(4, 5) does."
+    },
+    "costs-below-twenty": {
+      "en": "show_delivery(price, units) prints Delivery costs 5 when price * units is less than 20. For example, show_delivery(1, 19) does."
+    },
+    "calls-the-function": {
+      "en": "Call show_delivery(4, 3) once after the function. The total is 12, so your program prints Delivery costs 5."
+    }
+  }
+}

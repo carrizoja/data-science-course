@@ -1,0 +1,5 @@
+print("Lima")
+print("Oslo")
+print("Cairo")
+print("Quito")
+print("Kyoto")

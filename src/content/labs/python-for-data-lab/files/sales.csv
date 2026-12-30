@@ -1,0 +1,21 @@
+product,category,units,price
+coffee,Drink,12,2.5
+tea,drink,8,2
+cake, food,5,3.5
+mug,Gift,2,8
+juice,DRINK,6,3
+sandwich,Food,7,4.5
+cookie,food ,10,1.5
+coffee,drink ,,2.5
+card,gift,4,2
+water,drink,9,1
+salad, Food,3,6
+tea,Drink,,2
+bag,GIFT,1,12.5
+coffee, drink,15,2.5
+cake,FOOD,4,3.5
+juice,drink,5,3
+mug,gift ,,8
+sandwich,food,6,4.5
+cookie,Food,8,1.5
+coffee,DRINK,10,2.5

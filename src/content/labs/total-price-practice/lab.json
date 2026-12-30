@@ -1,0 +1,28 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Return a total"
+  },
+  "instructions": {
+    "en": "Write a function called total_price with two parameters, price and units. It returns price multiplied by units. Then call it with a price of 4 and 3 units, store the result in total, and print total."
+  },
+  "hints": [
+    {
+      "en": "Inside the function, write return price * units. Do not use print() there."
+    },
+    {
+      "en": "After the function, write total = total_price(4, 3) and then print(total)."
+    }
+  ],
+  "messages": {
+    "returns-the-total": {
+      "en": "total_price(price, units) returns price * units. For example, total_price(5, 2) returns 10. Use return inside the function, not print()."
+    },
+    "stores-the-total": {
+      "en": "Store the result of total_price(4, 3) in total. Its value is 12."
+    },
+    "prints-the-total": {
+      "en": "Print total once, after the function. Your program prints 12."
+    }
+  }
+}
