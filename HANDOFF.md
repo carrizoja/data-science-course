@@ -6,7 +6,7 @@ You are a coding agent taking over this project. The platform and Module 1 are c
 
 Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
 
-The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The next change is Module 2 (Python for data). It has no proposal yet, so do not start building it until the owner approves one.
+The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The active change is `add-module-2-python-for-data`: Module 2, plus data files and clearer check errors in exercises. The owner approved its plan on 2026-12-30.
 
 ## Current state
 
@@ -19,17 +19,17 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
 - All 47 tasks of the first change are done. The owner follow-ups are under "Waiting on the owner" below.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
-- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. There is no active change.
+- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. The active change is in `openspec/changes/add-module-2-python-for-data/`.
 
 ## What is left
 
-No implementation work is open. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+Implement `add-module-2-python-for-data`, in three pull requests: platform (groups 1 and 2), English module (group 3), and Spanish and integration (groups 4 and 5). Try Module 1 with a beginner before writing group 3 if possible. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
 ## Read these first
 
-The current requirements are in `openspec/specs/*/spec.md`. The other files are under `openspec/changes/archive/2026-12-30-add-course-platform-and-module-1/`.
+For the active change, read `proposal.md`, `design.md`, `specs/`, and `tasks.md` in `openspec/changes/add-module-2-python-for-data/`. For background, the current requirements are in `openspec/specs/*/spec.md`, and the files of the first change are under `openspec/changes/archive/2026-12-30-add-course-platform-and-module-1/`.
 
 | Order | File | What it tells you |
 |---|---|---|
@@ -119,6 +119,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** Planned Module 2 as `add-module-2-python-for-data`; the owner approved it. No code changes. `openspec validate --all --strict` passes. Next: task 1.1.
 
 - **2026-12-30, Claude Code:** Copied the requirements of `add-course-platform-and-module-1` to `openspec/specs/` and archived the change. Updated this file and `.github/copilot-instructions.md` to match. No code changes. `openspec validate --specs --strict` passes. Next: owner follow-ups, then a proposal for Module 2.
 
