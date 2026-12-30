@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const storageKey = "course-progress";
 const when = "2026-12-29T10:00:00.000Z";
@@ -19,6 +19,13 @@ async function openWith(page: Page, path: string, value: string | object) {
     typeof value === "string" ? value : JSON.stringify(value),
   ]);
   await page.goto(path);
+}
+
+/** Playwright can fill in a disabled file input, so this waits until the page is ready to react to it. */
+async function importFile(page: Page, file: Parameters<Locator["setInputFiles"]>[0]) {
+  const input = page.getByLabel("Import progress");
+  await expect(input).toBeEnabled();
+  await input.setInputFiles(file);
 }
 
 async function expectAccessible(page: Page) {
@@ -116,7 +123,7 @@ test.describe("moving and erasing progress", () => {
 
     const other = await (await browser.newContext({ baseURL: baseURL! })).newPage();
     await openWith(other, "/course/", progress({ lessons: { "english-only/alone": when } }));
-    await other.getByLabel("Import progress").setInputFiles(file(text));
+    await importFile(other, file(text));
     const dialog = other.getByRole("dialog", { name: "Replace your progress?" });
     await expect(dialog).toBeVisible();
     await expectAccessible(other);
@@ -135,7 +142,7 @@ test.describe("moving and erasing progress", () => {
       () => page.getByRole("button", { name: "Cancel" }).click(),
       () => page.keyboard.press("Escape"),
     ]) {
-      await page.getByLabel("Import progress").setInputFiles(file(JSON.stringify(progress())));
+      await importFile(page, file(JSON.stringify(progress())));
       await expect(page.getByRole("dialog")).toBeVisible();
       await cancel();
       await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -150,7 +157,7 @@ test.describe("moving and erasing progress", () => {
     test(`a file that is ${name} is rejected with an explanation`, async ({ page }) => {
       await openWith(page, "/course/", full);
       const before = await saved(page);
-      await page.getByLabel("Import progress").setInputFiles(file(text));
+      await importFile(page, file(text));
       await expect(page.getByRole("alert")).toContainText(message);
       await expect(page.getByRole("dialog")).toHaveCount(0);
       expect(await saved(page)).toBe(before);
@@ -187,7 +194,7 @@ test.describe("when saving does not work", () => {
     await expect(page.getByRole("alert")).toContainText("could not be erased from this device");
     await expect(page.getByText("Your progress was erased.")).toHaveCount(0);
 
-    await page.getByLabel("Import progress").setInputFiles({
+    await importFile(page, {
       name: "progress.json",
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify(progress({ lessons }))),
