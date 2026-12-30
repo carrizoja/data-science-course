@@ -49,6 +49,8 @@ The program has these steps:
 - `with ... as file:` calls the open file `file`, and closes it when the indented block ends.
 - `csv.DictReader(file)` reads the file and gives you one dictionary for each row. `DictReader` is a tool inside the `csv` module, so you write `csv.` before it.
 
+You could also split each line at the commas with `split(",")`. That fails when a value contains a comma, such as `"Cake, large"`. In a CSV file, quotes around a value show that its comma is part of the text, and `csv` understands them.
+
 If the name of the file is wrong, Python stops with a `FileNotFoundError`:
 
 ```text

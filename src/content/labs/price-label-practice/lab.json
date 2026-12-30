@@ -4,7 +4,7 @@
     "en": "Write a price label"
   },
   "instructions": {
-    "en": "Write a function called price_label with two parameters, product and price. It returns a text such as Tea costs 2 euros. (with the period at the end). Then print the label of \"Tea\" with a price of 2, and the label of \"Cake\" with a price of 4."
+    "en": "Write a function called price_label with two parameters, product and price. It returns a text such as Tea costs 2 euros. (with the period at the end). Then call it with the variables item and cost, and print the result."
   },
   "hints": [
     {
@@ -14,15 +14,15 @@
       "en": "Inside the function, write return f\"{product} costs {price} euros.\""
     },
     {
-      "en": "After the function, write print(price_label(\"Tea\", 2)) and then the same for \"Cake\"."
+      "en": "After the function, write print(price_label(item, cost))."
     }
   ],
   "messages": {
     "returns-the-label": {
       "en": "price_label(product, price) returns the complete text. For example, price_label(\"Milk\", 1.5) returns \"Milk costs 1.5 euros.\" Check the spaces and the period, and use return, not print()."
     },
-    "prints-both-labels": {
-      "en": "Print the label of \"Tea\" with a price of 2, and then the label of \"Cake\" with a price of 4."
+    "prints-the-label": {
+      "en": "Print price_label(item, cost) after the function. Your program prints Tea costs 2 euros. Use the variables instead of writing the text yourself."
     }
   }
 }

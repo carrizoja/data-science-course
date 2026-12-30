@@ -4,11 +4,11 @@
     "en": "Update a product"
   },
   "instructions": {
-    "en": "The dictionary product describes a product in a shop. Change its price to 4, and add the key stock with the value 20. Then print the price by reading it from the dictionary."
+    "en": "The dictionary product describes a product in a shop. Raise its price by 1, and add the key stock with the value 20. Then print the new price by reading it from the dictionary."
   },
   "hints": [
     {
-      "en": "To change a value, write the key between square brackets: product[\"price\"] = 4."
+      "en": "Read the old price, add 1, and store the result under the same key: product[\"price\"] = product[\"price\"] + 1."
     },
     {
       "en": "Adding a key looks the same as changing one: product[\"stock\"] = 20."
@@ -19,13 +19,13 @@
   ],
   "messages": {
     "changes-the-price": {
-      "en": "Change the value of the key price to 4. Keep the other keys of product."
+      "en": "Add 1 to the value of the key price, so that it becomes 4. Your code must work with any starting price, and must keep the other keys of product."
     },
     "adds-the-stock": {
       "en": "Add the key stock with the number 20. Keys must match exactly, so use small letters."
     },
     "prints-the-price": {
-      "en": "Print only the price from the dictionary, after you change it. Your program prints 4."
+      "en": "Print only product[\"price\"], after you change it. Your program prints 4. Do not write the number yourself."
     }
   }
 }

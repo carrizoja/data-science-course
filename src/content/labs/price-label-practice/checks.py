@@ -6,5 +6,10 @@ def returns_the_label(result):
     )
 
 
-def prints_both_labels(result):
-    return result.output.strip().splitlines() == ["Tea costs 2 euros.", "Cake costs 4 euros."]
+def prints_the_label(result):
+    other = result.rerun(item="Cake", cost=4)
+    return (
+        result.output.strip() == "Tea costs 2 euros."
+        and other.error is None
+        and other.output.strip() == "Cake costs 4 euros."
+    )

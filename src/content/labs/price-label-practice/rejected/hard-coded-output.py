@@ -1,4 +1,7 @@
+item = "Tea"
+cost = 2
+
 def price_label(product, price):
     return f"{product} costs {price} euros."
 
-print(price_label("Tea", 2))
+print("Tea costs 2 euros.")
