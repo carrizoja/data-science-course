@@ -22,10 +22,10 @@ Until task 3.8 is done, the content test reports the missing graded lab and quiz
 
 - [x] 3.1 Create the module file and write lesson 1, Functions, with three exercises, and verify the lab tests pass
 - [x] 3.2 Write lesson 2, Functions That Return Values, with three exercises, and verify an answer that prints instead of returning fails the lab tests
-- [ ] 3.3 Write lesson 3, Dictionaries, with at least two exercises, and verify the lab tests pass
-- [ ] 3.4 Write lesson 4, Working with Text, with at least two exercises, and verify the lab tests pass
-- [ ] 3.5 Write lesson 5, Tables as Lists of Dictionaries, with at least two exercises, and verify hard-coded answers fail the lab tests
-- [ ] 3.6 Write lesson 6, Reading CSV Files, with at least two exercises that use data files, and verify answers copied from the file fail the lab tests
+- [x] 3.3 Write lesson 3, Dictionaries, with at least two exercises, and verify the lab tests pass
+- [x] 3.4 Write lesson 4, Working with Text, with at least two exercises, and verify the lab tests pass
+- [x] 3.5 Write lesson 5, Tables as Lists of Dictionaries, with at least two exercises, and verify hard-coded answers fail the lab tests
+- [x] 3.6 Write lesson 6, Reading CSV Files, with at least two exercises that use data files, and verify answers copied from the file fail the lab tests
 - [ ] 3.7 Write the graded lab from design decision 7, and verify at least two different correct solutions pass and a hard-coded answer fails
 - [ ] 3.8 Write the module quiz with at least 12 questions, two or more per lesson, and verify the content test passes with no problems
 - [ ] 3.9 Check that nothing uses a concept before it is taught, and record the Module 2 concepts and the result in the authoring guide

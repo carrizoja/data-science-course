@@ -1,0 +1,197 @@
+---
+title: Tables as Lists of Dictionaries
+description: Store a table in Python, choose the rows you need, and calculate totals for each group.
+goals:
+  - Store a table as a list of dictionaries.
+  - Choose rows with and, or, and not.
+  - Calculate a total for a whole table and for each group.
+---
+
+Most data comes in tables, like the ones in a spreadsheet:
+
+```text
+product   category   price
+coffee    drink      3
+tea       drink      2
+cake      food       4
+```
+
+Each line below the names is a **row**. It describes one thing, here a product. Each vertical group of values is a **column**. It has a name, such as `price`, and holds the same kind of value in every row.
+
+You already know everything you need to store a table in Python.
+
+## Store a table
+
+One row is a dictionary, with the column names as keys. The whole table is a list of those dictionaries:
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3},
+    {"product": "tea", "category": "drink", "price": 2},
+    {"product": "cake", "category": "food", "price": 4},
+]
+
+print(len(products))
+print(products[0])
+print(products[0]["price"])
+```
+
+```text
+3
+{'product': 'coffee', 'category': 'drink', 'price': 3}
+3
+```
+
+You can write a long list on several lines, with a comma after each row. Python reads until the closing bracket.
+
+Read `products[0]["price"]` from left to right. `products[0]` is the first row, which is a dictionary. Then `["price"]` reads one value from that row.
+
+## Visit every row
+
+A `for` loop gives you one row at a time:
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3},
+    {"product": "tea", "category": "drink", "price": 2},
+    {"product": "cake", "category": "food", "price": 4},
+]
+
+for row in products:
+    print(f"{row['product']} costs {row['price']}")
+```
+
+```text
+coffee costs 3
+tea costs 2
+cake costs 4
+```
+
+Inside this f-string, the keys have single quotes `'` because the string itself uses double quotes `"`. Python accepts both kinds of quotes. Using different ones makes it clear where the string ends.
+
+## Calculate a total
+
+Use an accumulator, as you did with a list of numbers. The only new step is reading the column from each row:
+
+```python
+sales = [
+    {"product": "coffee", "price": 3, "units": 10},
+    {"product": "tea", "price": 2, "units": 5},
+]
+
+income = 0
+for row in sales:
+    income = income + row["price"] * row["units"]
+print(income)
+```
+
+```text
+40
+```
+
+The loop calculates `3 * 10` for the first row and `2 * 5` for the second, and adds both to `income`.
+
+## Choose some of the rows
+
+Keeping only the rows that meet a condition is called **filtering**. Start with an empty list, and add the rows you want:
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3},
+    {"product": "tea", "category": "drink", "price": 2},
+    {"product": "cake", "category": "food", "price": 4},
+]
+
+drinks = []
+for row in products:
+    if row["category"] == "drink":
+        drinks.append(row)
+
+print(len(drinks))
+```
+
+```text
+2
+```
+
+`drinks` is also a table, so you can use it in the same way as `products`. The original table does not change.
+
+## Combine conditions
+
+Sometimes one condition is not enough. Use these words to combine them:
+
+- `and` is true when both conditions are true.
+- `or` is true when at least one condition is true.
+- `not` changes true to false, and false to true.
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3, "sold_out": False},
+    {"product": "tea", "category": "drink", "price": 2, "sold_out": True},
+    {"product": "cake", "category": "food", "price": 4, "sold_out": False},
+]
+
+for row in products:
+    if row["category"] == "drink" and row["price"] < 3:
+        print(f"Cheap drink: {row['product']}")
+    if row["category"] == "food" or row["price"] < 3:
+        print(f"Food or cheap: {row['product']}")
+    if not row["sold_out"]:
+        print(f"Available: {row['product']}")
+```
+
+```text
+Available: coffee
+Cheap drink: tea
+Food or cheap: tea
+Food or cheap: cake
+Available: cake
+```
+
+Write a complete condition on each side of `and` and `or`. This line looks right in English, but it is a mistake:
+
+```python
+if row["category"] == "drink" or "food":
+```
+
+Python does not compare the category with `"food"`. It treats the text `"food"` alone as true, so the condition is true for every row. Write `row["category"] == "drink" or row["category"] == "food"`.
+
+## Calculate a total for each group
+
+How many units were sold in each category? In the lesson on dictionaries you added `1` for each item. Here you add the value of a column:
+
+```python
+sales = [
+    {"product": "coffee", "category": "drink", "units": 10},
+    {"product": "cake", "category": "food", "units": 4},
+    {"product": "tea", "category": "drink", "units": 5},
+]
+
+totals = {}
+for row in sales:
+    category = row["category"]
+    if category in totals:
+        totals[category] = totals[category] + row["units"]
+    else:
+        totals[category] = row["units"]
+
+print(totals)
+```
+
+```text
+{'drink': 15, 'food': 4}
+```
+
+The first time a category appears, its total is the units of that row. After that, the loop adds the units of each new row to the total.
+
+Filtering, adding, and grouping answer a large part of the questions people ask about data. In later modules you will use tools that do this in one line. They follow the same steps.
+
+## Practice
+
+Calculate the income of a table, then choose rows with two conditions, then calculate a total for each group.
+
+<Exercise id="table-income-practice" />
+
+<Exercise id="filter-rows-practice" />
+
+<Exercise id="group-totals-practice" />

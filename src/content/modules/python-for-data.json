@@ -23,6 +23,14 @@
     {
       "id": "working-with-text",
       "minutes": 40
+    },
+    {
+      "id": "tables",
+      "minutes": 45
+    },
+    {
+      "id": "csv-files",
+      "minutes": 45
     }
   ],
   "gradedLab": {
