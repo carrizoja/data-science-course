@@ -1,34 +1,43 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Find the cheap drinks"
+    "en": "Find the cheap drinks",
+    "es": "Encontrar las bebidas baratas"
   },
   "instructions": {
-    "en": "Write a function called cheap_drinks with one parameter, table. It returns a list with the names of the products that are in the category drink and have a price lower than 3. Then print cheap_drinks(products)."
+    "en": "Write a function called cheap_drinks with one parameter, table. It returns a list with the names of the products that are in the category drink and have a price lower than 3. Then print cheap_drinks(products).",
+    "es": "Escribe una función llamada cheap_drinks con un parámetro, table. Devuelve una lista con los nombres de los productos que son de la categoría drink (bebida) y tienen un precio menor que 3. Las columnas son product (producto), category (categoría) y price (precio). Después muestra cheap_drinks(products)."
   },
   "hints": [
     {
-      "en": "Inside the function, start with an empty list, such as names = [], and loop over table."
+      "en": "Inside the function, start with an empty list, such as names = [], and loop over table.",
+      "es": "Dentro de la función, empieza con una lista vacía, como names = [], y recorre table con un bucle."
     },
     {
-      "en": "Both conditions must be true: if row[\"category\"] == \"drink\" and row[\"price\"] < 3:"
+      "en": "Both conditions must be true: if row[\"category\"] == \"drink\" and row[\"price\"] < 3:",
+      "es": "Las dos condiciones deben ser verdaderas: if row[\"category\"] == \"drink\" and row[\"price\"] < 3:"
     },
     {
-      "en": "Add only the name with names.append(row[\"product\"]). Return the list after the loop, not inside it."
+      "en": "Add only the name with names.append(row[\"product\"]). Return the list after the loop, not inside it.",
+      "es": "Añade solo el nombre con names.append(row[\"product\"]). Devuelve la lista después del bucle, no dentro."
     }
   ],
   "messages": {
     "returns-the-names": {
-      "en": "cheap_drinks(table) returns a list with the names of the matching products, in the same order as the table. For products, it returns [\"tea\", \"water\"]."
+      "en": "cheap_drinks(table) returns a list with the names of the matching products, in the same order as the table. For products, it returns [\"tea\", \"water\"].",
+      "es": "cheap_drinks(table) devuelve una lista con los nombres de los productos que cumplen las condiciones, en el mismo orden que la tabla. Para products, devuelve [\"tea\", \"water\"]."
     },
     "uses-both-conditions": {
-      "en": "A product must meet both conditions: its category is drink, and its price is lower than 3. A price of exactly 3 is not lower than 3."
+      "en": "A product must meet both conditions: its category is drink, and its price is lower than 3. A price of exactly 3 is not lower than 3.",
+      "es": "Un producto debe cumplir las dos condiciones: su categoría es drink y su precio es menor que 3. Un precio de exactamente 3 no es menor que 3."
     },
     "works-with-another-table": {
-      "en": "cheap_drinks(table) must use the table it receives. When no product matches, it returns an empty list."
+      "en": "cheap_drinks(table) must use the table it receives. When no product matches, it returns an empty list.",
+      "es": "cheap_drinks(table) debe usar la tabla que recibe. Cuando ningún producto cumple las condiciones, devuelve una lista vacía."
     },
     "prints-the-names": {
-      "en": "Print cheap_drinks(products) after the function. Your program prints ['tea', 'water']."
+      "en": "Print cheap_drinks(products) after the function. Your program prints ['tea', 'water'].",
+      "es": "Muestra cheap_drinks(products) después de la función. Tu programa muestra ['tea', 'water']."
     }
   }
 }

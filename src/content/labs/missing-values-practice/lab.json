@@ -1,34 +1,43 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Average with missing values"
+    "en": "Average with missing values",
+    "es": "Promedio con valores que faltan"
   },
   "instructions": {
-    "en": "The file rain.csv has the columns day and rain, with the rain in millimeters. Some days have no value. Calculate the average rain of the days that have a value. Store it in average and print it."
+    "en": "The file rain.csv has the columns day and rain, with the rain in millimeters. Some days have no value. Calculate the average rain of the days that have a value. Store it in average and print it.",
+    "es": "El archivo rain.csv tiene las columnas day (día) y rain (lluvia), con la lluvia en milímetros. Algunos días no tienen valor. Calcula el promedio de lluvia de los días que tienen un valor. Guárdalo en average y muéstralo."
   },
   "hints": [
     {
-      "en": "Before you convert a value, check that it is not empty: if row[\"rain\"] != \"\":"
+      "en": "Before you convert a value, check that it is not empty: if row[\"rain\"] != \"\":",
+      "es": "Antes de convertir un valor, comprueba que no está vacío: if row[\"rain\"] != \"\":"
     },
     {
-      "en": "Use two accumulators: one for the total rain, and one for the number of days that have a value."
+      "en": "Use two accumulators: one for the total rain, and one for the number of days that have a value.",
+      "es": "Usa dos acumuladores: uno para el total de lluvia y otro para la cantidad de días que tienen un valor."
     },
     {
-      "en": "Convert the values with int(). After the loop, divide the total by the number of days."
+      "en": "Convert the values with int(). After the loop, divide the total by the number of days.",
+      "es": "Convierte los valores con int(). Después del bucle, divide el total entre la cantidad de días."
     }
   ],
   "messages": {
     "calculates-the-average": {
-      "en": "Store the average in average. Skip the days without a value, both when you add and when you count. For this file it is 7.0."
+      "en": "Store the average in average. Skip the days without a value, both when you add and when you count. For this file it is 7.0.",
+      "es": "Guarda el promedio en average. Omite los días sin valor, tanto al sumar como al contar. Para este archivo es 7.0."
     },
     "counts-days-with-zero": {
-      "en": "A day with 0 millimeters has a value, so it counts. Skip only the empty values."
+      "en": "A day with 0 millimeters has a value, so it counts. Skip only the empty values.",
+      "es": "Un día con 0 milímetros tiene un valor, así que cuenta. Omite solo los valores vacíos."
     },
     "prints-the-average": {
-      "en": "Print average once, after the loop. Your program prints 7.0."
+      "en": "Print average once, after the loop. Your program prints 7.0.",
+      "es": "Muestra average una vez, después del bucle. Tu programa muestra 7.0."
     },
     "reads-the-file": {
-      "en": "Calculate the average from rain.csv instead of writing the number yourself. Your code must work with any file that has the same columns."
+      "en": "Calculate the average from rain.csv instead of writing the number yourself. Your code must work with any file that has the same columns.",
+      "es": "Calcula el promedio a partir de rain.csv en lugar de escribir el número directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     }
   }
 }

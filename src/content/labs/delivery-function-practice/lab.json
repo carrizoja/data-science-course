@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Free delivery"
+    "en": "Free delivery",
+    "es": "Envío gratis"
   },
   "instructions": {
-    "en": "Write a function called show_delivery with two parameters, price and units, in that order. It multiplies them to get the total and prints Free delivery when the total is 20 or more, and Delivery costs 5 otherwise. Then call it once with a price of 4 and 3 units."
+    "en": "Write a function called show_delivery with two parameters, price and units, in that order. It multiplies them to get the total and prints Free delivery when the total is 20 or more, and Delivery costs 5 otherwise. Then call it once with a price of 4 and 3 units.",
+    "es": "Escribe una función llamada show_delivery con dos parámetros, price (precio) y units (unidades), en ese orden. Los multiplica para obtener el total y muestra Free delivery (envío gratis) cuando el total es 20 o más, y Delivery costs 5 (el envío cuesta 5) en los demás casos. Después llámala una vez con un precio de 4 y 3 unidades."
   },
   "hints": [
     {
-      "en": "Start with def show_delivery(price, units): and calculate total = price * units inside the function."
+      "en": "Start with def show_delivery(price, units): and calculate total = price * units inside the function.",
+      "es": "Empieza con def show_delivery(price, units): y calcula total = price * units dentro de la función."
     },
     {
-      "en": "Use if total >= 20: and else:, both indented inside the function. Indent each print() one level further."
+      "en": "Use if total >= 20: and else:, both indented inside the function. Indent each print() one level further.",
+      "es": "Usa if total >= 20: y else:, ambos con sangría dentro de la función. Añade un nivel más de sangría a cada print()."
     },
     {
-      "en": "After the function, write show_delivery(4, 3)."
+      "en": "After the function, write show_delivery(4, 3).",
+      "es": "Después de la función, escribe show_delivery(4, 3)."
     }
   ],
   "messages": {
     "free-from-twenty": {
-      "en": "show_delivery(price, units) prints Free delivery when price * units is 20 or more. For example, show_delivery(4, 5) does."
+      "en": "show_delivery(price, units) prints Free delivery when price * units is 20 or more. For example, show_delivery(4, 5) does.",
+      "es": "show_delivery(price, units) muestra Free delivery cuando price * units es 20 o más. Por ejemplo, show_delivery(4, 5) lo hace."
     },
     "costs-below-twenty": {
-      "en": "show_delivery(price, units) prints Delivery costs 5 when price * units is less than 20. For example, show_delivery(1, 19) does."
+      "en": "show_delivery(price, units) prints Delivery costs 5 when price * units is less than 20. For example, show_delivery(1, 19) does.",
+      "es": "show_delivery(price, units) muestra Delivery costs 5 cuando price * units es menor que 20. Por ejemplo, show_delivery(1, 19) lo hace."
     },
     "calls-the-function": {
-      "en": "Call show_delivery(4, 3) once after the function. The total is 12, so your program prints Delivery costs 5."
+      "en": "Call show_delivery(4, 3) once after the function. The total is 12, so your program prints Delivery costs 5.",
+      "es": "Llama a show_delivery(4, 3) una vez después de la función. El total es 12, así que tu programa muestra Delivery costs 5."
     }
   }
 }

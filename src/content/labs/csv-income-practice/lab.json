@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Calculate income from a file"
+    "en": "Calculate income from a file",
+    "es": "Calcular los ingresos de un archivo"
   },
   "instructions": {
-    "en": "The file sales.csv has the columns product, price, and units. Calculate the income of the whole file: the price multiplied by the units of every row, added together. Store it in income and print it."
+    "en": "The file sales.csv has the columns product, price, and units. Calculate the income of the whole file: the price multiplied by the units of every row, added together. Store it in income and print it.",
+    "es": "El archivo sales.csv tiene las columnas product (producto), price (precio) y units (unidades). Calcula los ingresos de todo el archivo: el precio multiplicado por las unidades de cada fila, todo sumado. Guárdalos en income y muestra income."
   },
   "hints": [
     {
-      "en": "Values from a file are text. Use float(row[\"price\"]) and int(row[\"units\"]) before you multiply."
+      "en": "Values from a file are text. Use float(row[\"price\"]) and int(row[\"units\"]) before you multiply.",
+      "es": "Los valores de un archivo son texto. Usa float(row[\"price\"]) e int(row[\"units\"]) antes de multiplicar."
     },
     {
-      "en": "Start with income = 0 before you open the file, and add to it inside the loop."
+      "en": "Start with income = 0 before you open the file, and add to it inside the loop.",
+      "es": "Empieza con income = 0 antes de abrir el archivo y suma a income dentro del bucle."
     },
     {
-      "en": "Print income once, after the loop, without indentation."
+      "en": "Print income once, after the loop, without indentation.",
+      "es": "Muestra income una vez, después del bucle, sin sangría."
     }
   ],
   "messages": {
     "calculates-the-income": {
-      "en": "Store the total income in income. For this file it is 59.5. Convert the price with float() and the units with int()."
+      "en": "Store the total income in income. For this file it is 59.5. Convert the price with float() and the units with int().",
+      "es": "Guarda los ingresos totales en income. Para este archivo son 59.5. Convierte el precio con float() y las unidades con int()."
     },
     "prints-the-income": {
-      "en": "Print income once, after the loop. Your program prints 59.5."
+      "en": "Print income once, after the loop. Your program prints 59.5.",
+      "es": "Muestra income una vez, después del bucle. Tu programa muestra 59.5."
     },
     "reads-the-file": {
-      "en": "Calculate the income from sales.csv instead of writing the number yourself. Your code must work with any file that has the same columns."
+      "en": "Calculate the income from sales.csv instead of writing the number yourself. Your code must work with any file that has the same columns.",
+      "es": "Calcula los ingresos a partir de sales.csv en lugar de escribir el número directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     }
   }
 }

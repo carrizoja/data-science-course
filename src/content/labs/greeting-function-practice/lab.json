@@ -1,28 +1,35 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Greet anyone"
+    "en": "Greet anyone",
+    "es": "Saludar a cualquier persona"
   },
   "instructions": {
-    "en": "Write a function called greet with one parameter, name. It prints Hello, followed by a space and the name, such as Hello, Ana. Then call it with \"Ana\" and with \"Luis\"."
+    "en": "Write a function called greet with one parameter, name. It prints Hello, followed by a space and the name, such as Hello, Ana. Then call it with \"Ana\" and with \"Luis\".",
+    "es": "Escribe una función llamada greet con un parámetro, name. Muestra Hello, seguido de un espacio y el nombre, como Hello, Ana. Después llámala con \"Ana\" y con \"Luis\"."
   },
   "hints": [
     {
-      "en": "The first line is def greet(name):."
+      "en": "The first line is def greet(name):.",
+      "es": "La primera línea es def greet(name):."
     },
     {
-      "en": "Inside the function, print(\"Hello,\", name) adds the space for you. Do not put quotes around name."
+      "en": "Inside the function, print(\"Hello,\", name) adds the space for you. Do not put quotes around name.",
+      "es": "Dentro de la función, print(\"Hello,\", name) añade el espacio por ti. No pongas comillas alrededor de name."
     },
     {
-      "en": "After the function, write greet(\"Ana\") and greet(\"Luis\") without indentation."
+      "en": "After the function, write greet(\"Ana\") and greet(\"Luis\") without indentation.",
+      "es": "Después de la función, escribe greet(\"Ana\") y greet(\"Luis\") sin sangría."
     }
   ],
   "messages": {
     "greets-any-name": {
-      "en": "Define greet(name) so that it prints Hello, and the name it receives. For example, greet(\"Sol\") prints Hello, Sol."
+      "en": "Define greet(name) so that it prints Hello, and the name it receives. For example, greet(\"Sol\") prints Hello, Sol.",
+      "es": "Define greet(name) para que muestre Hello, y el nombre que recibe. Por ejemplo, greet(\"Sol\") muestra Hello, Sol."
     },
     "greets-ana-and-luis": {
-      "en": "Call greet(\"Ana\") and then greet(\"Luis\"), so your program prints one greeting for each."
+      "en": "Call greet(\"Ana\") and then greet(\"Luis\"), so your program prints one greeting for each.",
+      "es": "Llama a greet(\"Ana\") y después a greet(\"Luis\"), para que tu programa muestre un saludo para cada nombre."
     }
   }
 }

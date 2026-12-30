@@ -1,0 +1,201 @@
+---
+title: Tablas como listas de diccionarios
+description: Guarda una tabla en Python, elige las filas que necesitas y calcula totales para cada grupo.
+goals:
+  - Guardar una tabla como una lista de diccionarios.
+  - Elegir filas con and, or y not.
+  - Calcular un total para toda la tabla y para cada grupo.
+---
+
+La mayoría de los datos vienen en tablas, como las de una hoja de cálculo. Esta tiene el producto (`product`), la categoría (`category`) y el precio (`price`):
+
+```text
+product   category   price
+coffee    drink      3
+tea       drink      2
+cake      food       4
+```
+
+Cada línea debajo de los nombres es una **fila**. Describe una cosa, aquí un producto. Cada grupo vertical de valores es una **columna**. Tiene un nombre, como `price`, y contiene el mismo tipo de valor en todas las filas.
+
+En los datos de este curso, los nombres de las columnas y los valores están en inglés. Aquí, `drink` significa bebida y `food` significa comida.
+
+Ya conoces todo lo necesario para guardar una tabla en Python.
+
+## Guardar una tabla
+
+Una fila es un diccionario, con los nombres de las columnas como claves. La tabla completa es una lista de esos diccionarios:
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3},
+    {"product": "tea", "category": "drink", "price": 2},
+    {"product": "cake", "category": "food", "price": 4},
+]
+
+print(len(products))
+print(products[0])
+print(products[0]["price"])
+```
+
+```text
+3
+{'product': 'coffee', 'category': 'drink', 'price': 3}
+3
+```
+
+Puedes escribir una lista larga en varias líneas, con una coma después de cada fila. Python lee hasta el corchete de cierre.
+
+Lee `products[0]["price"]` de izquierda a derecha. `products[0]` es la primera fila, que es un diccionario. Después, `["price"]` lee un valor de esa fila.
+
+## Recorrer todas las filas
+
+Un bucle `for` te da una fila cada vez. La variable se llama `row`, que significa "fila":
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3},
+    {"product": "tea", "category": "drink", "price": 2},
+    {"product": "cake", "category": "food", "price": 4},
+]
+
+for row in products:
+    print(f"{row['product']} costs {row['price']}")
+```
+
+```text
+coffee costs 3
+tea costs 2
+cake costs 4
+```
+
+Dentro de esta f-string, las claves tienen comillas simples `'` porque la propia cadena usa comillas dobles `"`. Python acepta los dos tipos de comillas. Usar tipos diferentes deja claro dónde termina la cadena.
+
+## Calcular un total
+
+Usa un acumulador, como hiciste con una lista de números. El único paso nuevo es leer la columna de cada fila. Aquí, `units` son las unidades vendidas e `income` son los ingresos:
+
+```python
+sales = [
+    {"product": "coffee", "price": 3, "units": 10},
+    {"product": "tea", "price": 2, "units": 5},
+]
+
+income = 0
+for row in sales:
+    income = income + row["price"] * row["units"]
+print(income)
+```
+
+```text
+40
+```
+
+El bucle calcula `3 * 10` para la primera fila y `2 * 5` para la segunda, y suma ambos resultados a `income`.
+
+## Elegir algunas filas
+
+Conservar solo las filas que cumplen una condición se llama **filtrar**. Empieza con una lista vacía y añade las filas que quieres:
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3},
+    {"product": "tea", "category": "drink", "price": 2},
+    {"product": "cake", "category": "food", "price": 4},
+]
+
+drinks = []
+for row in products:
+    if row["category"] == "drink":
+        drinks.append(row)
+
+print(len(drinks))
+```
+
+```text
+2
+```
+
+`drinks` también es una tabla, así que puedes usarla igual que `products`. La tabla original no cambia.
+
+## Combinar condiciones
+
+A veces una condición no es suficiente. Usa estas palabras para combinarlas:
+
+- `and` ("y") es verdadero cuando las dos condiciones son verdaderas.
+- `or` ("o") es verdadero cuando al menos una condición es verdadera.
+- `not` ("no") cambia verdadero por falso, y falso por verdadero.
+
+En esta tabla, la columna `sold_out` indica si el producto está agotado:
+
+```python
+products = [
+    {"product": "coffee", "category": "drink", "price": 3, "sold_out": False},
+    {"product": "tea", "category": "drink", "price": 2, "sold_out": True},
+    {"product": "cake", "category": "food", "price": 4, "sold_out": False},
+]
+
+for row in products:
+    if row["category"] == "drink" and row["price"] < 3:
+        print(f"Cheap drink: {row['product']}")
+    if row["category"] == "food" or row["price"] < 3:
+        print(f"Food or cheap: {row['product']}")
+    if not row["sold_out"]:
+        print(f"Available: {row['product']}")
+```
+
+```text
+Available: coffee
+Cheap drink: tea
+Food or cheap: tea
+Food or cheap: cake
+Available: cake
+```
+
+Escribe una condición completa a cada lado de `and` y `or`. Esta línea parece correcta si la lees como una frase, pero es un error:
+
+```python
+if row["category"] == "drink" or "food":
+```
+
+Python no compara la categoría con `"food"`. Trata el texto `"food"` por sí solo como verdadero, así que la condición es verdadera para todas las filas. Escribe `row["category"] == "drink" or row["category"] == "food"`.
+
+## Calcular un total para cada grupo
+
+¿Cuántas unidades se vendieron en cada categoría? En la lección sobre diccionarios sumaste `1` por cada elemento. Aquí sumas el valor de una columna:
+
+```python
+sales = [
+    {"product": "coffee", "category": "drink", "units": 10},
+    {"product": "cake", "category": "food", "units": 4},
+    {"product": "tea", "category": "drink", "units": 5},
+]
+
+totals = {}
+for row in sales:
+    category = row["category"]
+    if category in totals:
+        totals[category] = totals[category] + row["units"]
+    else:
+        totals[category] = row["units"]
+
+print(totals)
+```
+
+```text
+{'drink': 15, 'food': 4}
+```
+
+La primera vez que aparece una categoría, su total son las unidades de esa fila. Después, el bucle suma al total las unidades de cada fila nueva.
+
+Filtrar, sumar y agrupar responden a una gran parte de las preguntas que se hacen sobre los datos. En módulos posteriores usarás herramientas que hacen esto en una línea. Siguen los mismos pasos.
+
+## Práctica
+
+Calcula los ingresos de una tabla, después elige filas con dos condiciones y después calcula un total para cada grupo.
+
+<Exercise id="table-income-practice" />
+
+<Exercise id="filter-rows-practice" />
+
+<Exercise id="group-totals-practice" />

@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Update a product"
+    "en": "Update a product",
+    "es": "Actualizar un producto"
   },
   "instructions": {
-    "en": "The dictionary product describes a product in a shop. Raise its price by 1, and add the key stock with the value 20. Then print the new price by reading it from the dictionary."
+    "en": "The dictionary product describes a product in a shop. Raise its price by 1, and add the key stock with the value 20. Then print the new price by reading it from the dictionary.",
+    "es": "El diccionario product describe un producto de una tienda. Sube su precio (price) en 1 y añade la clave stock (existencias) con el valor 20. Después muestra el precio nuevo leyéndolo del diccionario."
   },
   "hints": [
     {
-      "en": "Read the old price, add 1, and store the result under the same key: product[\"price\"] = product[\"price\"] + 1."
+      "en": "Read the old price, add 1, and store the result under the same key: product[\"price\"] = product[\"price\"] + 1.",
+      "es": "Lee el precio anterior, suma 1 y guarda el resultado en la misma clave: product[\"price\"] = product[\"price\"] + 1."
     },
     {
-      "en": "Adding a key looks the same as changing one: product[\"stock\"] = 20."
+      "en": "Adding a key looks the same as changing one: product[\"stock\"] = 20.",
+      "es": "Añadir una clave se escribe igual que cambiarla: product[\"stock\"] = 20."
     },
     {
-      "en": "Print the value with print(product[\"price\"])."
+      "en": "Print the value with print(product[\"price\"]).",
+      "es": "Muestra el valor con print(product[\"price\"])."
     }
   ],
   "messages": {
     "changes-the-price": {
-      "en": "Add 1 to the value of the key price, so that it becomes 4. Your code must work with any starting price, and must keep the other keys of product."
+      "en": "Add 1 to the value of the key price, so that it becomes 4. Your code must work with any starting price, and must keep the other keys of product.",
+      "es": "Suma 1 al valor de la clave price, para que sea 4. Tu código debe funcionar con cualquier precio inicial y debe conservar las demás claves de product."
     },
     "adds-the-stock": {
-      "en": "Add the key stock with the number 20. Keys must match exactly, so use small letters."
+      "en": "Add the key stock with the number 20. Keys must match exactly, so use small letters.",
+      "es": "Añade la clave stock con el número 20. Las claves deben coincidir exactamente, así que usa minúsculas."
     },
     "prints-the-price": {
-      "en": "Print only product[\"price\"], after you change it. Your program prints 4. Do not write the number yourself."
+      "en": "Print only product[\"price\"], after you change it. Your program prints 4. Do not write the number yourself.",
+      "es": "Muestra solo product[\"price\"], después de cambiarlo. Tu programa muestra 4. No escribas el número directamente."
     }
   }
 }

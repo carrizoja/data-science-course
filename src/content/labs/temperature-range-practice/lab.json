@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Find the temperature range"
+    "en": "Find the temperature range",
+    "es": "Encontrar la diferencia de temperatura"
   },
   "instructions": {
-    "en": "Write a function called temperature_range with one parameter, temperatures, which is a list with at least one number. It returns the highest temperature minus the lowest, rounded to 1 decimal. Then store the result for week in difference, and print difference."
+    "en": "Write a function called temperature_range with one parameter, temperatures, which is a list with at least one number. It returns the highest temperature minus the lowest, rounded to 1 decimal. Then store the result for week in difference, and print difference.",
+    "es": "Escribe una función llamada temperature_range con un parámetro, temperatures, que es una lista con al menos un número. Devuelve la temperatura más alta menos la más baja, redondeada a 1 decimal. Después guarda el resultado de week (semana) en difference y muestra difference."
   },
   "hints": [
     {
-      "en": "max(temperatures) returns the highest number, and min(temperatures) the lowest."
+      "en": "max(temperatures) returns the highest number, and min(temperatures) the lowest.",
+      "es": "max(temperatures) devuelve el número más alto y min(temperatures) el más bajo."
     },
     {
-      "en": "Return round(max(temperatures) - min(temperatures), 1)."
+      "en": "Return round(max(temperatures) - min(temperatures), 1).",
+      "es": "Devuelve round(max(temperatures) - min(temperatures), 1)."
     },
     {
-      "en": "After the function, write difference = temperature_range(week) and then print(difference)."
+      "en": "After the function, write difference = temperature_range(week) and then print(difference).",
+      "es": "Después de la función, escribe difference = temperature_range(week) y después print(difference)."
     }
   ],
   "messages": {
     "returns-the-range": {
-      "en": "temperature_range(temperatures) returns the highest minus the lowest. For example, temperature_range([10, 25, 15]) returns 15."
+      "en": "temperature_range(temperatures) returns the highest minus the lowest. For example, temperature_range([10, 25, 15]) returns 15.",
+      "es": "temperature_range(temperatures) devuelve la más alta menos la más baja. Por ejemplo, temperature_range([10, 25, 15]) devuelve 15."
     },
     "rounds-the-result": {
-      "en": "Round the result to 1 decimal with round(). For example, temperature_range([0.1, 0.4]) returns 0.3."
+      "en": "Round the result to 1 decimal with round(). For example, temperature_range([0.1, 0.4]) returns 0.3.",
+      "es": "Redondea el resultado a 1 decimal con round(). Por ejemplo, temperature_range([0.1, 0.4]) devuelve 0.3."
     },
     "prints-the-difference": {
-      "en": "Store temperature_range(week) in difference and print it. For this week your program prints 6.3."
+      "en": "Store temperature_range(week) in difference and print it. For this week your program prints 6.3.",
+      "es": "Guarda temperature_range(week) en difference y muéstralo. Para esta semana tu programa muestra 6.3."
     }
   }
 }

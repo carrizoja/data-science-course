@@ -30,9 +30,9 @@
 
 ## 4. Module 2 in Spanish
 
-- [ ] 4.1 Add the new terms to the Spanish glossary, and verify every concept in the Module 2 concept list has an entry or is a Python name
-- [ ] 4.2 Translate the six lessons, including explanations of English column names, and verify each has the same exercises and code as the English lesson
-- [ ] 4.3 Translate module, lab, and quiz text and declare Spanish for the module, and verify the content test reports no missing text
+- [x] 4.1 Add the new terms to the Spanish glossary, and verify every concept in the Module 2 concept list has an entry or is a Python name
+- [x] 4.2 Translate the six lessons, including explanations of English column names, and verify each has the same exercises and code as the English lesson
+- [x] 4.3 Translate module, lab, and quiz text and declare Spanish for the module, and verify the content test reports no missing text
 
 ## 5. Integration checks
 

@@ -1,25 +1,31 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Show a menu"
+    "en": "Show a menu",
+    "es": "Mostrar un menú"
   },
   "instructions": {
-    "en": "Write a function called show_menu, without parameters. It prints Coffee: 3 on one line and Tea: 2 on the next line. Then call it twice, so the menu appears two times."
+    "en": "Write a function called show_menu, without parameters. It prints Coffee: 3 on one line and Tea: 2 on the next line. Then call it twice, so the menu appears two times.",
+    "es": "Escribe una función llamada show_menu, sin parámetros. Muestra Coffee: 3 en una línea y Tea: 2 en la línea siguiente. Después llámala dos veces, para que el menú aparezca dos veces."
   },
   "hints": [
     {
-      "en": "Start with def show_menu(): and indent the two print() lines below it."
+      "en": "Start with def show_menu(): and indent the two print() lines below it.",
+      "es": "Empieza con def show_menu(): y escribe debajo las dos líneas print() con sangría."
     },
     {
-      "en": "The calls go after the function, without indentation. Write show_menu() on two lines."
+      "en": "The calls go after the function, without indentation. Write show_menu() on two lines.",
+      "es": "Las llamadas van después de la función, sin sangría. Escribe show_menu() en dos líneas."
     }
   ],
   "messages": {
     "shows-the-menu": {
-      "en": "Define show_menu() without parameters. When it is called, it prints Coffee: 3 and then Tea: 2."
+      "en": "Define show_menu() without parameters. When it is called, it prints Coffee: 3 and then Tea: 2.",
+      "es": "Define show_menu() sin parámetros. Cuando se llama, muestra Coffee: 3 y después Tea: 2."
     },
     "calls-it-twice": {
-      "en": "Call show_menu() twice after the function, so your program prints the menu two times."
+      "en": "Call show_menu() twice after the function, so your program prints the menu two times.",
+      "es": "Llama a show_menu() dos veces después de la función, para que tu programa muestre el menú dos veces."
     }
   }
 }

@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Calculate the income"
+    "en": "Calculate the income",
+    "es": "Calcular los ingresos"
   },
   "instructions": {
-    "en": "Each row of the table sales has a product, a price, and the units sold. Use a loop to calculate the income of the whole table: the price multiplied by the units of every row, added together. Store it in income and print it."
+    "en": "Each row of the table sales has a product, a price, and the units sold. Use a loop to calculate the income of the whole table: the price multiplied by the units of every row, added together. Store it in income and print it.",
+    "es": "Cada fila de la tabla sales (ventas) tiene un producto (product), un precio (price) y las unidades vendidas (units). Usa un bucle para calcular los ingresos de toda la tabla: el precio multiplicado por las unidades de cada fila, todo sumado. Guárdalos en income y muestra income."
   },
   "hints": [
     {
-      "en": "Start with income = 0 before the loop, and write for row in sales:."
+      "en": "Start with income = 0 before the loop, and write for row in sales:.",
+      "es": "Empieza con income = 0 antes del bucle y escribe for row in sales:."
     },
     {
-      "en": "Read the columns of a row with row[\"price\"] and row[\"units\"]."
+      "en": "Read the columns of a row with row[\"price\"] and row[\"units\"].",
+      "es": "Lee las columnas de una fila con row[\"price\"] y row[\"units\"]."
     },
     {
-      "en": "Inside the loop, add row[\"price\"] * row[\"units\"] to income. Print income after the loop."
+      "en": "Inside the loop, add row[\"price\"] * row[\"units\"] to income. Print income after the loop.",
+      "es": "Dentro del bucle, suma row[\"price\"] * row[\"units\"] a income. Muestra income después del bucle."
     }
   ],
   "messages": {
     "calculates-the-income": {
-      "en": "Store the total income in income. For this table it is 62."
+      "en": "Store the total income in income. For this table it is 62.",
+      "es": "Guarda los ingresos totales en income. Para esta tabla son 62."
     },
     "works-with-another-table": {
-      "en": "Your code must work with any table that has these columns. Use a loop over sales instead of writing the numbers yourself."
+      "en": "Your code must work with any table that has these columns. Use a loop over sales instead of writing the numbers yourself.",
+      "es": "Tu código debe funcionar con cualquier tabla que tenga estas columnas. Usa un bucle sobre sales en lugar de escribir los números directamente."
     },
     "prints-the-income": {
-      "en": "Print income once, after the loop. Do not indent print(income)."
+      "en": "Print income once, after the loop. Do not indent print(income).",
+      "es": "Muestra income una vez, después del bucle. No pongas sangría a print(income)."
     }
   }
 }

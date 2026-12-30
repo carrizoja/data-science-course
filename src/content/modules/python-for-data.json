@@ -1,11 +1,13 @@
 {
   "order": 2,
-  "locales": ["en"],
+  "locales": ["en", "es"],
   "title": {
-    "en": "Python for Data"
+    "en": "Python for Data",
+    "es": "Python para datos"
   },
   "summary": {
-    "en": "Write your own functions, give names to your data, clean text, and read your first data file."
+    "en": "Write your own functions, give names to your data, clean text, and read your first data file.",
+    "es": "Escribe tus propias funciones, da nombres a tus datos, limpia texto y lee tu primer archivo de datos."
   },
   "lessons": [
     {

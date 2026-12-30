@@ -1,0 +1,157 @@
+---
+title: Funciones
+description: Da un nombre a un grupo de pasos, ejecútalos cuando los necesites y pásales valores diferentes.
+goals:
+  - Escribir una función y llamarla.
+  - Usar parámetros para dar valores diferentes a una función.
+  - Entender el error que aparece cuando falta un valor en una llamada.
+---
+
+Ya usas funciones. `print()`, `len()` y `range()` son funciones que vienen con Python. En esta lección escribes las tuyas.
+
+Una **función** es un grupo de pasos con un nombre. Escribes los pasos una sola vez y después los ejecutas todas las veces que quieras usando ese nombre.
+
+## Definir una función
+
+Este programa muestra el horario de una tienda. `show_hours` significa "mostrar horario":
+
+```python
+def show_hours():
+    print("Monday to Friday: 9 to 6")
+    print("Saturday: 10 to 2")
+
+show_hours()
+```
+
+```text
+Monday to Friday: 9 to 6
+Saturday: 10 to 2
+```
+
+La primera línea tiene cuatro partes:
+
+- `def` le indica a Python que estás definiendo una función.
+- `show_hours` es el nombre que eliges. Usa letras minúsculas y guiones bajos, igual que en las variables.
+- Los paréntesis `()` siempre son necesarios, aunque estén vacíos.
+- Los dos puntos `:` terminan la línea, igual que después de `if` y `for`.
+
+Las líneas con sangría son los pasos de la función. Se llaman el **cuerpo** de la función.
+
+## Llamar a una función
+
+Definir una función no la ejecuta. Python solo recuerda los pasos. Para ejecutarlos, escribe el nombre seguido de paréntesis. Esto se llama **llamar** a la función.
+
+Puedes llamar a una función más de una vez:
+
+```python
+def show_line():
+    print("----------")
+
+show_line()
+print("Menu")
+show_line()
+```
+
+```text
+----------
+Menu
+----------
+```
+
+Las llamadas no tienen sangría, porque no forman parte de la función. Si ejecutas tu código y no aparece nada, comprueba que has llamado a la función.
+
+Define la función antes de llamarla. Python lee de arriba abajo, así que primero debe encontrar la definición.
+
+## Dar un valor a una función
+
+Las funciones anteriores siempre hacen lo mismo. La mayoría de las funciones necesitan alguna información para trabajar. Escribe un nombre dentro de los paréntesis para recibir un valor:
+
+```python
+def welcome(name):
+    print("Welcome,", name)
+
+welcome("Ana")
+welcome("Luis")
+```
+
+```text
+Welcome, Ana
+Welcome, Luis
+```
+
+En la definición, `name` es un **parámetro**. Funciona como una variable que recibe su valor cuando llamas a la función. En la primera llamada es `"Ana"` y en la segunda es `"Luis"`.
+
+El valor que escribes en la llamada es un **argumento**. El parámetro es la caja vacía y el argumento es lo que pones en ella.
+
+También puedes usar una variable como argumento:
+
+```python
+def welcome(name):
+    print("Welcome,", name)
+
+customer = "Sofia"
+welcome(customer)
+```
+
+```text
+Welcome, Sofia
+```
+
+La variable y el parámetro pueden tener nombres diferentes. Python pasa el valor, no el nombre.
+
+## Usar varios parámetros
+
+Separa los parámetros con comas. Python los relaciona con los argumentos por su posición: el primer argumento va al primer parámetro, el segundo al segundo, y así sucesivamente.
+
+```python
+def show_price(product, price):
+    print(product, "costs", price)
+
+show_price("Coffee", 3)
+show_price("Tea", 2)
+```
+
+```text
+Coffee costs 3
+Tea costs 2
+```
+
+Cada parámetro necesita un valor. Si escribes `show_price("Coffee")`, Python se detiene con este error:
+
+```text
+TypeError: show_price() missing 1 required positional argument: 'price'
+```
+
+El mensaje dice que falta 1 argumento. También indica qué función tiene el problema y qué parámetro no tiene valor. Aquí, la llamada necesita un precio (`price`).
+
+## Usar lo que ya sabes dentro de una función
+
+El cuerpo de una función puede contener cualquier código, como un `if` o un bucle. Añádele un nivel más de sangría, como siempre:
+
+```python
+def show_result(score):
+    if score >= 60:
+        print("Pass")
+    else:
+        print("Fail")
+
+show_result(75)
+show_result(40)
+```
+
+```text
+Pass
+Fail
+```
+
+Escribiste la decisión una sola vez y ahora puedes usarla con cualquier puntuación. Si cambia la puntuación necesaria para aprobar, solo tienes que corregir una línea.
+
+## Práctica
+
+Escribe una función sin parámetros, después una con un parámetro y después una que tome una decisión.
+
+<Exercise id="menu-function-practice" />
+
+<Exercise id="greeting-function-practice" />
+
+<Exercise id="delivery-function-practice" />

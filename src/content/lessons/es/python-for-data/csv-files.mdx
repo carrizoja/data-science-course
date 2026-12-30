@@ -1,0 +1,187 @@
+---
+title: Leer archivos CSV
+description: Abre un archivo de datos, convierte su texto en números y trata los valores que faltan.
+goals:
+  - Leer un archivo CSV fila por fila.
+  - Convertir en números el texto de un archivo.
+  - Omitir los valores vacíos para que no detengan tu programa.
+---
+
+Hasta ahora escribías los datos dentro de tu programa. Los datos reales suelen venir en un archivo, y pueden tener miles de filas. En esta lección lees una tabla desde un archivo.
+
+## Qué es un archivo CSV
+
+Un **archivo CSV** es un archivo de texto que contiene una tabla. CSV son las siglas en inglés de "valores separados por comas". El archivo `sales.csv` contiene las ventas de una tienda, con las columnas producto (`product`), precio (`price`) y unidades (`units`):
+
+```text
+product,price,units
+coffee,3,10
+tea,2.5,4
+cake,4,6
+```
+
+La primera línea tiene los nombres de las columnas. Cada una de las demás líneas es una fila, con comas entre los valores. Los decimales se escriben con punto, igual que en Python. Los programas de hojas de cálculo pueden guardar una tabla en este formato, y muchos sitios web ofrecen sus datos en él.
+
+## Leer las filas
+
+Python tiene un **módulo** para esto, llamado `csv`. Un módulo de Python es un conjunto de herramientas ya preparadas que cargas cuando las necesitas. La palabra `import` lo carga:
+
+```python
+import csv
+
+with open("sales.csv") as file:
+    for row in csv.DictReader(file):
+        print(row)
+```
+
+```text
+{'product': 'coffee', 'price': '3', 'units': '10'}
+{'product': 'tea', 'price': '2.5', 'units': '4'}
+{'product': 'cake', 'price': '4', 'units': '6'}
+```
+
+Cada fila es un diccionario, con los nombres de las columnas como claves. Es el mismo tipo de tabla que usaste en la lección anterior.
+
+El programa tiene estos pasos:
+
+- `import csv` carga el módulo. Escríbelo una vez, al principio.
+- `open("sales.csv")` abre el archivo. El nombre debe coincidir exactamente, incluido `.csv`.
+- `with ... as file:` da el nombre `file` al archivo abierto, y lo cierra cuando termina el bloque con sangría.
+- `csv.DictReader(file)` lee el archivo y te da un diccionario por cada fila. `DictReader` es una herramienta del módulo `csv`, así que escribes `csv.` antes.
+
+También podrías dividir cada línea por las comas con `split(",")`. Eso falla cuando un valor contiene una coma, como `"Cake, large"`. En un archivo CSV, las comillas alrededor de un valor indican que su coma forma parte del texto, y `csv` las entiende.
+
+Si el nombre del archivo es incorrecto, Python se detiene con un `FileNotFoundError`:
+
+```text
+FileNotFoundError: [Errno 44] No such file or directory: 'sale.csv'
+```
+
+El mensaje dice que el archivo no existe. La última parte muestra el nombre que buscó Python. El número que aparece después de `Errno` puede ser diferente en otra computadora.
+
+## Convertir texto en números
+
+Mira la salida otra vez: `'price': '3'` tiene comillas alrededor del `3`. Un archivo solo contiene texto, así que **cada valor que lees es una cadena**. Convierte los valores con los que quieras calcular:
+
+```python
+import csv
+
+income = 0
+with open("sales.csv") as file:
+    for row in csv.DictReader(file):
+        price = float(row["price"])
+        units = int(row["units"])
+        income = income + price * units
+print(income)
+```
+
+```text
+64.0
+```
+
+Usa `int()` para números enteros y `float()` para números que pueden tener decimales. Los precios necesitan `float()` porque uno de ellos es `2.5`.
+
+Si olvidas convertir, `income + row["units"]` se detiene con un `TypeError`, porque Python no puede sumar un número y un texto.
+
+## Conservar las filas para después
+
+Solo puedes leer las filas dentro del bloque `with`. Cuando termina, el archivo está cerrado, y leer de él se detiene con un `ValueError`. Para usar la tabla más de una vez, guarda las filas en una lista:
+
+```python
+import csv
+
+sales = []
+with open("sales.csv") as file:
+    for row in csv.DictReader(file):
+        sales.append(row)
+
+print(len(sales))
+print(sales[0]["product"])
+```
+
+```text
+3
+coffee
+```
+
+Las dos últimas líneas no tienen sangría. Se ejecutan cuando el archivo ya está cerrado, y funcionan porque `sales` es una lista normal.
+
+## Omitir los valores vacíos
+
+Los datos reales casi nunca están completos. El archivo `visits.csv` contiene los visitantes (`visitors`) de un museo cada día (`day`), y nadie anotó el número del martes (`Tuesday`):
+
+```text
+day,visitors
+Monday,40
+Tuesday,
+Wednesday,50
+```
+
+Python lee el valor que falta como una cadena vacía, `""`. No puedes convertirla. `int("")` se detiene con este error:
+
+```text
+ValueError: invalid literal for int() with base 10: ''
+```
+
+Las dos comillas del final del mensaje no tienen nada entre ellas. Eso te indica que el valor estaba vacío. Compruébalo antes de convertir:
+
+```python
+import csv
+
+total = 0
+days = 0
+with open("visits.csv") as file:
+    for row in csv.DictReader(file):
+        if row["visitors"] != "":
+            total = total + int(row["visitors"])
+            days = days + 1
+
+print(total)
+print(total / days)
+```
+
+```text
+90
+45.0
+```
+
+El programa cuenta solo los días que tienen un número. No reemplaces un valor que falta por `0` sin pensarlo. Un valor vacío significa "no lo sabemos", y `0` significa "no vino nadie". Con `0`, el promedio sería `30.0`, que es incorrecto.
+
+## Limpiar el texto mientras lees
+
+Los valores de un archivo también pueden tener espacios sobrantes o mezclar mayúsculas y minúsculas. El archivo `orders.csv` contiene:
+
+```text
+drink
+Coffee
+ coffee
+TEA
+```
+
+Usa los métodos de texto que conoces en cada valor antes de compararlo, contarlo o agruparlo:
+
+```python
+import csv
+
+with open("orders.csv") as file:
+    for row in csv.DictReader(file):
+        print(row["drink"].strip().lower())
+```
+
+```text
+coffee
+coffee
+tea
+```
+
+Ya tienes todos los pasos para responder una pregunta con un archivo de datos: leer las filas, limpiar el texto, omitir lo que falta, convertir los números y calcular.
+
+## Práctica
+
+Cada ejercicio muestra su archivo de datos encima del editor. Tu código lo abre por su nombre. Primero lee una columna, después calcula un total y después calcula un promedio con valores que faltan.
+
+<Exercise id="read-csv-practice" />
+
+<Exercise id="csv-income-practice" />
+
+<Exercise id="missing-values-practice" />

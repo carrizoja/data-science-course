@@ -39,3 +39,39 @@ Terms used consistently across the Spanish course. Write neutral Spanish and add
 | starter code | código inicial | |
 | sample solution | solución de ejemplo | |
 | score | puntuación | Code identifiers such as `score` stay as code. |
+| define (a function) | definir | |
+| call (verb / noun) | llamar a / llamada | "Llamar a la función". |
+| function body | cuerpo | |
+| parameter | parámetro | The name in the definition. |
+| argument | argumento | The value in the call. |
+| return (verb) | devolver | Not "retornar". `return` stays as code. |
+| round (verb) | redondear | `round()`. |
+| dictionary | diccionario | |
+| key | clave | Not "llave", which is the curly brace. |
+| pair | par | A key and its value. |
+| curly brace | llave | `{` and `}`. |
+| square bracket | corchete | `[` and `]`. |
+| count (verb / noun) | contar / cantidad | |
+| text method | método de texto | |
+| method | método | |
+| capital / small letters | mayúsculas / minúsculas | |
+| replace | reemplazar | `replace()`. |
+| split | dividir | `split()`. |
+| empty string | cadena vacía | `""`. |
+| empty list / dictionary | lista vacía / diccionario vacío | |
+| f-string | f-string | Feminine: "una f-string". |
+| table | tabla | |
+| row | fila | The variable `row` stays as code. |
+| column | columna | Column names stay in English. Explain each one in Spanish the first time a lesson or lab uses it. |
+| filter | filtrar | |
+| group | grupo / agrupar | |
+| total | total | |
+| average | promedio | Not "media". |
+| income | ingresos | |
+| units | unidades | |
+| CSV file | archivo CSV | Not "fichero". |
+| data file | archivo de datos | |
+| module (Python) | módulo de Python | Say "de Python" at first mention, because the course also has modules. |
+| missing value | valor que falta | |
+| skip | omitir | |
+| convert | convertir | |

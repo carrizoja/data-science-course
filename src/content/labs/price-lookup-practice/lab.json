@@ -1,31 +1,39 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Look up a price"
+    "en": "Look up a price",
+    "es": "Buscar un precio"
   },
   "instructions": {
-    "en": "Write a function called find_price with two parameters: prices, which is a dictionary, and product. It returns the price of the product. When the product is not in the dictionary, it returns 0. Then print the price of tea and the price of juice."
+    "en": "Write a function called find_price with two parameters: prices, which is a dictionary, and product. It returns the price of the product. When the product is not in the dictionary, it returns 0. Then print the price of tea and the price of juice.",
+    "es": "Escribe una función llamada find_price con dos parámetros: prices, que es un diccionario, y product. Devuelve el precio del producto. Cuando el producto no está en el diccionario, devuelve 0. Después muestra el precio de tea (té) y el precio de juice (jugo)."
   },
   "hints": [
     {
-      "en": "Inside the function, use if product in prices: to check whether the key exists."
+      "en": "Inside the function, use if product in prices: to check whether the key exists.",
+      "es": "Dentro de la función, usa if product in prices: para comprobar si existe la clave."
     },
     {
-      "en": "Return prices[product], without quotes around product. Quotes would look for a key called product."
+      "en": "Return prices[product], without quotes around product. Quotes would look for a key called product.",
+      "es": "Devuelve prices[product], sin comillas alrededor de product. Con comillas, Python buscaría una clave llamada product."
     },
     {
-      "en": "After the function, write print(find_price(prices, \"tea\")) and then the same for \"juice\"."
+      "en": "After the function, write print(find_price(prices, \"tea\")) and then the same for \"juice\".",
+      "es": "Después de la función, escribe print(find_price(prices, \"tea\")) y después lo mismo para \"juice\"."
     }
   ],
   "messages": {
     "returns-the-price": {
-      "en": "find_price(prices, product) returns the price of any product in the dictionary it receives. For example, find_price({\"milk\": 5}, \"milk\") returns 5. Use return, not print()."
+      "en": "find_price(prices, product) returns the price of any product in the dictionary it receives. For example, find_price({\"milk\": 5}, \"milk\") returns 5. Use return, not print().",
+      "es": "find_price(prices, product) devuelve el precio de cualquier producto del diccionario que recibe. Por ejemplo, find_price({\"milk\": 5}, \"milk\") devuelve 5. Usa return, no print()."
     },
     "handles-a-missing-product": {
-      "en": "When the product is not a key of the dictionary, find_price(prices, product) returns 0. Check with in before you read the value."
+      "en": "When the product is not a key of the dictionary, find_price(prices, product) returns 0. Check with in before you read the value.",
+      "es": "Cuando el producto no es una clave del diccionario, find_price(prices, product) devuelve 0. Compruébalo con in antes de leer el valor."
     },
     "prints-both-prices": {
-      "en": "Print the price of \"tea\" and then the price of \"juice\" by calling find_price. Your program prints 2 and then 0."
+      "en": "Print the price of \"tea\" and then the price of \"juice\" by calling find_price. Your program prints 2 and then 0.",
+      "es": "Muestra el precio de \"tea\" y después el precio de \"juice\" llamando a find_price. Tu programa muestra 2 y después 0."
     }
   }
 }
