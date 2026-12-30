@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Fill gaps that have a meaning"
+  },
+  "instructions": {
+    "en": "The file parcels.csv has the columns parcel, price, and insurance. The insurance is empty when the customer did not buy it, so an empty value means 0. Fill those gaps in the column insurance of parcels. Then add a column total with the price plus the insurance. Store the sum of the column total in income and print it."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Fill the gaps of a column with parcels[\"insurance\"].fillna(0)."
+    },
+    {
+      "en": "Store the result back in the column, and then add the new column: parcels[\"total\"] = parcels[\"price\"] + parcels[\"insurance\"]."
+    },
+    {
+      "en": "Add up the new column with parcels[\"total\"].sum()."
+    }
+  ],
+  "messages": {
+    "fills-the-gaps": {
+      "en": "Put 0 in the empty values of the column insurance, and store the result back in parcels."
+    },
+    "adds-the-total": {
+      "en": "Add the column total to parcels, with price plus insurance. For this file the values are 11, 12, 7, 10, and 11."
+    },
+    "works-with-another-file": {
+      "en": "Calculate the results from parcels.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-the-income": {
+      "en": "Store the sum of the column total in income and print it once. For this file it is 51.0."
+    }
+  }
+}

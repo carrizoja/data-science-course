@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Summarize a column"
+  },
+  "instructions": {
+    "en": "The file books.csv has the books of a small library, with the columns title, pages, and loans. Calculate the total number of loans and store it in total_loans. Calculate the average number of pages and store it in average_pages. Print total_loans first, and then average_pages."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Read the file into a table first: books = pd.read_csv(\"books.csv\")."
+    },
+    {
+      "en": "Choose a column with its name in square brackets: books[\"loans\"]."
+    },
+    {
+      "en": "A column has the same methods as an array: sum() for the total, and mean() for the average."
+    }
+  ],
+  "messages": {
+    "calculates-the-loans": {
+      "en": "Store the sum of the loans column in total_loans. For this file it is 60."
+    },
+    "calculates-the-pages": {
+      "en": "Store the average of the pages column in average_pages. For this file it is 250.0."
+    },
+    "works-with-another-file": {
+      "en": "Calculate both results from books.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-both-results": {
+      "en": "Print total_loans on the first line and average_pages on the second line."
+    }
+  }
+}

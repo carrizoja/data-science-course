@@ -1,0 +1,14 @@
+import pandas as pd
+
+trips = pd.read_csv("trips.csv")
+
+missing = trips["minutes"].isna().sum()
+known = trips.dropna(subset=["minutes"])
+
+known["price_per_minute"] = known["price"] / known["minutes"]
+
+averages = known.groupby("station")["minutes"].mean()
+by_station = averages
+
+print(missing)
+print(by_station)

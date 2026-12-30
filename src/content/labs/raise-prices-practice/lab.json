@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Raise some of the prices"
+  },
+  "instructions": {
+    "en": "The file dishes.csv has the dishes of a restaurant, with the columns dish, kind, and price. Every dish of the kind dessert now costs 1 more. Change those prices in the table dishes, and leave the other prices as they are. Then print dishes."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Write the condition first: is_dessert = dishes[\"kind\"] == \"dessert\"."
+    },
+    {
+      "en": "Choose the rows and the column in one step with .loc: dishes.loc[is_dessert, \"price\"]."
+    },
+    {
+      "en": "Use .loc on both sides of the =, and add 1 on the right side."
+    }
+  ],
+  "messages": {
+    "raises-the-desserts": {
+      "en": "Add 1 to the price of every dessert in dishes. In this file, ice cream now costs 5 and cake costs 7. Use .loc, because a change to dishes[...][...] is lost."
+    },
+    "keeps-the-other-prices": {
+      "en": "Change only the desserts. Soup still costs 5, pasta 11, steak 18, and salad 7."
+    },
+    "works-with-another-file": {
+      "en": "Choose the desserts with a condition and calculate the new prices from the old ones. Your code must work with any file that has the same columns."
+    },
+    "prints-the-table": {
+      "en": "Print the table dishes once, after you change it."
+    }
+  }
+}

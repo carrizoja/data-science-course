@@ -1,0 +1,174 @@
+---
+title: Grouping and Summarizing
+description: Calculate one result for each group of rows, and compare the groups.
+goals:
+  - Count how many rows each group has.
+  - Calculate a total or an average for each group.
+  - Sort a summary to find the highest and the lowest group.
+---
+
+Many questions about data compare groups. Which category sells the most? Which city has the highest prices? In this lesson you answer them in one line.
+
+The examples use the file `sales.csv`:
+
+```text
+product,category,units,price
+coffee,drink,10,3
+cake,food,6,4
+tea,drink,4,2.5
+mug,gift,2,8
+bread,food,15,2
+juice,drink,3,3.5
+```
+
+## Count the rows of each group
+
+The method `value_counts()` counts how many times each value appears in a column:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales["category"].value_counts())
+```
+
+```text
+category
+drink    3
+food     2
+gift     1
+Name: count, dtype: int64
+```
+
+The table has three drinks, two foods, and one gift. The most common value comes first.
+
+This also helps you check the data. If `Drink` and `drink` appeared as two different groups, you would know that the column needs cleaning.
+
+## Calculate a total for each group
+
+In the last module you used a dictionary and a loop to add up the units of each category. The method `groupby()` does the same work:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+units = sales.groupby("category")["units"].sum()
+print(units)
+```
+
+```text
+category
+drink    17
+food     21
+gift      2
+Name: units, dtype: int64
+```
+
+Read the line from left to right. It has three parts:
+
+1. `groupby("category")` puts the rows with the same category together.
+2. `["units"]` chooses the column to calculate with.
+3. `.sum()` adds the values of each group.
+
+Each group becomes one line of the result. Remember these steps as a question: "for each category, take the units, and add them up".
+
+The result is a Series. Its labels on the left are the names of the groups, not row numbers. Use a name to read one value, as you do with a dictionary:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+units = sales.groupby("category")["units"].sum()
+print(units["drink"])
+```
+
+```text
+17
+```
+
+## Use other calculations
+
+Change the last part to ask a different question:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.groupby("category")["price"].mean())
+print(sales.groupby("category")["price"].count())
+```
+
+```text
+category
+drink    3.0
+food     3.0
+gift     8.0
+Name: price, dtype: float64
+category
+drink    3
+food     2
+gift     1
+Name: price, dtype: int64
+```
+
+`mean()` gives the average price of each category, and `count()` gives the number of values that each group has. `min()` and `max()` work too.
+
+Look at both results together. The average price of a gift is 8, but it comes from only one product. A summary of a very small group tells you little, so check the count before you compare groups.
+
+## Group a calculated column
+
+Sometimes the column you need does not exist yet. Add it first, and then group:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["income"] = sales["units"] * sales["price"]
+income = sales.groupby("category")["income"].sum()
+print(income)
+```
+
+```text
+category
+drink    50.5
+food     54.0
+gift     16.0
+Name: income, dtype: float64
+```
+
+The order of the steps is important. The income of a group is the sum of the income of its products. If you add up the units and the prices first and then multiply them, you get a different, wrong number.
+
+## Sort the summary
+
+`groupby()` puts the groups in alphabetical order. To compare them, sort by the result. A Series has only one column of values, so `sort_values()` does not need a name:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["income"] = sales["units"] * sales["price"]
+income = sales.groupby("category")["income"].sum()
+print(income.sort_values(ascending=False))
+```
+
+```text
+category
+food     54.0
+drink    50.5
+gift     16.0
+Name: income, dtype: float64
+```
+
+Food brings in the most money, although the shop has more kinds of drinks.
+
+You can now do a complete analysis: read a file, check it, clean it, deal with the gaps, add the columns you need, and summarize each group. These are the steps of almost every project with data.
+
+## Practice
+
+Count the rows of each group, then calculate an average for each group, then find the group with the highest income.
+
+<Exercise id="count-groups-practice" />
+
+<Exercise id="average-by-group-practice" />
+
+<Exercise id="income-by-group-practice" />

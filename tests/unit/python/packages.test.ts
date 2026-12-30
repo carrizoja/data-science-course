@@ -142,6 +142,7 @@ test.each([
   ["columnType", "df.mean()"],
   ["columnType", 'df["product"] / 2'],
   ["columnType", 'df["product"] - 1'],
+  ["columnType", 'df["product"] ** 2'],
   ["columnType", 'np.array(["a", "b"]).mean()'],
   ["columnType", 'np.array(["a", "b"]) * 2'],
   // Mistakes that are not about tables keep their own explanations.

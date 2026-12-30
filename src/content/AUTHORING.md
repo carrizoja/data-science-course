@@ -145,4 +145,15 @@ Module 2, Python for Data. Checked on 2026-12-30: every lesson, practice lab, gr
 | 5. Tables as Lists of Dictionaries (`tables`) | rows and columns, list of dictionaries, reading a value with `table[0]["column"]`, looping over rows, single quotes inside an f-string, filtering, `and`, `or`, `not`, totals per group |
 | 6. Reading CSV Files (`csv-files`) | CSV format, modules and `import`, `with open(...) as file`, `csv.DictReader`, `FileNotFoundError`, converting text from a file, storing rows in a list, skipping empty values |
 
+Module 3, NumPy and pandas. Checked on 2026-12-30: every lesson, practice lab, graded lab, and quiz question uses only concepts introduced in its lesson or earlier, and every output shown in a lesson matches the browser's Python. Nothing uses joins, charts, dates, `apply`, `lambda`, or row labels other than the default ones and the group names of a summary.
+
+| Lesson | Concepts introduced |
+|---|---|
+| 1. NumPy Arrays (`numpy-arrays`) | packages, `import ... as`, `np.array()`, one type for all values, calculating on every value, calculating with two arrays, `ValueError` for different lengths, `sum()`, `mean()`, `min()`, `max()` as methods, comparing every value, counting `True` values |
+| 2. Your First DataFrame (`first-dataframe`) | DataFrame, `pd.read_csv()`, row numbers, `head()`, `shape`, `info()`, column types, choosing one column, Series, `KeyError` for a column, `describe()` |
+| 3. Choosing Rows and Columns (`rows-and-columns`) | list of columns, filtering with a condition, `&`, `|`, parentheses around conditions, ambiguous `ValueError`, naming a condition, `.loc` with a condition and a column |
+| 4. New Columns and Sorting (`new-columns-and-sorting`) | calculated column, `.str` methods, changing values with `.loc`, a change that is lost, `sort_values()`, arguments with a name, `ascending=False` |
+| 5. Missing Values (`missing-values`) | `NaN`, `isna()`, counting gaps, how calculations skip gaps, `count()`, `dropna()`, `subset`, `fillna()`, deciding what a gap means |
+| 6. Grouping and Summarizing (`grouping`) | `value_counts()`, `groupby()` with one column, reading a value of a summary by name, grouping a calculated column, sorting a summary |
+
 Error messages in lessons must match the browser's Python. For example, a missing file shows `[Errno 44]` there and `[Errno 2]` on most computers.

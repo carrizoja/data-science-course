@@ -14,7 +14,8 @@ const files = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_std
 const packages = ["numpy", "pandas"];
 
 const attempts = 3;
-const timeout = 60_000;
+/** Milliseconds for one whole download, long enough for a slow connection. */
+const timeout = 5 * 60_000;
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const sizeOf = (path) => stat(path).then((info) => info.size, () => -1);

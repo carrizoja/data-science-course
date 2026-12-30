@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Income of each product"
+  },
+  "instructions": {
+    "en": "The arrays prices and units have the price of each product and the units sold. Calculate the income of each product and store it in income. Then add up all the income, store it in total, and print total."
+  },
+  "packages": [
+    "numpy"
+  ],
+  "hints": [
+    {
+      "en": "The income of a product is its price multiplied by its units. NumPy does this for every product when you multiply the two arrays."
+    },
+    {
+      "en": "Add up the values of an array with its method sum()."
+    },
+    {
+      "en": "Write income = prices * units, then total = income.sum(), and print total."
+    }
+  ],
+  "messages": {
+    "calculates-each-income": {
+      "en": "Store the income of each product in income. For this data the values are 30, 40, and 20."
+    },
+    "calculates-the-total": {
+      "en": "Store the sum of all the income in total. For this data it is 90."
+    },
+    "works-with-other-data": {
+      "en": "Calculate income and total from prices and units instead of writing the numbers yourself. Your code must work with other products."
+    },
+    "prints-the-total": {
+      "en": "Print total once, and nothing else."
+    }
+  }
+}

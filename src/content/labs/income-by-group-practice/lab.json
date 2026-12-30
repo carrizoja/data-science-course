@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "The region with the highest income"
+  },
+  "instructions": {
+    "en": "The file orders.csv has the columns region, units, and price. Add a column income with the units multiplied by the price. Then calculate the total income of each region, sort it from the highest to the lowest, and store the result in by_region. Print by_region."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Add the column first: orders[\"income\"] = orders[\"units\"] * orders[\"price\"]."
+    },
+    {
+      "en": "Add up the income of each region with orders.groupby(\"region\")[\"income\"].sum()."
+    },
+    {
+      "en": "Sort the result with sort_values(ascending=False), and store the sorted result in by_region."
+    }
+  ],
+  "messages": {
+    "calculates-the-income": {
+      "en": "Store the total income of each region in by_region. For this file: south 95.0, north 70.0, west 54.0, and east 44.0. Multiply in each row first, and then add up."
+    },
+    "sorts-the-regions": {
+      "en": "Sort by_region from the highest income to the lowest. For this file the first region is south and the last is east."
+    },
+    "works-with-another-file": {
+      "en": "Calculate and sort the income with pandas instead of writing the values yourself. Your code must work with any file that has the same columns, including other regions."
+    },
+    "prints-the-summary": {
+      "en": "Print by_region once, and nothing else."
+    }
+  }
+}

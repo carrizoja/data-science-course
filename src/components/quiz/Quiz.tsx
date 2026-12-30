@@ -134,7 +134,7 @@ export default function Quiz({ locale, contentLocale, data }: Props) {
   return (
     <div lang={locale} className="mt-4">
       <p id="quiz-progress" className="text-base font-bold">{text.quizQuestion(index + 1, total)}</p>
-      <fieldset ref={questionRef} tabIndex={-1} aria-describedby="quiz-progress" className="mt-4">
+      <fieldset ref={questionRef} tabIndex={-1} aria-describedby="quiz-progress" className="mt-4 min-w-0">
         <legend className="text-xl font-bold" lang={contentLocale}>
           {question.prompt}
         </legend>

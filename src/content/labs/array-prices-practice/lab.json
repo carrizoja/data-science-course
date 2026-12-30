@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Lower every price"
+  },
+  "instructions": {
+    "en": "A shop sells everything at half price today. The array prices has the normal prices. Calculate the new price of every product without a loop. Store the result in sale_prices and print it."
+  },
+  "packages": [
+    "numpy"
+  ],
+  "hints": [
+    {
+      "en": "Write the calculation once for the whole array. You do not need to choose each value."
+    },
+    {
+      "en": "Half of a number is the number multiplied by 0.5, or divided by 2."
+    },
+    {
+      "en": "Write sale_prices = prices * 0.5, and then print sale_prices."
+    }
+  ],
+  "messages": {
+    "calculates-sale-prices": {
+      "en": "Store half of every price in sale_prices. For these prices the values are 2, 5, 3, and 4."
+    },
+    "works-with-other-prices": {
+      "en": "Calculate sale_prices from prices instead of writing the numbers yourself. Your code must work with any prices."
+    },
+    "keeps-the-prices": {
+      "en": "Keep the normal prices in prices, and store the result in the new variable sale_prices."
+    },
+    "prints-the-result": {
+      "en": "Print sale_prices once."
+    }
+  }
+}

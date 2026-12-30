@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Read a table"
+  },
+  "instructions": {
+    "en": "The file visits.csv has the visitors of a museum on several days. Read it with pandas and store the table in visits. Store the number of rows in rows. Print the first 3 rows of the table, and then print rows."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Read the file with pd.read_csv(\"visits.csv\")."
+    },
+    {
+      "en": "The method head() accepts the number of rows that you want: visits.head(3)."
+    },
+    {
+      "en": "visits.shape has the number of rows and then the number of columns. Read the first number with [0]."
+    }
+  ],
+  "messages": {
+    "reads-the-table": {
+      "en": "Read visits.csv with pd.read_csv() and store the table in visits."
+    },
+    "counts-the-rows": {
+      "en": "Store the number of rows in rows. For this file it is 8. The line with the column names is not a row."
+    },
+    "works-with-another-file": {
+      "en": "Get the number of rows from the table instead of writing it yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-the-first-rows": {
+      "en": "Print the first 3 rows with head(3), and then rows on its own line."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+import numpy as np
+
+temperatures = np.array([28, 33, 30, 35, 24, 31, 29])
+
+hot_days = (temperatures > 30).sum()
+average = temperatures.mean()
+print(3)
+print(30.0)

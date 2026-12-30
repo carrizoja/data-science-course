@@ -1,0 +1,196 @@
+---
+title: NumPy Arrays
+description: Calculate on many numbers at once, without writing a loop.
+goals:
+  - Store numbers in an array and calculate on all of them at once.
+  - Compare every value, and count how many meet a condition.
+  - Summarize an array with its total, average, lowest, and highest value.
+---
+
+In the last module you used loops to calculate on every row of a table. Loops work, but you write the same few lines again and again. In this module you use tools that do the loop for you.
+
+The first one is **NumPy**. It works with many numbers at once, and most data tools in Python are built on it.
+
+## Load NumPy
+
+NumPy is a **package**: a set of modules that other people wrote and share. You load it with `import`, as you did with `csv`:
+
+```python
+import numpy as np
+```
+
+The words `as np` give NumPy a shorter name for your program. You can then write `np` instead of `numpy`. Almost everyone uses this short name, so you will see it in most examples.
+
+The first exercise you run in this lesson also downloads NumPy, so it can take longer to start than you are used to.
+
+## Create an array
+
+An **array** is a group of values in order, like a list. You create one from a list with `np.array()`:
+
+```python
+import numpy as np
+
+prices = np.array([3, 2, 4])
+print(prices)
+print(len(prices))
+print(prices[0])
+```
+
+```text
+[3 2 4]
+3
+3
+```
+
+`len()` and positions work as they do with a list. When you print an array, the values have no commas between them. That is how you can tell an array from a list.
+
+All the values in an array have the same type. If one number has decimals, NumPy turns every number into a decimal number:
+
+```python
+import numpy as np
+
+prices = np.array([3, 2.5, 4])
+print(prices)
+```
+
+```text
+[3.  2.5 4. ]
+```
+
+Here `3.` means `3.0`.
+
+## Calculate on every value
+
+Imagine that every price goes up by 1. With a list, you need a loop:
+
+```python
+prices = [3, 2, 4]
+
+new_prices = []
+for price in prices:
+    new_prices.append(price + 1)
+print(new_prices)
+```
+
+```text
+[4, 3, 5]
+```
+
+With an array, you write the calculation once, and NumPy does it for every value:
+
+```python
+import numpy as np
+
+prices = np.array([3, 2, 4])
+new_prices = prices + 1
+print(new_prices)
+print(prices * 2)
+print(prices)
+```
+
+```text
+[4 3 5]
+[6 4 8]
+[3 2 4]
+```
+
+The result is a new array. The original `prices` does not change, so store the result in a variable if you need it later.
+
+This works only with arrays. A list does something different with `*`: `[3, 2, 4] * 2` repeats the list and gives `[3, 2, 4, 3, 2, 4]`.
+
+## Calculate with two arrays
+
+You can also combine two arrays. NumPy matches the values by position: the first with the first, the second with the second, and so on.
+
+```python
+import numpy as np
+
+prices = np.array([3, 2, 4])
+units = np.array([10, 5, 6])
+income = prices * units
+print(income)
+```
+
+```text
+[30 10 24]
+```
+
+The first product has a price of 3 and sold 10 units, so its income is 30.
+
+Both arrays need the same number of values. If `units` had only two, Python would stop with this error:
+
+```text
+ValueError: operands could not be broadcast together with shapes (3,) (2,)
+```
+
+The numbers at the end are the useful part. They say that one array has 3 values and the other has 2.
+
+## Summarize an array
+
+Arrays have methods that calculate one result from all the values:
+
+```python
+import numpy as np
+
+income = np.array([30, 10, 24, 16])
+print(income.sum())
+print(income.mean())
+print(income.min())
+print(income.max())
+```
+
+```text
+80
+20.0
+10
+30
+```
+
+`sum()` adds the values, and `mean()` calculates the **mean**, which is another word for the average. `min()` and `max()` find the lowest and the highest value.
+
+## Compare every value
+
+A comparison also works on the whole array. The answer is an array of `True` and `False`, one for each value:
+
+```python
+import numpy as np
+
+temperatures = np.array([18, 31, 25, 33])
+hot = temperatures > 30
+print(hot)
+print(hot.sum())
+```
+
+```text
+[False  True False  True]
+2
+```
+
+The second and the fourth temperature are above 30, so those positions are `True`.
+
+The last line counts them. When you add `True` and `False`, Python uses 1 for `True` and 0 for `False`. The sum is therefore the number of values that meet the condition.
+
+You can write both steps in one line. The parentheses make Python compare first, and then add:
+
+```python
+import numpy as np
+
+temperatures = np.array([18, 31, 25, 33])
+print((temperatures > 30).sum())
+```
+
+```text
+2
+```
+
+Remember this idea: work on the whole group of values, not on one at a time. The next lessons use it with complete tables.
+
+## Practice
+
+Calculate on every value of an array, then combine two arrays, then count the values that meet a condition.
+
+<Exercise id="array-prices-practice" />
+
+<Exercise id="array-income-practice" />
+
+<Exercise id="hot-days-practice" />

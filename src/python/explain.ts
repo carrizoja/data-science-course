@@ -35,8 +35,9 @@ export function explainError(error: PythonError, text: Dictionary): string | und
   const mistake = tableMistakes.find(([type, message]) => type === error.type && message.test(error.message));
   if (mistake) return text.errors[mistake[2]];
 
-  const operator = /^unsupported operand type\(s\) for (\S+):/.exec(error.message)?.[1];
-  if (error.library && operator) return "&|".includes(operator) ? text.errors.condition : text.errors.columnType;
+  if (error.library && /^unsupported operand type/.test(error.message)) {
+    return / for [&|]:/.test(error.message) ? text.errors.condition : text.errors.columnType;
+  }
 
   // Python uses TypeError both for values of the wrong type and for a wrong number of arguments.
   const wrongCall = error.type === "TypeError" && /\bpositional arguments?\b/.test(error.message);

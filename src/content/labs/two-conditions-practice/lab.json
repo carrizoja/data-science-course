@@ -1,0 +1,37 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Combine two conditions"
+  },
+  "instructions": {
+    "en": "The file flats.csv has the flats for rent in a city, with the columns flat, area, rooms, and rent. Store the flats in the area center that cost less than 900 in central. Store the flats that have 1 room or cost less than 650 in small. Print the number of rows of central first, and then the number of rows of small."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Use & when both conditions must be true, and | when one is enough."
+    },
+    {
+      "en": "Put each condition in its own parentheses: (flats[\"area\"] == \"center\") & (flats[\"rent\"] < 900)."
+    },
+    {
+      "en": "Count the rows of a table with len(), for example len(central)."
+    }
+  ],
+  "messages": {
+    "finds-central-flats": {
+      "en": "Store the flats in the center that cost less than 900 in central. In this file they are A1 and G7. Both conditions must be true."
+    },
+    "finds-small-flats": {
+      "en": "Store the flats that have 1 room or cost less than 650 in small. In this file they are C3, D4, and F6."
+    },
+    "works-with-another-file": {
+      "en": "Choose the rows with conditions instead of writing the flats yourself. Your code must work with any file that has the same columns."
+    },
+    "prints-both-numbers": {
+      "en": "Print the number of rows of central on the first line, and the number of rows of small on the second line."
+    }
+  }
+}

@@ -19,15 +19,15 @@
 
 ## 3. Module 3 in English
 
-- [ ] 3.1 Create the module file and write lesson 1, NumPy Arrays, with at least two exercises, and verify the lab tests pass
-- [ ] 3.2 Write lesson 2, Your First DataFrame, with at least two exercises, and verify answers copied from the file fail the lab tests
-- [ ] 3.3 Write lesson 3, Choosing Rows and Columns, with three exercises, and verify the lab tests pass
-- [ ] 3.4 Write lesson 4, New Columns and Sorting, with at least two exercises, and verify an answer that changes only a filtered copy fails the lab tests
-- [ ] 3.5 Write lesson 5, Missing Values, with at least two exercises, and verify an answer that treats missing values as 0 fails the lab tests
-- [ ] 3.6 Write lesson 6, Grouping and Summarizing, with at least two exercises, and verify hard-coded answers fail the lab tests
-- [ ] 3.7 Write the graded lab from design decision 9, and verify at least two different correct solutions pass and a hard-coded answer fails
-- [ ] 3.8 Write the module quiz with at least 12 questions, two or more per lesson, and verify the content test passes with no problems
-- [ ] 3.9 Check that nothing uses a concept before it is taught and that every output shown in a lesson matches the browser's Python, and record the Module 3 concepts and the result in the authoring guide
+- [x] 3.1 Create the module file and write lesson 1, NumPy Arrays, with at least two exercises, and verify the lab tests pass
+- [x] 3.2 Write lesson 2, Your First DataFrame, with at least two exercises, and verify answers copied from the file fail the lab tests
+- [x] 3.3 Write lesson 3, Choosing Rows and Columns, with three exercises, and verify the lab tests pass
+- [x] 3.4 Write lesson 4, New Columns and Sorting, with at least two exercises, and verify an answer that changes only a filtered copy fails the lab tests
+- [x] 3.5 Write lesson 5, Missing Values, with at least two exercises, and verify an answer that treats missing values as 0 fails the lab tests
+- [x] 3.6 Write lesson 6, Grouping and Summarizing, with at least two exercises, and verify hard-coded answers fail the lab tests
+- [x] 3.7 Write the graded lab from design decision 9, and verify at least two different correct solutions pass and a hard-coded answer fails
+- [x] 3.8 Write the module quiz with at least 12 questions, two or more per lesson, and verify the content test passes with no problems
+- [x] 3.9 Check that nothing uses a concept before it is taught and that every output shown in a lesson matches the browser's Python, and record the Module 3 concepts and the result in the authoring guide
 
 ## 4. Module 3 in Spanish
 
