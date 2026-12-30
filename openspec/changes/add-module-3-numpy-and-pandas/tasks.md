@@ -2,20 +2,20 @@
 
 ## 1. Packages in the browser
 
-- [ ] 1.1 Extend the script that prepares the Python files to download NumPy, pandas, and their dependencies, and verify tests cover a correct file, a wrong hash, a failed download, and a file that is already present
-- [ ] 1.2 Run the script before the unit tests and cache the files in continuous integration, and verify a clean checkout passes `npm test` and `npm run build`
-- [ ] 1.3 Add `packages` to `lab.json`, load them in the lab test, and add a fixture lab for each package, and verify an unknown package name fails the content test
-- [ ] 1.4 Load and import declared packages in the worker before the code starts, and verify browser tests in Chromium and WebKit cover a pandas run, a failed download with a retry, stopping while loading, and an exercise without packages that downloads none
-- [ ] 1.5 Show the loading message for data tools in both languages, and verify component tests cover an exercise that needs a package after Python is already loaded
+- [x] 1.1 Extend the script that prepares the Python files to download NumPy, pandas, and their dependencies, and verify tests cover a correct file, a wrong hash, a failed download, and a file that is already present
+- [x] 1.2 Run the script before the unit tests and cache the files in continuous integration, and verify a clean checkout passes `npm test` and `npm run build`
+- [x] 1.3 Add `packages` to `lab.json`, load them in the lab test, and add a fixture lab for each package, and verify an unknown package name fails the content test
+- [x] 1.4 Load and import declared packages in the worker before the code starts, and verify browser tests in Chromium and WebKit cover a pandas run, a failed download with a retry, stopping while loading, and an exercise without packages that downloads none
+- [x] 1.5 Show the loading message for data tools in both languages, and verify component tests cover an exercise that needs a package after Python is already loaded
 
 ## 2. Runner support for NumPy and pandas
 
-- [ ] 2.1 Accept NumPy booleans from checks, and verify runner tests cover one NumPy boolean and reject a whole column of booleans
-- [ ] 2.2 Reset the display settings of both packages before every execution, and verify a runner test changes them in one run and reads the defaults in the next
-- [ ] 2.3 Return notices for ignored changes and show them for runs and checks in both languages, and verify tests cover the notice, its line, a correct change with `.loc`, and other warnings staying hidden
-- [ ] 2.4 Add the explanations from design decision 7 in both languages, and verify a test triggers each one with the real packages and that a missing dictionary key keeps its own explanation
-- [ ] 2.5 Document packages, notices, and checks for tables in the authoring guide, and verify all existing labs still pass
-- [ ] 2.6 Measure the first pandas run and the first NumPy run with the method in the README, and verify the results are recorded there
+- [x] 2.1 Accept NumPy booleans from checks, and verify runner tests cover one NumPy boolean and reject a whole column of booleans
+- [x] 2.2 Reset the display settings of both packages before every execution, and verify a runner test changes them in one run and reads the defaults in the next
+- [x] 2.3 Return notices for ignored changes and show them for runs and checks in both languages, and verify tests cover the notice, its line, a correct change with `.loc`, and other warnings staying hidden
+- [x] 2.4 Add the explanations from design decision 7 in both languages, and verify a test triggers each one with the real packages and that a missing dictionary key keeps its own explanation
+- [x] 2.5 Document packages, notices, and checks for tables in the authoring guide, and verify all existing labs still pass
+- [x] 2.6 Measure the first pandas run and the first NumPy run with the method in the README, and verify the results are recorded there
 
 ## 3. Module 3 in English
 

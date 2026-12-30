@@ -73,12 +73,24 @@ Each lab is a folder at `labs/<lab-id>/`.
   - `rerun_with_files({"sales.csv": "..."})` runs the student's code again with other contents for a data file. Use it in every lab with data files so that an answer copied from the file fails.
   - Every check starts with the lab's original files. After a rerun, files have the contents of that rerun until the check ends.
   - If the student's code fails while a check uses it, the page shows the error and the line. A wrong number of parameters has no such line, so the check's message must state the function's name and parameters.
+  - Checks for arrays and tables: see "Labs with NumPy and pandas" below.
   - Checks judge results, not the exact code. Return a boolean; the page shows the matching message from `lab.json` in the student's language.
 - `files/`: optional data files. The page shows them above the editor as plain text, and the code opens them by name, such as `open("sales.csv")`. A lab can have at most 3 files of up to 10,000 bytes each, in UTF-8. Names use lowercase letters, numbers, hyphens, or underscores and end in `.csv` or `.txt`. All languages share the same files, so write them in English and explain the column names in the Spanish text. Use invented data that names no real people or companies.
 - `accepted/`: at least one more correct solution that passes every check. It should use a different approach from `solution.py`.
 - `rejected/`: at least one wrong solution that runs without errors but fails at least one check. For decision and loop exercises, include a hard-coded answer. When a check reruns the code, compare the printed output too, and include an answer that calculates the variables but prints fixed values.
 
 `input()` does not work in exercises because Python runs in a worker. Put the starting values in the starter code and let students use variables instead. Module 1 students have not learned functions, so Module 1 exercises must not require defining functions or use function calls other than the ones taught in the lessons.
+
+### Labs with NumPy and pandas
+
+- Add `"packages": ["numpy"]` or `"packages": ["pandas"]` to `lab.json`. `pandas` includes NumPy. Without this entry, `import` fails in the exercise and in the lab test. The student downloads the packages the first time they run an exercise that declares them: about 3 MB for NumPy and 8 MB for pandas. Choose `numpy` when the exercise does not need pandas.
+- A check can return a comparison of single values, such as `result.variables["total"] == 7`. Comparing a whole column gives a column, which is not an answer. Use `list(column) == [...]`, or `.all()` on the comparison.
+- Compare decimal numbers with a tolerance, for example `abs(value - 2.5) < 0.001`, because the last digits can differ between correct solutions.
+- Give starting arrays through `rerun(units=np.array([1, 5]))`, and tables through `rerun_with_files`. A check that needs an array must import NumPy itself.
+- Accept different correct results when the instructions allow them, such as a Series or a DataFrame, or rows in another order.
+- When a line changes only a copy of a table, such as `df[df["units"] > 3]["price"] = 0`, the page shows a notice with the line. The notice does not make a check fail, so a check must look at the table itself.
+- Display settings of both packages return to their defaults before every run.
+- Printing a Python list of NumPy numbers shows text such as `np.int32(6)`. Print single numbers, arrays, or tables instead.
 
 ## Quiz files
 
