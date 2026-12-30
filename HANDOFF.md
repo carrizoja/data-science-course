@@ -6,7 +6,7 @@ You are a coding agent taking over this project. The platform and Module 1 are c
 
 Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
 
-Your job is only the first change, `add-course-platform-and-module-1`: the site itself plus one complete module, Python Basics. It proves the browser labs and the bilingual setup before 12 more modules are written.
+The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The next change is Module 2 (Python for data). It has no proposal yet, so do not start building it until the owner approves one.
 
 ## Current state
 
@@ -15,28 +15,28 @@ Your job is only the first change, `add-course-platform-and-module-1`: the site 
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, and reset. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
-- It is a Git repository. Planning files are on `main`, and implementation is on the branch `feat/course-platform-module-1`. The remote `origin` is a private GitHub repository.
+- It is a Git repository. All finished work is merged into `main`. The remote `origin` is a public GitHub repository, and every push to `main` is published to `https://carrizoja.github.io/data-science-course/` after the tests pass.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
-- Groups 1 to 9 are done: 47 of 47 tasks. All tracked work is complete; the owner follow-ups remain under "Workflow follow-up" in `tasks.md`.
+- All 47 tasks of the first change are done. The owner follow-ups are under "Waiting on the owner" below.
 - The latest commits may exist only on the owner's computer. Compare with `origin` before you work from another copy, and ask the owner to push if commits are missing.
-- The planning files pass `openspec validate add-course-platform-and-module-1 --strict`.
+- The current requirements are in `openspec/specs/`. They pass `openspec validate --specs --strict`. There is no active change.
 
 ## What is left
 
-All tasks in `tasks.md` are done. The remaining owner follow-ups are under "Workflow follow-up" there: a fluent Spanish speaker reviews Module 1, try it on a real phone and with someone who has never programmed, and choose the course name. The site is published on GitHub Pages; the owner may choose a custom domain later.
+No implementation work is open. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
-Notes for each group are in `.github/copilot-instructions.md`. They apply to every tool.
+Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
 ## Read these first
 
-All paths are under `openspec/changes/add-course-platform-and-module-1/`.
+The current requirements are in `openspec/specs/*/spec.md`. The other files are under `openspec/changes/archive/2026-12-30-add-course-platform-and-module-1/`.
 
 | Order | File | What it tells you |
 |---|---|---|
 | 1 | `proposal.md` | Why the change exists, what is in scope, and what is not |
 | 2 | `design.md` | Architecture, decisions with reasons, and risks |
-| 3 | `specs/*/spec.md` | Required behavior, with testable scenarios |
-| 4 | `tasks.md` | Ordered work, each task with its own verification |
+| 3 | `openspec/specs/*/spec.md` (from the repository root) | Current required behavior, with testable scenarios |
+| 4 | `tasks.md` | The finished work, each task with its own verification |
 
 If this file disagrees with those files, those files win.
 
@@ -75,11 +75,11 @@ Library versions were checked in December 2026. Use current official documentati
 ## How to work
 
 1. Check the OpenSpec CLI with `openspec --version` (2.4.2 was used). If it is missing, install it with `npm install -g @fission-ai/openspec`.
-2. See the next work with:
+2. Find the active change with `openspec list`. If there is none, ask the owner what to propose next. Otherwise, see the next work with:
    ```bash
-   openspec instructions apply --change add-course-platform-and-module-1 --json
+   openspec instructions apply --change <change-name> --json
    ```
-3. Work through `tasks.md` in order. For behavior changes, write a failing test first.
+3. Work through the change's `tasks.md` in order. For behavior changes, write a failing test first.
 4. Run the verification named in each task. Change `- [ ]` to `- [x]` only after it passes.
 5. If the plan turns out to be wrong, stop and ask the owner, then update the planning file together with the code.
 
@@ -100,7 +100,7 @@ Open the tool at the repository root and send this prompt:
 
 ```text
 Read HANDOFF.md, then the files it lists under "Read these first".
-Implement the OpenSpec change add-course-platform-and-module-1, starting
+Implement the active OpenSpec change (see `openspec list`), starting
 from the first unchecked task in tasks.md. Follow the rules in HANDOFF.md.
 Before you stop, update tasks.md and the session notes in HANDOFF.md.
 ```
@@ -119,6 +119,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** Copied the requirements of `add-course-platform-and-module-1` to `openspec/specs/` and archived the change. Updated this file and `.github/copilot-instructions.md` to match. No code changes. `openspec validate --specs --strict` passes. Next: owner follow-ups, then a proposal for Module 2.
 
 ### Note for Claude Code (2026-12-29, OpenCode)
 
