@@ -31,15 +31,15 @@
 
 ## 4. Module 3 in Spanish
 
-- [ ] 4.1 Add the new terms to the Spanish glossary, and verify every concept in the Module 3 concept list has an entry or is a Python name
-- [ ] 4.2 Translate the six lessons, including explanations of English column names, and verify each has the same exercises and code as the English lesson
-- [ ] 4.3 Translate module, lab, and quiz text and declare Spanish for the module, and verify the content test reports no missing text
+- [x] 4.1 Add the new terms to the Spanish glossary, and verify every concept in the Module 3 concept list has an entry or is a Python name
+- [x] 4.2 Translate the six lessons, including explanations of English column names, and verify each has the same exercises and code as the English lesson
+- [x] 4.3 Translate module, lab, and quiz text and declare Spanish for the module, and verify the content test reports no missing text
 
 ## 5. Integration checks
 
-- [ ] 5.1 Add Module 3 to the real-content browser tests in each language, starting from the next link on the Module 2 quiz, and verify the outline shows all three modules as completed
-- [ ] 5.2 Run axe and the 320-pixel overflow check on every Module 3 page in both languages, including the output of a wide table, and verify there are no violations
-- [ ] 5.3 Run every check and all three browser suites, update the README and `HANDOFF.md`, and verify the results are recorded in the session notes
+- [x] 5.1 Add Module 3 to the real-content browser tests in each language, starting from the next link on the Module 2 quiz, and verify the outline shows all three modules as completed
+- [x] 5.2 Run axe and the 320-pixel overflow check on every Module 3 page in both languages, including the output of a wide table, and verify there are no violations
+- [x] 5.3 Run every check and all three browser suites, update the README and `HANDOFF.md`, and verify the results are recorded in the session notes
 
 ## Workflow follow-up
 
