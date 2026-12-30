@@ -1,0 +1,49 @@
+{
+  "kind": "graded",
+  "title": {
+    "en": "Analyze the trips of a bike service"
+  },
+  "instructions": {
+    "en": "The file trips.csv has the trips of a bike rental service, with the columns station, member, minutes, and price. Some trips have no minutes, because the bike did not record them. Read the file, and store the number of trips without minutes in missing. Remove those trips, and store the new table in known. Add a column price_per_minute to known, with the price divided by the minutes. Then calculate the average minutes of the trips from each station, sort them from the longest to the shortest, and store the result in by_station. At the end, print missing, and then by_station."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "hints": [
+    {
+      "en": "Work in small steps, and run your code after each one. Print trips.head() to see the table. Remove that line before you check your answer."
+    },
+    {
+      "en": "Count the gaps with trips[\"minutes\"].isna().sum(). Remove those rows with trips.dropna(subset=[\"minutes\"]), and store the result in known."
+    },
+    {
+      "en": "Add the column with known[\"price_per_minute\"] = known[\"price\"] / known[\"minutes\"]."
+    },
+    {
+      "en": "Read the last step as a question: for each station, take the minutes, and calculate the mean. Write known.groupby(\"station\")[\"minutes\"].mean(), and then sort the result with sort_values(ascending=False)."
+    }
+  ],
+  "messages": {
+    "counts-the-gaps": {
+      "en": "Store the number of trips without minutes in missing. For this file it is 5."
+    },
+    "removes-the-gaps": {
+      "en": "Store the trips that have minutes in known. For this file there are 35. Do not fill the gaps with 0, because we do not know how long those trips were."
+    },
+    "adds-the-price-per-minute": {
+      "en": "Add the column price_per_minute to known, with the price divided by the minutes of each trip."
+    },
+    "finds-the-averages": {
+      "en": "Store the average minutes of each station in by_station. For this file: Harbor 40.0, Market 15.0, Museum 27.0, Old Town 21.0, Park 50.5. Use the table known, without the gaps."
+    },
+    "sorts-the-stations": {
+      "en": "Sort by_station from the longest average to the shortest. For this file the first station is Park and the last is Market."
+    },
+    "works-with-another-file": {
+      "en": "Your code must work with any file that has the same columns, including other stations. Calculate every result from trips.csv instead of writing the numbers yourself."
+    },
+    "prints-the-report": {
+      "en": "Print missing first, and then by_station. Print nothing else."
+    }
+  }
+}

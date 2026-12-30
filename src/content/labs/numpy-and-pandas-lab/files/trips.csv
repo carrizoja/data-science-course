@@ -1,0 +1,41 @@
+station,member,minutes,price
+Harbor,yes,32,4.2
+Market,yes,12,2.2
+Museum,no,25,4.75
+Old Town,yes,14,2.4
+Park,no,55,9.25
+Harbor,yes,45,5.5
+Market,yes,18,2.8
+Museum,no,,4
+Old Town,yes,20,3
+Park,no,38,6.7
+Harbor,yes,,3
+Market,yes,9,1.9
+Museum,no,31,5.65
+Old Town,yes,17,2.7
+Park,no,62,10.3
+Harbor,yes,28,3.8
+Market,yes,,3
+Museum,no,22,4.3
+Old Town,yes,26,3.6
+Park,no,41,7.15
+Harbor,yes,51,6.1
+Market,yes,15,2.5
+Museum,no,27,5.05
+Old Town,yes,,3
+Park,no,49,8.35
+Harbor,yes,39,4.9
+Market,yes,21,3.1
+Museum,no,35,6.25
+Old Town,yes,23,3.3
+Park,no,58,9.7
+Harbor,yes,42,5.2
+Market,yes,14,2.4
+Museum,no,19,3.85
+Old Town,yes,18,2.8
+Harbor,no,36,6.4
+Market,yes,16,2.6
+Museum,yes,,3
+Old Town,no,29,5.35
+Harbor,yes,47,5.7
+Museum,no,30,5.5
