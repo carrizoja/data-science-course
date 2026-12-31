@@ -12,7 +12,7 @@ src/content/
 ├── lessons/<locale>/<module-id>/<lesson-id>.mdx
 ├── labs/<lab-id>/
 │   ├── lab.json
-│   ├── starter.py
+│   ├── starter.py                (.sql in SQL labs, like the other code files)
 │   ├── solution.py
 │   ├── checks.py
 │   ├── files/<data>.csv          (optional)
@@ -61,6 +61,7 @@ goals:
 Each lab is a folder at `labs/<lab-id>/`.
 
 - `lab.json`: `kind` is `"practice"` or `"graded"`; `title`, `instructions`, `hints` (at least one), and `messages` are localized text. Every message key must match a check ID.
+- `language`, `packages`, and `database` in `lab.json` are optional. See the sections below.
 - `starter.py`: the code in the editor. It must fail at least one check.
 - `solution.py`: one correct solution that passes every check.
 - `checks.py`: Python functions, one per check:
@@ -91,6 +92,24 @@ Each lab is a folder at `labs/<lab-id>/`.
 - When a line changes only a copy of a table, such as `df[df["units"] > 3]["price"] = 0`, the page shows a notice with the line. The notice does not make a check fail, so a check must look at the table itself.
 - Display settings of both packages return to their defaults before every run.
 - Printing a Python list of NumPy numbers shows text such as `np.int32(6)`. Print single numbers, arrays, or tables instead.
+
+### Labs with a database
+
+The CSV files of these labs become the tables of an SQLite database. The page shows the tables with their column types instead of the files.
+
+- For an SQL exercise, add `"language": "sql"` to `lab.json`, and write `starter.sql`, `solution.sql`, and `.sql` files in `accepted/` and `rejected/`. The student writes one query without any Python. `checks.py` stays in Python. SQL labs cannot declare `packages`.
+- For a Python exercise that opens a database, add `"database": "shop.db"`. The code opens it with `sqlite3.connect("shop.db")`, and cannot open the CSV files. Add `"packages": ["pandas"]` for `pd.read_sql`.
+- The table has the name of the file: `orders.csv` becomes `orders`. Table and column names use lowercase letters, numbers, and underscores, and cannot be SQL keywords such as `order` or `group`.
+- Values cannot contain quotes or commas. An empty value is `NULL`.
+- A column is `INTEGER` when every value is a whole number, `REAL` when every value is a number, and `TEXT` otherwise. Codes that start with zero, such as `007`, are text. Reruns keep the types of the original file.
+- A query can only read, and only one runs at a time. Checks receive at most 1,000 rows, and the page shows the first 100.
+
+In checks of SQL labs:
+
+- `result` has `columns` (names), `rows` (a list of tuples, with `None` for `NULL`), `query` (the text), `error`, and `rerun_with_files`. It has no `output`, `variables`, `tree`, or `rerun`.
+- `same_rows(result, [("Ana", 3), ("Luis", None)])` compares the rows in any order, with a small tolerance for decimals. Use `ordered=True` only when the instructions ask for an order: without `ORDER BY`, a correct query can return the rows in any order.
+- Use `rerun_with_files` with other rows in every lab, and put a query with fixed values in `rejected/`.
+- Check column names only when the instructions ask for them.
 
 ## Quiz files
 

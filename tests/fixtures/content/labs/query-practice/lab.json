@@ -1,0 +1,23 @@
+{
+  "kind": "practice",
+  "language": "sql",
+  "title": {
+    "en": "Query two tables"
+  },
+  "instructions": {
+    "en": "Show the name of each customer and the number of orders, including customers without orders."
+  },
+  "hints": [
+    {
+      "en": "Use LEFT JOIN."
+    }
+  ],
+  "messages": {
+    "counts-orders": {
+      "en": "Show each name with its number of orders."
+    },
+    "works-with-other-rows": {
+      "en": "Count the orders in the query."
+    }
+  }
+}

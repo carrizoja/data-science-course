@@ -4,10 +4,12 @@ import { recordCheck, saveCode } from "../../progress/labs";
 import { progressStore, useProgress } from "../../progress/use-progress";
 import { python as sharedPython, type PythonClient } from "../../python/client";
 import { explainError } from "../../python/explain";
+import type { Table } from "../../course/tables";
 import type { PackageName } from "../../python/packages";
-import type { CheckReport, CheckResult, DataFiles, PythonError } from "../../python/runtime";
+import type { CheckReport, CheckResult, Database, DataFiles, PythonError } from "../../python/runtime";
 import ConfirmDialog from "../progress/ConfirmDialog";
 import CodeEditor from "./CodeEditor";
+import DataTable from "./DataTable";
 import { usePythonTask, type Action, type TaskResult } from "./usePythonTask";
 
 /** Text is already in the language of the content. */
@@ -17,7 +19,12 @@ export type ExerciseData = {
   starter: string;
   solution: string;
   checks: string;
+  /** Language that the student writes. */
+  language: "python" | "sql";
   files: DataFiles;
+  /** Tables of the database, which are made from the files. Empty without a database. */
+  tables: Table[];
+  database?: Database;
   packages: PackageName[];
   hints: string[];
   messages: Record<string, string>;
@@ -33,7 +40,8 @@ type Props = {
 };
 
 export default function Exercise({ locale, contentLocale, data, python = sharedPython }: Props) {
-  const text = ui[locale];
+  const isQuery = data.language === "sql";
+  const text: Dictionary = isQuery ? { ...ui[locale], ...ui[locale].query } : ui[locale];
   const { progress, ready } = useProgress();
   const lab = progress.labs[data.id];
   const code = lab?.code ?? data.starter;
@@ -59,11 +67,17 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
   const blocked = !ready || busy;
   const outcome = result?.outcome;
   const finished = outcome?.status === "finished" ? outcome.result : undefined;
+  const table = finished?.table;
   const reports = result ? checkReports(result) : [];
 
   return (
     <div lang={locale} className="mt-4">
-      {Object.entries(data.files).map(([name, contents]) => (
+      {data.database?.file && <p className="mb-2 font-bold">{text.databaseFile(data.database.file)}</p>}
+      {data.tables.map(({ name, columns, rows }) => (
+        <DataTable key={name} title={text.table(name)} context={data.title} columns={columns} rows={rows} />
+      ))}
+      {/* With a database, the files are its tables, and the code cannot open them. */}
+      {Object.entries(data.database ? {} : data.files).map(([name, contents]) => (
         <div key={name} className="mb-4">
           <p className="font-bold">{text.dataFile(name)}</p>
           <pre
@@ -83,6 +97,7 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
           onChange={changeCode}
           label={`${text.codeEditor}: ${data.title}`}
           describedBy={helpId}
+          language={data.language}
         />
       ) : (
         <pre className="code min-h-[10rem]" tabIndex={0} role="region" aria-label={`${text.starterCode}: ${data.title}`}>
@@ -130,6 +145,18 @@ export default function Exercise({ locale, contentLocale, data, python = sharedP
             {output.text}
           </pre>
           {output.cut && <p className="mt-2">{text.outputCut}</p>}
+        </div>
+      )}
+      {table && (
+        <div className="mt-3">
+          <DataTable
+            title={text.queryResult}
+            context={data.title}
+            columns={table.columns.map((name) => ({ name }))}
+            rows={table.rows}
+          >
+            {table.count > table.rows.length && <p className="mt-2">{text.queryRowsCut(table.rows.length)}</p>}
+          </DataTable>
         </div>
       )}
       {finished?.notices.map(({ line }) => (
@@ -218,6 +245,7 @@ type ErrorDetailsProps = {
 function ErrorDetails({ error, code, text, context }: ErrorDetailsProps) {
   const explanation = explainError(error, text);
   const line = error.line === null ? undefined : code.split("\n")[error.line - 1];
+  const message = errorMessage(error);
   const title = error.line === null ? text.error : text.errorOnLine(error.line);
   return (
     <div className="mt-4 border-s-8 border-ink bg-mist px-5 py-4">
@@ -227,14 +255,21 @@ function ErrorDetails({ error, code, text, context }: ErrorDetailsProps) {
           <code>{line}</code>
         </pre>
       )}
-      {error.type !== "InputNotSupported" && (
+      {message && (
         <p lang="en" className="mt-2 font-mono text-base">
-          {error.message ? `${error.type}: ${error.message}` : error.type}
+          {message}
         </p>
       )}
       {explanation && <p className="mt-2">{explanation}</p>}
     </div>
   );
+}
+
+/** The original message, if there is one. The database's messages mean more without a Python name. */
+function errorMessage({ type, message, sql }: PythonError): string {
+  if (sql) return message;
+  if (type === "InputNotSupported") return "";
+  return message ? `${type}: ${message}` : type;
 }
 
 type ReportProps = {
@@ -291,5 +326,6 @@ function statusText(phase: string, result: TaskResult | undefined, hasOutput: bo
     if (isPassed(result)) return text.allChecksPassed;
     return text.checksPassed(reports.filter((report) => report.passed).length, reports.length);
   }
+  if (outcome.result.table) return text.queryRows(outcome.result.table.count, outcome.result.table.more);
   return hasOutput ? text.finished : text.finishedWithoutOutput;
 }

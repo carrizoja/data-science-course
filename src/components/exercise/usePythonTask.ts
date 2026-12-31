@@ -11,7 +11,7 @@ const longRun = 10_000;
 /** Runs and checks code for one exercise, and keeps what the page shows about it. */
 export function usePythonTask(
   python: PythonClient,
-  { checks, files, packages }: Pick<ExerciseData, "checks" | "files" | "packages">,
+  { checks, files, packages, database }: Pick<ExerciseData, "checks" | "files" | "packages" | "database">,
 ) {
   const busy = useSyncExternalStore(python.subscribe, () => python.busy, () => false);
   const [phase, setPhase] = useState<"idle" | "loading" | "running" | "long">("idle");
@@ -45,8 +45,8 @@ export function usePythonTask(
       },
     };
     const outcome = await (action === "run"
-      ? python.run(code, events, files, packages)
-      : python.check(code, checks, events, files, packages));
+      ? python.run(code, events, files, packages, database)
+      : python.check(code, checks, events, files, packages, database));
 
     clearTimeout(timer.current);
     if (frame !== undefined) cancelAnimationFrame(frame);

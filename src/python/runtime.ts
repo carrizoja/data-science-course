@@ -1,15 +1,18 @@
 import type { PyodideInterface } from "pyodide";
+import type { ColumnType } from "../course/tables";
 import { withDependencies, type PackageName } from "./packages";
 import runnerSource from "./runner.py?raw";
 
 export type PythonError = {
-  /** Name of the Python exception, or `InputNotSupported` when code calls `input()`. */
+  /** Name of the Python exception, `InputNotSupported` when code calls `input()`, or `NoQuery` for an empty query. */
   type: string;
   message: string;
   /** Line in the student's code, if the error comes from there. */
   line: number | null;
   /** The package whose own code raised the error. */
   library?: PackageName;
+  /** The database reported the error, or there was no query. `message` is the database's own message. */
+  sql?: true;
 };
 
 /** Something the code did that is not an error, but probably not what the student wanted. */
@@ -17,7 +20,19 @@ export type Notice =
   /** The line changed a copy of a table, so the table is still the same. */
   { type: "ignored-change"; line: number };
 
-export type RunResult = { error: PythonError | null; notices: Notice[] };
+/** Result of a query. Values are text, as the page shows them, or `null` when missing. */
+export type QueryTable = {
+  columns: string[];
+  /** Only the first rows. */
+  rows: (string | null)[][];
+  /** Number of rows that were read. */
+  count: number;
+  /** The query has more rows than were read. */
+  more: boolean;
+};
+
+/** `table` is there when a query ran without an error. */
+export type RunResult = { error: PythonError | null; notices: Notice[]; table?: QueryTable };
 
 export type CheckProblem =
   /** The code no longer has a variable that the check needs. */
@@ -43,11 +58,25 @@ export type OutputListener = (text: string, cut: boolean) => void;
 /** Text of each data file of an exercise, by file name. */
 export type DataFiles = Record<string, string>;
 
+/** Makes the data files the tables of a database, instead of files that the code can open. */
+export type Database = {
+  /** Name of the file that Python code opens. Without one, the code itself is an SQL query. */
+  file: string | null;
+  /** Column types of each table, in the order of its columns. */
+  columns: Record<string, ColumnType[]>;
+};
+
 export type PythonRunner = {
   /** Loads packages that are not ready yet. Rejects if one cannot be downloaded or imported. */
   load(packages: readonly PackageName[]): Promise<void>;
-  run(code: string, onOutput: OutputListener, files?: DataFiles): RunResult;
-  check(code: string, checks: string, onOutput: OutputListener, files?: DataFiles): CheckResult;
+  run(code: string, onOutput: OutputListener, files?: DataFiles, database?: Database): RunResult;
+  check(
+    code: string,
+    checks: string,
+    onOutput: OutputListener,
+    files?: DataFiles,
+    database?: Database,
+  ): CheckResult;
 };
 
 /** Prepares Python to run student code. Works the same in the worker and in Node.js tests. */
@@ -66,8 +95,9 @@ export function createRunner(pyodide: PyodideInterface): PythonRunner {
       for (const name of missing) pyodide.pyimport(name).destroy();
       withDependencies(missing).forEach((name) => loaded.add(name));
     },
-    run: (code, onOutput, files = {}) => JSON.parse(run(code, onOutput, JSON.stringify(files))),
-    check: (code, checks, onOutput, files = {}) =>
-      JSON.parse(check(code, checks, onOutput, JSON.stringify(files))),
+    run: (code, onOutput, files = {}, database) =>
+      JSON.parse(run(code, onOutput, JSON.stringify(files), JSON.stringify(database ?? null))),
+    check: (code, checks, onOutput, files = {}, database) =>
+      JSON.parse(check(code, checks, onOutput, JSON.stringify(files), JSON.stringify(database ?? null))),
   };
 }

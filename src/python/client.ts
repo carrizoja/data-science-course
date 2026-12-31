@@ -1,5 +1,5 @@
 import { withDependencies, type PackageName } from "./packages";
-import type { CheckResult, DataFiles, OutputListener, RunResult } from "./runtime";
+import type { CheckResult, Database, DataFiles, OutputListener, RunResult } from "./runtime";
 import type { WorkerMessage, WorkerRequest } from "./worker";
 
 export type RunEvents = {
@@ -22,14 +22,24 @@ export type PythonClient = {
   readonly busy: boolean;
   /** Calls the listener when `busy` changes. Returns a function that unsubscribes. */
   subscribe(listener: () => void): () => void;
-  /** The code can open `files`, and no other files, by name. `packages` are loaded before it starts. */
-  run(code: string, events?: RunEvents, files?: DataFiles, packages?: PackageName[]): Promise<Outcome<RunResult>>;
+  /**
+   * The code can open `files`, and no other files, by name. `packages` are loaded before it starts.
+   * With a `database`, the files are its tables instead.
+   */
+  run(
+    code: string,
+    events?: RunEvents,
+    files?: DataFiles,
+    packages?: PackageName[],
+    database?: Database,
+  ): Promise<Outcome<RunResult>>;
   check(
     code: string,
     checks: string,
     events?: RunEvents,
     files?: DataFiles,
     packages?: PackageName[],
+    database?: Database,
   ): Promise<Outcome<CheckResult>>;
   /** Ends the current run or check, even in an endless loop. Does nothing when idle. */
   stop(): void;
@@ -92,9 +102,10 @@ export function createPythonClient(): PythonClient {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    run: (code, events = {}, files = {}, packages = []) => start({ code, files, packages }, events),
-    check: (code, checks, events = {}, files = {}, packages = []) =>
-      start({ code, checks, files, packages }, events) as Promise<Outcome<CheckResult>>,
+    run: (code, events = {}, files = {}, packages = [], database) =>
+      start({ code, files, packages, database }, events),
+    check: (code, checks, events = {}, files = {}, packages = [], database) =>
+      start({ code, checks, files, packages, database }, events) as Promise<Outcome<CheckResult>>,
     stop: () => finish?.({ status: "stopped" }),
   };
 }

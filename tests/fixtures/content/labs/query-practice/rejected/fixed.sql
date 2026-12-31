@@ -1,0 +1,1 @@
+SELECT 'Ana', 15 UNION SELECT 'Luis', 0 UNION SELECT 'Eva', 15

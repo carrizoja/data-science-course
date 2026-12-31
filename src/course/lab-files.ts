@@ -1,5 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { Database } from "../python/runtime";
+import type { LabData } from "./schema";
+import { columnTypes, parseTables, type Table } from "./tables";
 
 const maxFiles = 3;
 /** Files are part of the page, so they must stay small. */
@@ -30,4 +33,21 @@ export async function readLabFiles(labFolder: string): Promise<Record<string, st
     }
   }
   return files;
+}
+
+export type LabDatabase = { tables: Table[]; database?: Database };
+
+/** The tables of a lab with a database, made from its data files. Other labs have none. */
+export function labDatabase(
+  { language, database: file }: Pick<LabData, "language" | "database">,
+  files: Record<string, string>,
+): LabDatabase {
+  if (language !== "sql" && !file) return { tables: [] };
+  const tables = parseTables(files);
+  return { tables, database: { file: file ?? null, columns: columnTypes(tables) } };
+}
+
+/** Ending of the lab's code files, such as `starter.py`. */
+export function codeExtension({ language }: Pick<LabData, "language">): "py" | "sql" {
+  return language === "sql" ? "sql" : "py";
 }

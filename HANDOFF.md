@@ -6,7 +6,7 @@ You are a coding agent taking over this project. The platform and Modules 1 to 3
 
 Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
 
-The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The second change, `add-module-2-python-for-data`, is also finished and archived: Module 2, plus data files and clearer check errors in exercises. The third change, `add-module-3-numpy-and-pandas`, is finished and archived too: Module 3, plus NumPy and pandas in exercises. There is no active change.
+The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The second change, `add-module-2-python-for-data`, is also finished and archived: Module 2, plus data files and clearer check errors in exercises. The third change, `add-module-3-numpy-and-pandas`, is finished and archived too: Module 3, plus NumPy and pandas in exercises. The active change is `add-module-4-sql-and-joins`, which the owner approved on 2026-12-31.
 
 ## Current state
 
@@ -15,7 +15,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 - Module 2 (Python for Data) is written in English and Spanish: six lessons with 18 practice exercises, a graded lab, and a 14-question quiz.
 - Module 3 (NumPy and pandas) is written in English and Spanish: six lessons with 16 practice exercises, a graded lab, and a 13-question quiz.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
-- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. The component is `src/components/exercise/Exercise.tsx`.
+- Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. An exercise can also be written in SQL, or open a database from Python. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
 - It is a Git repository. All finished work is merged into `main`. The remote `origin` is a public GitHub repository, and every push to `main` is published to `https://carrizoja.github.io/data-science-course/` after the tests pass.
 - Python runs in a web worker: use the shared `python` client in `src/python/client.ts`. Browser tests also reach it through `/test/python/`, which exists only in the fixture build.
@@ -25,7 +25,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 
 ## What is left
 
-Modules 1 to 3 are published in English and Spanish. The next step is a proposal for Module 4, which the owner must approve before any work starts. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+Modules 1 to 3 are published in English and Spanish. Continue `add-module-4-sql-and-joins` from the first unchecked task in its `tasks.md`. It is delivered in three pull requests: platform (groups 1 and 2), English (group 3), and Spanish with integration checks (groups 4 and 5). The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
@@ -122,6 +122,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-31, Claude Code:** The owner approved `add-module-4-sql-and-joins`. Groups 1 and 2 done: labs can use SQL or give Python a database file, both made from the lab's CSV files. The page shows the tables, the query result, and explanations of SQL errors in both languages. The sample course has one exercise of each kind in the `english-only` module. Type check, 430 unit tests, and all three browser suites (168, 112, and 6 tests) pass. The suites ran at the same time in separate copies of the project, in 100 seconds. Page sizes are in `README.md`. Next: publish the platform part, and then group 3, starting with task 3.1.
 
 - **2026-12-31, Claude Code:** The Spanish part of Module 3 is merged (pull request #10). Copied the requirements of `add-module-3-numpy-and-pandas` to `openspec/specs/` (2 added, 7 changed) and archived the change. Updated this file and `.github/copilot-instructions.md` to match. No code changes. `openspec validate --all --strict` passes. Next: owner follow-ups, then a proposal for Module 4.
 
