@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Clean a column of text"
+    "en": "Clean a column of text",
+    "es": "Limpiar una columna de texto"
   },
   "instructions": {
-    "en": "The file survey.csv has the columns person and city. The cities were typed in different ways. Clean the column city of survey: remove the spaces at the start and at the end, and change the text to small letters. Then store the number of people from lima in from_lima and print it."
+    "en": "The file survey.csv has the columns person and city. The cities were typed in different ways. Clean the column city of survey: remove the spaces at the start and at the end, and change the text to small letters. Then store the number of people from lima in from_lima and print it.",
+    "es": "El archivo survey.csv tiene las respuestas de una encuesta, con las columnas person (persona) y city (ciudad). Las ciudades se escribieron de formas diferentes. Limpia la columna city de survey: quita los espacios del principio y del final, y convierte el texto a minúsculas. Después guarda la cantidad de personas de lima en from_lima y muéstrala."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Write .str before each text method: survey[\"city\"].str.strip() removes the spaces."
+      "en": "Write .str before each text method: survey[\"city\"].str.strip() removes the spaces.",
+      "es": "Escribe .str antes de cada método de texto: survey[\"city\"].str.strip() quita los espacios."
     },
     {
-      "en": "Store the result back in the column: survey[\"city\"] = survey[\"city\"].str.strip().str.lower()."
+      "en": "Store the result back in the column: survey[\"city\"] = survey[\"city\"].str.strip().str.lower().",
+      "es": "Guarda el resultado en la columna: survey[\"city\"] = survey[\"city\"].str.strip().str.lower()."
     },
     {
-      "en": "After cleaning, count the rows that meet a condition: (survey[\"city\"] == \"lima\").sum()."
+      "en": "After cleaning, count the rows that meet a condition: (survey[\"city\"] == \"lima\").sum().",
+      "es": "Después de limpiar, cuenta las filas que cumplen una condición: (survey[\"city\"] == \"lima\").sum()."
     }
   ],
   "messages": {
     "cleans-the-column": {
-      "en": "Store the clean text back in the column city of survey. The first two values are lima and lima, without spaces and in small letters."
+      "en": "Store the clean text back in the column city of survey. The first two values are lima and lima, without spaces and in small letters.",
+      "es": "Guarda el texto limpio en la columna city de survey. Los dos primeros valores son lima y lima, sin espacios y en minúsculas."
     },
     "counts-the-people": {
-      "en": "Store the number of people from lima in from_lima, after you clean the column. For this file it is 4."
+      "en": "Store the number of people from lima in from_lima, after you clean the column. For this file it is 4.",
+      "es": "Guarda la cantidad de personas de lima en from_lima, después de limpiar la columna. Para este archivo es 4."
     },
     "works-with-another-file": {
-      "en": "Clean the column and count with pandas instead of writing the values yourself. Your code must work with any file that has the same columns."
+      "en": "Clean the column and count with pandas instead of writing the values yourself. Your code must work with any file that has the same columns.",
+      "es": "Limpia la columna y cuenta con pandas en lugar de escribir los valores directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-the-result": {
-      "en": "Print from_lima once, and nothing else."
+      "en": "Print from_lima once, and nothing else.",
+      "es": "Muestra from_lima una vez, y nada más."
     }
   }
 }

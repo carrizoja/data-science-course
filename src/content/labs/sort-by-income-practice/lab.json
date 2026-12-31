@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "The products with the highest income"
+    "en": "The products with the highest income",
+    "es": "Los productos con más ingresos"
   },
   "instructions": {
-    "en": "The file products.csv has the columns product, price, and units. Add a column income to products, with the price multiplied by the units. Then sort the table by income, from the highest to the lowest, and store the sorted table in best. Print the first 3 rows of best."
+    "en": "The file products.csv has the columns product, price, and units. Add a column income to products, with the price multiplied by the units. Then sort the table by income, from the highest to the lowest, and store the sorted table in best. Print the first 3 rows of best.",
+    "es": "El archivo products.csv tiene las columnas product (producto), price (precio) y units (unidades). Añade a products una columna income (ingresos), con el precio multiplicado por las unidades. Después ordena la tabla por income, del valor más alto al más bajo, y guarda la tabla ordenada en best (mejores). Muestra las primeras 3 filas de best."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Create the column with products[\"income\"] = and the calculation on the right."
+      "en": "Create the column with products[\"income\"] = and the calculation on the right.",
+      "es": "Crea la columna con products[\"income\"] = y el cálculo a la derecha."
     },
     {
-      "en": "Sort with products.sort_values(\"income\"). It starts with the lowest value unless you add ascending=False."
+      "en": "Sort with products.sort_values(\"income\"). It starts with the lowest value unless you add ascending=False.",
+      "es": "Ordena con products.sort_values(\"income\"). Empieza por el valor más bajo, a menos que añadas ascending=False."
     },
     {
-      "en": "sort_values() gives you a new table, so store it: best = products.sort_values(\"income\", ascending=False). Then print best.head(3)."
+      "en": "sort_values() gives you a new table, so store it: best = products.sort_values(\"income\", ascending=False). Then print best.head(3).",
+      "es": "sort_values() te da una tabla nueva, así que guárdala: best = products.sort_values(\"income\", ascending=False). Después muestra best.head(3)."
     }
   ],
   "messages": {
     "adds-the-income": {
-      "en": "Add the column income to products, with price multiplied by units in every row. The income of lamp is 60."
+      "en": "Add the column income to products, with price multiplied by units in every row. The income of lamp is 60.",
+      "es": "Añade la columna income a products, con el precio multiplicado por las unidades en cada fila. Los ingresos de lamp son 60."
     },
     "sorts-the-table": {
-      "en": "Store the table in best, sorted by income from the highest to the lowest. For this file the first product is chair and the last is pen."
+      "en": "Store the table in best, sorted by income from the highest to the lowest. For this file the first product is chair and the last is pen.",
+      "es": "Guarda en best la tabla ordenada por income, del valor más alto al más bajo. Para este archivo, el primer producto es chair y el último es pen."
     },
     "works-with-another-file": {
-      "en": "Calculate the income and sort the table with pandas instead of writing the values yourself. Your code must work with any file that has the same columns."
+      "en": "Calculate the income and sort the table with pandas instead of writing the values yourself. Your code must work with any file that has the same columns.",
+      "es": "Calcula los ingresos y ordena la tabla con pandas en lugar de escribir los valores directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-the-first-rows": {
-      "en": "Print the first 3 rows of best once, with all their columns."
+      "en": "Print the first 3 rows of best once, with all their columns.",
+      "es": "Muestra las primeras 3 filas de best una vez, con todas sus columnas."
     }
   }
 }

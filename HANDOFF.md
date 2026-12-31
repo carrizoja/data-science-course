@@ -1,6 +1,6 @@
 # Handoff: Data Science Course
 
-You are a coding agent taking over this project. The platform, Module 1, and Module 2 are complete, and the rest of the course content comes next. This file tells you what to build, where the details are, and which rules to follow.
+You are a coding agent taking over this project. The platform and Modules 1 to 3 are complete, and the rest of the course content comes next. This file tells you what to build, where the details are, and which rules to follow.
 
 ## Goal
 
@@ -13,6 +13,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 - The site shell works in both languages: home, outline, lesson, and not-found pages, previous and next links, the language switch, and the English fallback.
 - Module 1 (Python Basics) is written in English and Spanish in `src/content/`: five lessons with practice exercises, a graded lab, and a 13-question quiz. The content test (`tests/unit/course/content.test.ts`) checks the real course. Browser tests for the small fixture course (`npm run test:e2e`) build `tests/fixtures/content`; real-content browser tests (`npm run test:e2e:real`) build the whole course. They read the modules from the content files, so a new module is covered without changing them. Both suites serve built files as plain static files with no special headers using `scripts/serve-static.mjs`.
 - Module 2 (Python for Data) is written in English and Spanish: six lessons with 18 practice exercises, a graded lab, and a 14-question quiz.
+- Module 3 (NumPy and pandas) is written in English and Spanish: six lessons with 16 practice exercises, a graded lab, and a 13-question quiz.
 - Progress works: lesson completion, outline status, the continue link, export, import, erase, and notices when saving fails. Components read it with `useProgress` and change it with `progressStore.update`, both in `src/progress/use-progress.ts`.
 - Exercises and graded labs work: editor, run, stop, checks, hints, sample solution, reset, and optional data files. The component is `src/components/exercise/Exercise.tsx`.
 - Quizzes work: answer feedback, results with review links, retake, and the best score is kept. The component is `src/components/quiz/Quiz.tsx`.
@@ -24,7 +25,7 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 
 ## What is left
 
-Modules 1 and 2 are published in English and Spanish. Continue `add-module-3-numpy-and-pandas` from the first unchecked task in its `tasks.md`. It is delivered in three pull requests: platform (groups 1 and 2), English (group 3), and Spanish with integration checks (groups 4 and 5). The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+Modules 1 and 2 are published in English and Spanish, and Module 3 in English. All tasks of `add-module-3-numpy-and-pandas` are done. After its last pull request (Spanish and integration checks) is merged, archive the change. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
@@ -121,6 +122,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-30, Claude Code:** The English part of Module 3 is merged and live (pull request #9). Groups 4 and 5 done on `feat/module-3-spanish`, so all tasks of `add-module-3-numpy-and-pandas` are finished. A script copied the code blocks from the English lessons, so they are identical, and the texts explain the English column names. Every exercise was solved in a browser in both languages at a width of 320 pixels, and every page, quiz question, and a wide table passed axe and the overflow check. Unit tests (323) and browser suites (158, 112, and 6) pass. One pandas browser test needed a longer wait for the first load on a busy computer. Next: merge the Spanish part, and archive the change. Still open for the owner: a review by a fluent Spanish speaker, a trial with a beginner, and a pandas exercise on a real phone.
 
 - **2026-12-30, Claude Code:** The English part of Module 3 is complete on `feat/module-3-english` (tasks 3.7 to 3.9): the graded lab `numpy-and-pandas-lab`, a quiz with 13 questions, and the concept list in the authoring guide. The build and the content test work again. The browser tests for the real course now read the modules from `src/content/modules`, so a new module needs no change there. Also fixed the quiz, which was wider than a small phone screen when a question had a long line of code. Next: publish the English module, and then the Spanish translation (group 4).
 

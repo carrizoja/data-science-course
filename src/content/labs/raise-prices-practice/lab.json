@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Raise some of the prices"
+    "en": "Raise some of the prices",
+    "es": "Subir algunos precios"
   },
   "instructions": {
-    "en": "The file dishes.csv has the dishes of a restaurant, with the columns dish, kind, and price. Every dish of the kind dessert now costs 1 more. Change those prices in the table dishes, and leave the other prices as they are. Then print dishes."
+    "en": "The file dishes.csv has the dishes of a restaurant, with the columns dish, kind, and price. Every dish of the kind dessert now costs 1 more. Change those prices in the table dishes, and leave the other prices as they are. Then print dishes.",
+    "es": "El archivo dishes.csv tiene los platos de un restaurante, con las columnas dish (plato), kind (tipo) y price (precio). Todos los platos del tipo dessert (postre) ahora cuestan 1 más. Cambia esos precios en la tabla dishes y deja los demás como están. Después muestra dishes."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Write the condition first: is_dessert = dishes[\"kind\"] == \"dessert\"."
+      "en": "Write the condition first: is_dessert = dishes[\"kind\"] == \"dessert\".",
+      "es": "Primero escribe la condición: is_dessert = dishes[\"kind\"] == \"dessert\"."
     },
     {
-      "en": "Choose the rows and the column in one step with .loc: dishes.loc[is_dessert, \"price\"]."
+      "en": "Choose the rows and the column in one step with .loc: dishes.loc[is_dessert, \"price\"].",
+      "es": "Elige las filas y la columna en un solo paso con .loc: dishes.loc[is_dessert, \"price\"]."
     },
     {
-      "en": "Use .loc on both sides of the =, and add 1 on the right side."
+      "en": "Use .loc on both sides of the =, and add 1 on the right side.",
+      "es": "Usa .loc a los dos lados del signo =, y suma 1 en el lado derecho."
     }
   ],
   "messages": {
     "raises-the-desserts": {
-      "en": "Add 1 to the price of every dessert in dishes. In this file, ice cream now costs 5 and cake costs 7. Use .loc, because a change to dishes[...][...] is lost."
+      "en": "Add 1 to the price of every dessert in dishes. In this file, ice cream now costs 5 and cake costs 7. Use .loc, because a change to dishes[...][...] is lost.",
+      "es": "Suma 1 al precio de todos los postres de dishes. En este archivo, ice cream ahora cuesta 5 y cake cuesta 7. Usa .loc, porque un cambio en dishes[...][...] se pierde."
     },
     "keeps-the-other-prices": {
-      "en": "Change only the desserts. Soup still costs 5, pasta 11, steak 18, and salad 7."
+      "en": "Change only the desserts. Soup still costs 5, pasta 11, steak 18, and salad 7.",
+      "es": "Cambia solo los postres. Soup sigue costando 5, pasta 11, steak 18 y salad 7."
     },
     "works-with-another-file": {
-      "en": "Choose the desserts with a condition and calculate the new prices from the old ones. Your code must work with any file that has the same columns."
+      "en": "Choose the desserts with a condition and calculate the new prices from the old ones. Your code must work with any file that has the same columns.",
+      "es": "Elige los postres con una condición y calcula los precios nuevos a partir de los anteriores. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-the-table": {
-      "en": "Print the table dishes once, after you change it."
+      "en": "Print the table dishes once, after you change it.",
+      "es": "Muestra la tabla dishes una vez, después de cambiarla."
     }
   }
 }

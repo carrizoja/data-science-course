@@ -1,0 +1,183 @@
+---
+title: Columnas nuevas y orden
+description: Calcula columnas nuevas, corrige valores y ordena una tabla.
+goals:
+  - Añadir una columna calculada a partir de otras columnas.
+  - Cambiar valores de una tabla, incluido el texto.
+  - Ordenar una tabla por una de sus columnas.
+---
+
+Hasta ahora solo leías tablas. En esta lección las cambias.
+
+Los ejemplos usan el archivo `sales.csv`, con las columnas producto (`product`), categoría (`category`), precio (`price`) y unidades vendidas (`units`):
+
+```text
+product,category,price,units
+coffee,Drink,3,10
+tea,drink,2.5,4
+cake, food,4,6
+juice,DRINK,3.5,3
+bread,food ,2,15
+```
+
+## Añadir una columna
+
+Escribe el nombre de la columna nueva entre corchetes a la izquierda de `=`, y el cálculo a la derecha. Esta columna nueva, `income`, tiene los ingresos:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["income"] = sales["price"] * sales["units"]
+print(sales[["product", "income"]])
+```
+
+```text
+  product  income
+0  coffee    30.0
+1     tea    10.0
+2    cake    24.0
+3   juice    10.5
+4   bread    30.0
+```
+
+pandas multiplica los dos valores de cada fila y guarda el resultado en la misma fila. Es como añadir una clave a un diccionario, pero en todas las filas a la vez.
+
+Si la tabla ya tiene una columna con ese nombre, los valores nuevos reemplazan a los anteriores. El archivo no cambia. Solo trabajas con la copia que leyó Python.
+
+## Limpiar una columna de texto
+
+Las categorías de este archivo se escribieron a mano. `Drink`, `drink` y `DRINK` deberían ser la misma categoría, y dos de los valores tienen espacios sobrantes.
+
+Ya conoces los métodos `strip()` y `lower()`. Para usarlos con toda una columna, escribe `.str` antes del método:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales["category"] = sales["category"].str.strip().str.lower()
+print(sales["category"])
+```
+
+```text
+0    drink
+1    drink
+2     food
+3    drink
+4     food
+Name: category, dtype: str
+```
+
+Hay dos detalles importantes:
+
+- Escribe `.str` antes de cada método de texto.
+- Guarda el resultado en la columna. Estos métodos te dan una columna nueva, y la tabla solo cambia cuando la guardas.
+
+Limpia el texto antes de filtrar. En el archivo original, la condición `sales["category"] == "drink"` encuentra solo una fila.
+
+## Cambiar algunos valores
+
+La tienda sube el precio de todos los productos que cuestan menos de 3. Usa `.loc` para elegir las filas y la columna, y guarda ahí el valor nuevo:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+sales.loc[sales["price"] < 3, "price"] = 3
+print(sales[["product", "price"]])
+```
+
+```text
+  product  price
+0  coffee    3.0
+1     tea    3.0
+2    cake    4.0
+3   juice    3.5
+4   bread    3.0
+```
+
+El té (`tea`) y el pan (`bread`) ahora cuestan 3. Las demás filas están igual que antes.
+
+El valor nuevo también puede ser un cálculo. El siguiente programa suma 0.5 a las mismas filas. Usa `.loc` a los dos lados: el lado derecho lee los precios anteriores, y el lado izquierdo dice dónde guardar los nuevos. La variable `is_cheap` indica qué productos son baratos.
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+is_cheap = sales["price"] < 3
+sales.loc[is_cheap, "price"] = sales.loc[is_cheap, "price"] + 0.5
+print(sales[["product", "price"]])
+```
+
+```text
+  product  price
+0  coffee    3.0
+1     tea    3.0
+2    cake    4.0
+3   juice    3.5
+4   bread    2.5
+```
+
+### Un cambio que no hace nada
+
+Esta línea parece correcta, pero no cambia la tabla:
+
+```python
+sales[sales["price"] < 3]["price"] = 3
+```
+
+El primer par de corchetes crea una tabla nueva y más pequeña. El segundo par cambia esa tabla nueva, que después se pierde. `sales` queda igual.
+
+Python no se detiene con un error, así que es fácil no darse cuenta. En este curso, la página muestra un mensaje debajo de tu código cuando ocurre. La solución siempre es la misma: elige las filas y la columna en un solo paso con `.loc`.
+
+## Ordenar una tabla
+
+El método `sort_values()` ordena las filas. Dale el nombre de la columna que quieres usar para ordenar:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+print(sales.sort_values("units"))
+```
+
+```text
+  product category  price  units
+3   juice    DRINK    3.5      3
+1     tea    drink    2.5      4
+2    cake     food    4.0      6
+0  coffee    Drink    3.0     10
+4   bread    food     2.0     15
+```
+
+El valor más bajo va primero. Para empezar por el más alto, añade `ascending=False`. *Ascending* significa "ascendente", es decir, de menor a mayor:
+
+```python
+import pandas as pd
+
+sales = pd.read_csv("sales.csv")
+best = sales.sort_values("units", ascending=False)
+print(best.head(2))
+```
+
+```text
+  product category  price  units
+4   bread    food     2.0     15
+0  coffee    Drink    3.0     10
+```
+
+`ascending=False` es un argumento con nombre. Muchas funciones tienen ajustes opcionales como este. Escribes el nombre del ajuste, `=` y su valor.
+
+`sort_values()` te da una tabla nueva y no cambia la original, así que guarda el resultado. Ordenar y usar `head()` responde a preguntas como "¿Qué dos productos se vendieron más?".
+
+Cada fila conserva su número de la tabla original. Por eso, los números de la izquierda ya no están en orden, y eso no es un error.
+
+## Práctica
+
+Añade una columna y ordena por ella, después limpia una columna de texto y después cambia algunos valores.
+
+<Exercise id="sort-by-income-practice" />
+
+<Exercise id="clean-column-practice" />
+
+<Exercise id="raise-prices-practice" />

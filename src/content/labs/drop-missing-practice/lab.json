@@ -1,40 +1,50 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Remove the rows you cannot use"
+    "en": "Remove the rows you cannot use",
+    "es": "Eliminar las filas que no puedes usar"
   },
   "instructions": {
-    "en": "The file runs.csv has the results of a race, with the columns runner, minutes, and age. Some values are missing. Store the number of runners without minutes in missing. Store the table without those runners in finished, and keep the runners who only have no age. Store the average minutes of finished in average. Print missing first, and then average."
+    "en": "The file runs.csv has the results of a race, with the columns runner, minutes, and age. Some values are missing. Store the number of runners without minutes in missing. Store the table without those runners in finished, and keep the runners who only have no age. Store the average minutes of finished in average. Print missing first, and then average.",
+    "es": "El archivo runs.csv tiene los resultados de una carrera, con las columnas runner (corredor), minutes (minutos) y age (edad). Faltan algunos valores. Guarda la cantidad de corredores sin minutos en missing. Guarda la tabla sin esos corredores en finished, y conserva a los corredores a los que solo les falta la edad. Guarda el promedio de minutos de finished en average. Muestra primero missing y después average."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Count the gaps in one column with runs[\"minutes\"].isna().sum()."
+      "en": "Count the gaps in one column with runs[\"minutes\"].isna().sum().",
+      "es": "Cuenta los huecos de una columna con runs[\"minutes\"].isna().sum()."
     },
     {
-      "en": "Remove only the rows without minutes: runs.dropna(subset=[\"minutes\"]). Store the new table in finished."
+      "en": "Remove only the rows without minutes: runs.dropna(subset=[\"minutes\"]). Store the new table in finished.",
+      "es": "Elimina solo las filas sin minutos: runs.dropna(subset=[\"minutes\"]). Guarda la tabla nueva en finished."
     },
     {
-      "en": "Calculate the average with finished[\"minutes\"].mean()."
+      "en": "Calculate the average with finished[\"minutes\"].mean().",
+      "es": "Calcula el promedio con finished[\"minutes\"].mean()."
     }
   ],
   "messages": {
     "counts-the-gaps": {
-      "en": "Store the number of rows without minutes in missing. For this file it is 2."
+      "en": "Store the number of rows without minutes in missing. For this file it is 2.",
+      "es": "Guarda la cantidad de filas sin minutos en missing. Para este archivo es 2."
     },
     "keeps-the-right-rows": {
-      "en": "Store the rows that have minutes in finished. For this file there are five. Eva has minutes but no age, so she stays."
+      "en": "Store the rows that have minutes in finished. For this file there are five. Eva has minutes but no age, so she stays.",
+      "es": "Guarda en finished las filas que tienen minutos. Para este archivo son cinco. Eva tiene minutos pero no edad, así que se queda."
     },
     "calculates-the-average": {
-      "en": "Store the average minutes in average. For this file it is 50.0. A missing value is not 0."
+      "en": "Store the average minutes in average. For this file it is 50.0. A missing value is not 0.",
+      "es": "Guarda el promedio de minutos en average. Para este archivo es 50.0. Un valor que falta no es 0."
     },
     "works-with-another-file": {
-      "en": "Calculate the results from runs.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+      "en": "Calculate the results from runs.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns.",
+      "es": "Calcula los resultados a partir de runs.csv en lugar de escribir los números directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-both-results": {
-      "en": "Print missing on the first line and average on the second line."
+      "en": "Print missing on the first line and average on the second line.",
+      "es": "Muestra missing en la primera línea y average en la segunda."
     }
   }
 }

@@ -1,0 +1,175 @@
+---
+title: Valores que faltan
+description: Encuentra los huecos de una tabla y decide qué hacer con ellos.
+goals:
+  - Contar los valores que faltan en cada columna.
+  - Eliminar las filas que no puedes usar.
+  - Rellenar un hueco solo cuando conoces el valor correcto.
+---
+
+Los datos reales tienen huecos. Un sensor deja de funcionar, una persona no responde a una pregunta o alguien olvida escribir un número. En esta lección encuentras esos huecos y decides qué hacer con ellos.
+
+Los ejemplos usan el archivo `weather.csv`, con el tiempo de cinco días. Tiene las columnas día (`day`), lluvia en milímetros (`rain`) y viento en kilómetros por hora (`wind`):
+
+```text
+day,rain,wind
+Monday,12,20
+Tuesday,,15
+Wednesday,0,
+Thursday,6,30
+Friday,,25
+```
+
+Dos días no tienen valor de lluvia, y un día no tiene valor de viento.
+
+## Ver los huecos
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather)
+```
+
+```text
+         day  rain  wind
+0     Monday  12.0  20.0
+1    Tuesday   NaN  15.0
+2  Wednesday   0.0   NaN
+3   Thursday   6.0  30.0
+4     Friday   NaN  25.0
+```
+
+pandas muestra `NaN` donde falta un valor. Son las siglas en inglés de "no es un número", y puedes leerlo como "no lo sabemos".
+
+Mira también los demás valores. El archivo tiene `12`, pero la tabla muestra `12.0`. Una columna con huecos no puede usar el tipo de los números enteros, así que pandas usa números con decimales.
+
+## Contar los huecos
+
+En una tabla grande no puedes encontrar los huecos a simple vista. El método `isna()` responde `True` por cada valor que falta. Suma las respuestas para contarlos, como hiciste con los arrays:
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather["rain"].isna().sum())
+print(weather.isna().sum())
+```
+
+```text
+2
+day     0
+rain    2
+wind    1
+dtype: int64
+```
+
+La primera línea cuenta los huecos de una columna. La segunda hace lo mismo con todas las columnas de la tabla. Haz que este sea uno de tus primeros pasos con cualquier archivo nuevo.
+
+Usa `isna()` para esto, y no `== "NaN"` ni `== ""`. Una comparación nunca encuentra un valor que falta.
+
+## Cómo tratan los huecos los cálculos
+
+Los métodos como `sum()` y `mean()` omiten los valores que faltan:
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather["rain"].sum())
+print(weather["rain"].mean())
+print(weather["rain"].count())
+```
+
+```text
+18.0
+6.0
+3
+```
+
+El promedio es 18 dividido entre 3, porque solo tres días tienen un valor. `count()` te dice cuántos valores se usaron.
+
+Es lo que hiciste a mano en el módulo anterior. Suele ser lo que quieres, pero dilo cuando compartas el resultado: "el promedio de los 3 días que tienen datos".
+
+## Eliminar filas con huecos
+
+El método `dropna()` elimina las filas con valores que faltan. Aquí, *drop* significa "eliminar":
+
+```python
+import pandas as pd
+
+weather = pd.read_csv("weather.csv")
+print(weather.dropna())
+print(weather.dropna(subset=["rain"]))
+```
+
+```text
+        day  rain  wind
+0    Monday  12.0  20.0
+3  Thursday   6.0  30.0
+         day  rain  wind
+0     Monday  12.0  20.0
+2  Wednesday   0.0   NaN
+3   Thursday   6.0  30.0
+```
+
+La primera línea elimina todas las filas que tienen un hueco en cualquier columna. Solo quedan dos de los cinco días.
+
+La segunda línea usa el ajuste `subset` para mirar solo la columna `rain`. El miércoles (`Wednesday`) se queda, porque se conoce su lluvia. Si tu pregunta es sobre la lluvia, no necesitas perder ese día.
+
+`dropna()` te da una tabla nueva. Guárdala en una variable para usarla, y comprueba cuántas filas eliminaste. Si desaparece la mayoría de las filas, tu resultado describe solo una pequeña parte de los datos.
+
+## Rellenar un hueco
+
+El método `fillna()` pone un valor donde hay un hueco. Úsalo solo cuando sepas qué significa el hueco.
+
+El archivo `orders.csv` tiene las columnas pedido (`order`), precio (`price`) y descuento (`discount`). El descuento está vacío cuando el pedido no tuvo ninguno:
+
+```text
+order,price,discount
+1,20,5
+2,15,
+3,30,10
+4,12,
+```
+
+Aquí un valor vacío significa realmente 0, así que rellenarlo es correcto. La columna nueva `paid` tiene lo que se pagó:
+
+```python
+import pandas as pd
+
+orders = pd.read_csv("orders.csv")
+orders["discount"] = orders["discount"].fillna(0)
+orders["paid"] = orders["price"] - orders["discount"]
+print(orders)
+```
+
+```text
+   order  price  discount  paid
+0      1     20       5.0  15.0
+1      2     15       0.0  15.0
+2      3     30      10.0  20.0
+3      4     12       0.0  12.0
+```
+
+Sin `fillna(0)`, los pedidos 2 y 4 tendrían `NaN` en la columna `paid`. Un cálculo con un valor que no conocemos da un resultado que no conocemos.
+
+Con la lluvia es diferente. Un valor vacío significa que nadie la midió. Si lo rellenas con 0, dices que no llovió, y el promedio baja de 6.0 a 3.6. El programa funciona, pero la respuesta es incorrecta.
+
+## Decidir qué hacer
+
+Pregúntate qué significa el hueco antes de escribir código:
+
+- **El hueco tiene un significado conocido**, como "sin descuento". Rellénalo con ese valor.
+- **El valor no se conoce, y lo necesitas para tu pregunta.** Elimina esas filas y di cuántas eliminaste.
+- **El valor no se conoce, pero tu pregunta no usa esa columna.** Déjalo como está.
+
+Ningún método decide esto por ti. Necesitas saber de dónde vienen los datos.
+
+## Práctica
+
+Elimina las filas que no puedes usar, y después rellena huecos que tienen un significado conocido.
+
+<Exercise id="drop-missing-practice" />
+
+<Exercise id="fill-missing-practice" />

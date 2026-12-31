@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Summarize a column"
+    "en": "Summarize a column",
+    "es": "Resumir una columna"
   },
   "instructions": {
-    "en": "The file books.csv has the books of a small library, with the columns title, pages, and loans. Calculate the total number of loans and store it in total_loans. Calculate the average number of pages and store it in average_pages. Print total_loans first, and then average_pages."
+    "en": "The file books.csv has the books of a small library, with the columns title, pages, and loans. Calculate the total number of loans and store it in total_loans. Calculate the average number of pages and store it in average_pages. Print total_loans first, and then average_pages.",
+    "es": "El archivo books.csv tiene los libros de una biblioteca pequeña, con las columnas title (título), pages (páginas) y loans (préstamos). Calcula la cantidad total de préstamos y guárdala en total_loans. Calcula el promedio de páginas y guárdalo en average_pages. Muestra primero total_loans y después average_pages."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Read the file into a table first: books = pd.read_csv(\"books.csv\")."
+      "en": "Read the file into a table first: books = pd.read_csv(\"books.csv\").",
+      "es": "Primero lee el archivo como una tabla: books = pd.read_csv(\"books.csv\")."
     },
     {
-      "en": "Choose a column with its name in square brackets: books[\"loans\"]."
+      "en": "Choose a column with its name in square brackets: books[\"loans\"].",
+      "es": "Elige una columna con su nombre entre corchetes: books[\"loans\"]."
     },
     {
-      "en": "A column has the same methods as an array: sum() for the total, and mean() for the average."
+      "en": "A column has the same methods as an array: sum() for the total, and mean() for the average.",
+      "es": "Una columna tiene los mismos métodos que un array: sum() para el total y mean() para el promedio."
     }
   ],
   "messages": {
     "calculates-the-loans": {
-      "en": "Store the sum of the loans column in total_loans. For this file it is 60."
+      "en": "Store the sum of the loans column in total_loans. For this file it is 60.",
+      "es": "Guarda la suma de la columna loans en total_loans. Para este archivo es 60."
     },
     "calculates-the-pages": {
-      "en": "Store the average of the pages column in average_pages. For this file it is 250.0."
+      "en": "Store the average of the pages column in average_pages. For this file it is 250.0.",
+      "es": "Guarda el promedio de la columna pages en average_pages. Para este archivo es 250.0."
     },
     "works-with-another-file": {
-      "en": "Calculate both results from books.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+      "en": "Calculate both results from books.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns.",
+      "es": "Calcula los dos resultados a partir de books.csv en lugar de escribir los números directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-both-results": {
-      "en": "Print total_loans on the first line and average_pages on the second line."
+      "en": "Print total_loans on the first line and average_pages on the second line.",
+      "es": "Muestra total_loans en la primera línea y average_pages en la segunda."
     }
   }
 }

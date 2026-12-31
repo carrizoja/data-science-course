@@ -1,34 +1,42 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Find the cheap hotels"
+    "en": "Find the cheap hotels",
+    "es": "Encontrar los hoteles baratos"
   },
   "instructions": {
-    "en": "The file hotels.csv has the columns name, city, and price. Read it, and keep the hotels that cost less than 80. Store them in cheap. Then print only the columns name and price of cheap."
+    "en": "The file hotels.csv has the columns name, city, and price. Read it, and keep the hotels that cost less than 80. Store them in cheap. Then print only the columns name and price of cheap.",
+    "es": "El archivo hotels.csv tiene las columnas name (nombre), city (ciudad) y price (precio). Léelo y conserva los hoteles que cuestan menos de 80. Guárdalos en cheap (baratos). Después muestra solo las columnas name y price de cheap."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Compare the whole column first: hotels[\"price\"] < 80."
+      "en": "Compare the whole column first: hotels[\"price\"] < 80.",
+      "es": "Primero compara toda la columna: hotels[\"price\"] < 80."
     },
     {
-      "en": "Put the comparison inside the brackets of the table: hotels[hotels[\"price\"] < 80]."
+      "en": "Put the comparison inside the brackets of the table: hotels[hotels[\"price\"] < 80].",
+      "es": "Pon la comparación dentro de los corchetes de la tabla: hotels[hotels[\"price\"] < 80]."
     },
     {
-      "en": "To choose two columns, use two pairs of brackets: cheap[[\"name\", \"price\"]]."
+      "en": "To choose two columns, use two pairs of brackets: cheap[[\"name\", \"price\"]].",
+      "es": "Para elegir dos columnas, usa dos pares de corchetes: cheap[[\"name\", \"price\"]]."
     }
   ],
   "messages": {
     "keeps-the-cheap-hotels": {
-      "en": "Store the hotels that cost less than 80 in cheap. In this file there are three: Old Mill, Garden, and The Corner. A hotel that costs exactly 80 is not included."
+      "en": "Store the hotels that cost less than 80 in cheap. In this file there are three: Old Mill, Garden, and The Corner. A hotel that costs exactly 80 is not included.",
+      "es": "Guarda en cheap los hoteles que cuestan menos de 80. En este archivo hay tres: Old Mill, Garden y The Corner. Un hotel que cuesta exactamente 80 no se incluye."
     },
     "works-with-another-file": {
-      "en": "Choose the rows with a condition instead of writing the hotels yourself. Your code must work with any file that has the same columns."
+      "en": "Choose the rows with a condition instead of writing the hotels yourself. Your code must work with any file that has the same columns.",
+      "es": "Elige las filas con una condición en lugar de escribir los hoteles directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-two-columns": {
-      "en": "Print the columns name and price of cheap once, and nothing else."
+      "en": "Print the columns name and price of cheap once, and nothing else.",
+      "es": "Muestra las columnas name y price de cheap una vez, y nada más."
     }
   }
 }

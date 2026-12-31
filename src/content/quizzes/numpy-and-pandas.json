@@ -4,485 +4,563 @@
       "id": "q1",
       "lesson": "numpy-arrays",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "import numpy as np\n\nprices = np.array([2, 5, 3])\nprint(prices + 1)",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "[2 5 3 1]"
+            "en": "[2 5 3 1]",
+            "es": "[2 5 3 1]"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "11"
+            "en": "11",
+            "es": "11"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "[3 6 4]"
+            "en": "[3 6 4]",
+            "es": "[3 6 4]"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "[2 5 4]"
+            "en": "[2 5 4]",
+            "es": "[2 5 4]"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "NumPy adds 1 to every value of the array and gives you a new array."
+        "en": "NumPy adds 1 to every value of the array and gives you a new array.",
+        "es": "NumPy suma 1 a todos los valores del array y te da un array nuevo."
       }
     },
     {
       "id": "q2",
       "lesson": "numpy-arrays",
       "prompt": {
-        "en": "What does this program print?"
+        "en": "What does this program print?",
+        "es": "¿Qué muestra este programa?"
       },
       "code": "import numpy as np\n\nages = np.array([15, 22, 40, 17])\nprint((ages >= 18).sum())",
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "2"
+            "en": "2",
+            "es": "2"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "62"
+            "en": "62",
+            "es": "62"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "4"
+            "en": "4",
+            "es": "4"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "[False True True False]"
+            "en": "[False True True False]",
+            "es": "[False True True False]"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The comparison gives True for 22 and 40. When you add the answers, each True counts as 1, so the result is 2. The ages themselves are not added."
+        "en": "The comparison gives True for 22 and 40. When you add the answers, each True counts as 1, so the result is 2. The ages themselves are not added.",
+        "es": "La comparación da True para 22 y 40. Cuando sumas las respuestas, cada True cuenta como 1, así que el resultado es 2. Las edades no se suman."
       }
     },
     {
       "id": "q3",
       "lesson": "first-dataframe",
       "prompt": {
-        "en": "The table sales has 200 rows and 5 columns. What does sales.shape give you?"
+        "en": "The table sales has 200 rows and 5 columns. What does sales.shape give you?",
+        "es": "La tabla sales tiene 200 filas y 5 columnas. ¿Qué te da sales.shape?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "(5, 200)"
+            "en": "(5, 200)",
+            "es": "(5, 200)"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "(200, 5)"
+            "en": "(200, 5)",
+            "es": "(200, 5)"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "200"
+            "en": "200",
+            "es": "200"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "1000"
+            "en": "1000",
+            "es": "1000"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "shape has the number of rows first, and then the number of columns. To get only the rows, write sales.shape[0]."
+        "en": "shape has the number of rows first, and then the number of columns. To get only the rows, write sales.shape[0].",
+        "es": "shape tiene primero la cantidad de filas y después la cantidad de columnas. Para obtener solo las filas, escribe sales.shape[0]."
       }
     },
     {
       "id": "q4",
       "lesson": "first-dataframe",
       "prompt": {
-        "en": "You run sales.info(), and the column price has the type str. What does this tell you?"
+        "en": "You run sales.info(), and the column price has the type str. What does this tell you?",
+        "es": "Ejecutas sales.info() y la columna price tiene el tipo str. ¿Qué te dice esto?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "The prices are whole numbers"
+            "en": "The prices are whole numbers",
+            "es": "Los precios son números enteros"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "The column price is empty"
+            "en": "The column price is empty",
+            "es": "La columna price está vacía"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Every price is correct, and you can calculate with the column"
+            "en": "Every price is correct, and you can calculate with the column",
+            "es": "Todos los precios son correctos y puedes calcular con la columna"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "pandas read the prices as text, so the file has something that is not a number"
+            "en": "pandas read the prices as text, so the file has something that is not a number",
+            "es": "pandas leyó los precios como texto, así que el archivo tiene algo que no es un número"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "str is text. When a column of numbers has this type, at least one value in the file is not a number. Find it and correct it before you calculate."
+        "en": "str is text. When a column of numbers has this type, at least one value in the file is not a number. Find it and correct it before you calculate.",
+        "es": "str es texto. Cuando una columna de números tiene este tipo, al menos un valor del archivo no es un número. Encuéntralo y corrígelo antes de calcular."
       }
     },
     {
       "id": "q5",
       "lesson": "rows-and-columns",
       "prompt": {
-        "en": "Which line keeps the rows of menu with a price below 5?"
+        "en": "Which line keeps the rows of menu with a price below 5?",
+        "es": "¿Qué línea conserva las filas de menu con un precio menor que 5?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "menu[menu[\"price\"] < 5]"
+            "en": "menu[menu[\"price\"] < 5]",
+            "es": "menu[menu[\"price\"] < 5]"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "menu[\"price\"] < 5"
+            "en": "menu[\"price\"] < 5",
+            "es": "menu[\"price\"] < 5"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "menu[\"price\" < 5]"
+            "en": "menu[\"price\" < 5]",
+            "es": "menu[\"price\" < 5]"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "menu.head(5)"
+            "en": "menu.head(5)",
+            "es": "menu.head(5)"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The comparison gives True or False for each row. Inside the brackets of menu, it keeps the rows with True. The comparison alone gives you only the answers, not the rows."
+        "en": "The comparison gives True or False for each row. Inside the brackets of menu, it keeps the rows with True. The comparison alone gives you only the answers, not the rows.",
+        "es": "La comparación da True o False para cada fila. Dentro de los corchetes de menu, conserva las filas con True. La comparación sola te da solo las respuestas, no las filas."
       }
     },
     {
       "id": "q6",
       "lesson": "rows-and-columns",
       "prompt": {
-        "en": "Which condition finds the drinks that cost less than 3?"
+        "en": "Which condition finds the drinks that cost less than 3?",
+        "es": "¿Qué condición encuentra las bebidas (drink) que cuestan menos de 3?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "(menu[\"category\"] == \"drink\") | (menu[\"price\"] < 3)"
+            "en": "(menu[\"category\"] == \"drink\") | (menu[\"price\"] < 3)",
+            "es": "(menu[\"category\"] == \"drink\") | (menu[\"price\"] < 3)"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "menu[\"category\"] == \"drink\" and menu[\"price\"] < 3"
+            "en": "menu[\"category\"] == \"drink\" and menu[\"price\"] < 3",
+            "es": "menu[\"category\"] == \"drink\" and menu[\"price\"] < 3"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "(menu[\"category\"] == \"drink\") & (menu[\"price\"] < 3)"
+            "en": "(menu[\"category\"] == \"drink\") & (menu[\"price\"] < 3)",
+            "es": "(menu[\"category\"] == \"drink\") & (menu[\"price\"] < 3)"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "menu[\"category\"] == \"drink\" & menu[\"price\"] < 3"
+            "en": "menu[\"category\"] == \"drink\" & menu[\"price\"] < 3",
+            "es": "menu[\"category\"] == \"drink\" & menu[\"price\"] < 3"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Use & when both conditions must be true, and put each condition in its own parentheses. The sign | also accepts products that meet only one of them, and the word and stops with an error."
+        "en": "Use & when both conditions must be true, and put each condition in its own parentheses. The sign | also accepts products that meet only one of them, and the word and stops with an error.",
+        "es": "Usa & cuando las dos condiciones deben ser verdaderas, y pon cada condición entre sus propios paréntesis. El signo | también acepta productos que cumplen solo una de ellas, y la palabra and se detiene con un error."
       }
     },
     {
       "id": "q7",
       "lesson": "rows-and-columns",
       "prompt": {
-        "en": "What do you get from this line?"
+        "en": "What do you get from this line?",
+        "es": "¿Qué obtienes con esta línea?"
       },
       "code": "menu.loc[menu[\"category\"] == \"food\", \"units\"]",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "All the columns of the products in the category food"
+            "en": "All the columns of the products in the category food",
+            "es": "Todas las columnas de los productos de la categoría food"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "The units of the products in the category food"
+            "en": "The units of the products in the category food",
+            "es": "Las unidades de los productos de la categoría food"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "The units of every product"
+            "en": "The units of every product",
+            "es": "Las unidades de todos los productos"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "The number of products in the category food"
+            "en": "The number of products in the category food",
+            "es": "La cantidad de productos de la categoría food"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "With .loc you write the rows first, and then the column. The condition chooses the food, and units is the only column you get."
+        "en": "With .loc you write the rows first, and then the column. The condition chooses the food, and units is the only column you get.",
+        "es": "Con .loc escribes primero las filas y después la columna. La condición elige la comida (food), y units es la única columna que obtienes."
       }
     },
     {
       "id": "q8",
       "lesson": "new-columns-and-sorting",
       "prompt": {
-        "en": "You want every price below 3 to become 3. Which line changes the table sales?"
+        "en": "You want every price below 3 to become 3. Which line changes the table sales?",
+        "es": "Quieres que todos los precios menores que 3 pasen a ser 3. ¿Qué línea cambia la tabla sales?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "sales[sales[\"price\"] < 3][\"price\"] = 3"
+            "en": "sales[sales[\"price\"] < 3][\"price\"] = 3",
+            "es": "sales[sales[\"price\"] < 3][\"price\"] = 3"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "sales[\"price\"] < 3 = 3"
+            "en": "sales[\"price\"] < 3 = 3",
+            "es": "sales[\"price\"] < 3 = 3"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "sales[\"price\"] = 3"
+            "en": "sales[\"price\"] = 3",
+            "es": "sales[\"price\"] = 3"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "sales.loc[sales[\"price\"] < 3, \"price\"] = 3"
+            "en": "sales.loc[sales[\"price\"] < 3, \"price\"] = 3",
+            "es": "sales.loc[sales[\"price\"] < 3, \"price\"] = 3"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Choose the rows and the column in one step with .loc. The line with two pairs of brackets changes a new table that is then lost, and sales[\"price\"] = 3 changes every price."
+        "en": "Choose the rows and the column in one step with .loc. The line with two pairs of brackets changes a new table that is then lost, and sales[\"price\"] = 3 changes every price.",
+        "es": "Elige las filas y la columna en un solo paso con .loc. La línea con dos pares de corchetes cambia una tabla nueva que después se pierde, y sales[\"price\"] = 3 cambia todos los precios."
       }
     },
     {
       "id": "q9",
       "lesson": "new-columns-and-sorting",
       "prompt": {
-        "en": "You run this line, and then you print sales. The rows are in the same order as before. Why?"
+        "en": "You run this line, and then you print sales. The rows are in the same order as before. Why?",
+        "es": "Ejecutas esta línea y después muestras sales. Las filas están en el mismo orden que antes. ¿Por qué?"
       },
       "code": "sales.sort_values(\"units\", ascending=False)",
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "ascending=False means that the rows are not sorted"
+            "en": "ascending=False means that the rows are not sorted",
+            "es": "ascending=False significa que las filas no se ordenan"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "sort_values() gives you a new table, and the line does not store it"
+            "en": "sort_values() gives you a new table, and the line does not store it",
+            "es": "sort_values() te da una tabla nueva, y la línea no la guarda"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "You can only sort by a column of text"
+            "en": "You can only sort by a column of text",
+            "es": "Solo puedes ordenar por una columna de texto"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "The table needs .loc before you can sort it"
+            "en": "The table needs .loc before you can sort it",
+            "es": "La tabla necesita .loc antes de que puedas ordenarla"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "The original table does not change. Store the result, for example with best = sales.sort_values(\"units\", ascending=False)."
+        "en": "The original table does not change. Store the result, for example with best = sales.sort_values(\"units\", ascending=False).",
+        "es": "La tabla original no cambia. Guarda el resultado, por ejemplo con best = sales.sort_values(\"units\", ascending=False)."
       }
     },
     {
       "id": "q10",
       "lesson": "missing-values",
       "prompt": {
-        "en": "The column rain has the values 4, 8, and one missing value. What does weather[\"rain\"].mean() give you?"
+        "en": "The column rain has the values 4, 8, and one missing value. What does weather[\"rain\"].mean() give you?",
+        "es": "La columna rain (lluvia) tiene los valores 4, 8 y un valor que falta. ¿Qué te da weather[\"rain\"].mean()?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "4.0"
+            "en": "4.0",
+            "es": "4.0"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "NaN"
+            "en": "NaN",
+            "es": "NaN"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "An error"
+            "en": "An error",
+            "es": "Un error"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "6.0"
+            "en": "6.0",
+            "es": "6.0"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "mean() skips the missing value. It adds 4 and 8 and divides by 2, because only two values are known."
+        "en": "mean() skips the missing value. It adds 4 and 8 and divides by 2, because only two values are known.",
+        "es": "mean() omite el valor que falta. Suma 4 y 8 y divide entre 2, porque solo se conocen dos valores."
       }
     },
     {
       "id": "q11",
       "lesson": "missing-values",
       "prompt": {
-        "en": "A scale stopped working on some days, so the column weight has gaps. You need the average weight. What should you do?"
+        "en": "A scale stopped working on some days, so the column weight has gaps. You need the average weight. What should you do?",
+        "es": "Una báscula dejó de funcionar algunos días, así que la columna weight (peso) tiene huecos. Necesitas el peso promedio. ¿Qué debes hacer?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "Fill the gaps with 0, and then calculate the average"
+            "en": "Fill the gaps with 0, and then calculate the average",
+            "es": "Rellenar los huecos con 0 y después calcular el promedio"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "Fill the gaps with the highest weight"
+            "en": "Fill the gaps with the highest weight",
+            "es": "Rellenar los huecos con el peso más alto"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "Calculate it only with the known values, and say how many are missing"
+            "en": "Calculate it only with the known values, and say how many are missing",
+            "es": "Calcularlo solo con los valores conocidos y decir cuántos faltan"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "Remove the column weight from the table"
+            "en": "Remove the column weight from the table",
+            "es": "Eliminar la columna weight de la tabla"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Nobody knows the weight on those days. Filling the gaps with 0 says that the weight was 0, and the average becomes too low. Fill a gap only when you know what it means."
+        "en": "Nobody knows the weight on those days. Filling the gaps with 0 says that the weight was 0, and the average becomes too low. Fill a gap only when you know what it means.",
+        "es": "Nadie conoce el peso de esos días. Rellenar los huecos con 0 dice que el peso fue 0, y el promedio baja demasiado. Rellena un hueco solo cuando sepas qué significa."
       }
     },
     {
       "id": "q12",
       "lesson": "grouping",
       "prompt": {
-        "en": "Which line calculates the total units of each category?"
+        "en": "Which line calculates the total units of each category?",
+        "es": "¿Qué línea calcula el total de unidades de cada categoría?"
       },
       "options": [
         {
           "id": "a",
           "text": {
-            "en": "sales.groupby(\"category\")[\"units\"].sum()"
+            "en": "sales.groupby(\"category\")[\"units\"].sum()",
+            "es": "sales.groupby(\"category\")[\"units\"].sum()"
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "sales.groupby(\"units\")[\"category\"].sum()"
+            "en": "sales.groupby(\"units\")[\"category\"].sum()",
+            "es": "sales.groupby(\"units\")[\"category\"].sum()"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "sales[\"units\"].sum()"
+            "en": "sales[\"units\"].sum()",
+            "es": "sales[\"units\"].sum()"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "sales[\"category\"].value_counts()"
+            "en": "sales[\"category\"].value_counts()",
+            "es": "sales[\"category\"].value_counts()"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "Read it as a question: for each category, take the units, and add them up. value_counts() counts the rows of each category, and sum() alone gives one total for the whole table."
+        "en": "Read it as a question: for each category, take the units, and add them up. value_counts() counts the rows of each category, and sum() alone gives one total for the whole table.",
+        "es": "Léela como una pregunta: para cada categoría, toma las unidades y súmalas. value_counts() cuenta las filas de cada categoría, y sum() sin groupby() da un único total para toda la tabla."
       }
     },
     {
       "id": "q13",
       "lesson": "grouping",
       "prompt": {
-        "en": "The average price of the category gift is 50, and the average price of food is 6. What should you check before you compare them?"
+        "en": "The average price of the category gift is 50, and the average price of food is 6. What should you check before you compare them?",
+        "es": "El precio promedio de la categoría gift (regalo) es 50, y el precio promedio de food (comida) es 6. ¿Qué debes revisar antes de compararlos?"
       },
       "options": [
         {
           "id": "b",
           "text": {
-            "en": "Whether the categories are in alphabetical order"
+            "en": "Whether the categories are in alphabetical order",
+            "es": "Si las categorías están en orden alfabético"
           }
         },
         {
           "id": "c",
           "text": {
-            "en": "Whether the prices are whole numbers"
+            "en": "Whether the prices are whole numbers",
+            "es": "Si los precios son números enteros"
           }
         },
         {
           "id": "d",
           "text": {
-            "en": "How many columns the table has"
+            "en": "How many columns the table has",
+            "es": "Cuántas columnas tiene la tabla"
           }
         },
         {
           "id": "a",
           "text": {
-            "en": "How many products each category has"
+            "en": "How many products each category has",
+            "es": "Cuántos productos tiene cada categoría"
           }
         }
       ],
       "answer": "a",
       "explanation": {
-        "en": "An average from one or two products tells you little about a category. Use count() to see how many values each group has."
+        "en": "An average from one or two products tells you little about a category. Use count() to see how many values each group has.",
+        "es": "Un promedio de uno o dos productos dice poco sobre una categoría. Usa count() para ver cuántos valores tiene cada grupo."
       }
     }
   ]

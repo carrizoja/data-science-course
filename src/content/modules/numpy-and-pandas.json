@@ -1,13 +1,16 @@
 {
   "order": 3,
   "locales": [
-    "en"
+    "en",
+    "es"
   ],
   "title": {
-    "en": "NumPy and pandas"
+    "en": "NumPy and pandas",
+    "es": "NumPy y pandas"
   },
   "summary": {
-    "en": "Work on whole columns at once, and answer questions about a data file in a few lines."
+    "en": "Work on whole columns at once, and answer questions about a data file in a few lines.",
+    "es": "Trabaja con columnas enteras a la vez y responde preguntas sobre un archivo de datos en pocas líneas."
   },
   "lessons": [
     {

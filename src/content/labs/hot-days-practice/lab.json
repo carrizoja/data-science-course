@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Count the hot days"
+    "en": "Count the hot days",
+    "es": "Contar los días de calor"
   },
   "instructions": {
-    "en": "The array temperatures has the highest temperature of each day of a week. A day is hot when its temperature is above 30. Store the number of hot days in hot_days and the average temperature of the whole week in average. Print hot_days first, and then average."
+    "en": "The array temperatures has the highest temperature of each day of a week. A day is hot when its temperature is above 30. Store the number of hot days in hot_days and the average temperature of the whole week in average. Print hot_days first, and then average.",
+    "es": "El array temperatures tiene la temperatura más alta de cada día de una semana. Un día es de calor cuando su temperatura es mayor que 30. Guarda la cantidad de días de calor en hot_days y la temperatura promedio de toda la semana en average. Muestra primero hot_days y después average."
   },
   "packages": [
     "numpy"
   ],
   "hints": [
     {
-      "en": "The comparison temperatures > 30 gives an array with True for each hot day."
+      "en": "The comparison temperatures > 30 gives an array with True for each hot day.",
+      "es": "La comparación temperatures > 30 da un array con True por cada día de calor."
     },
     {
-      "en": "Count the True values with sum(). Put the comparison in parentheses: (temperatures > 30).sum()"
+      "en": "Count the True values with sum(). Put the comparison in parentheses: (temperatures > 30).sum()",
+      "es": "Cuenta los valores True con sum(). Pon la comparación entre paréntesis: (temperatures > 30).sum()"
     },
     {
-      "en": "The method mean() calculates the average of the whole array."
+      "en": "The method mean() calculates the average of the whole array.",
+      "es": "El método mean() calcula el promedio de todo el array."
     }
   ],
   "messages": {
     "counts-the-hot-days": {
-      "en": "Store the number of days above 30 in hot_days. For this week it is 3. A day with exactly 30 is not hot."
+      "en": "Store the number of days above 30 in hot_days. For this week it is 3. A day with exactly 30 is not hot.",
+      "es": "Guarda la cantidad de días con más de 30 en hot_days. Para esta semana es 3. Un día con exactamente 30 no es de calor."
     },
     "calculates-the-average": {
-      "en": "Store the average of all the temperatures in average. For this week it is 30.0."
+      "en": "Store the average of all the temperatures in average. For this week it is 30.0.",
+      "es": "Guarda el promedio de todas las temperaturas en average. Para esta semana es 30.0."
     },
     "works-with-another-week": {
-      "en": "Calculate both results from temperatures instead of writing the numbers yourself. Your code must work with another week."
+      "en": "Calculate both results from temperatures instead of writing the numbers yourself. Your code must work with another week.",
+      "es": "Calcula los dos resultados a partir de temperatures en lugar de escribir los números directamente. Tu código debe funcionar con otra semana."
     },
     "prints-both-results": {
-      "en": "Print hot_days on the first line and average on the second line."
+      "en": "Print hot_days on the first line and average on the second line.",
+      "es": "Muestra hot_days en la primera línea y average en la segunda."
     }
   }
 }

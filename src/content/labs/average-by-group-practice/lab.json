@@ -1,34 +1,42 @@
 {
   "kind": "practice",
   "title": {
-    "en": "The average of each course"
+    "en": "The average of each course",
+    "es": "El promedio de cada curso"
   },
   "instructions": {
-    "en": "The file exams.csv has the columns student, course, and score. Calculate the average score of each course. Store the result in averages and print it."
+    "en": "The file exams.csv has the columns student, course, and score. Calculate the average score of each course. Store the result in averages and print it.",
+    "es": "El archivo exams.csv tiene las columnas student (estudiante), course (curso) y score (puntuación). Calcula la puntuación promedio de cada curso. Guarda el resultado en averages y muéstralo."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Read the question in steps: for each course, take the score, and calculate the mean."
+      "en": "Read the question in steps: for each course, take the score, and calculate the mean.",
+      "es": "Lee la pregunta por pasos: para cada curso, toma la puntuación y calcula el promedio."
     },
     {
-      "en": "Start with exams.groupby(\"course\"), and choose the column with [\"score\"]."
+      "en": "Start with exams.groupby(\"course\"), and choose the column with [\"score\"].",
+      "es": "Empieza con exams.groupby(\"course\") y elige la columna con [\"score\"]."
     },
     {
-      "en": "Write averages = exams.groupby(\"course\")[\"score\"].mean(), and then print averages."
+      "en": "Write averages = exams.groupby(\"course\")[\"score\"].mean(), and then print averages.",
+      "es": "Escribe averages = exams.groupby(\"course\")[\"score\"].mean() y después muestra averages."
     }
   ],
   "messages": {
     "calculates-the-averages": {
-      "en": "Store the average score of each course in averages. For this file: art 75.0, math 80.0, and music 67.5."
+      "en": "Store the average score of each course in averages. For this file: art 75.0, math 80.0, and music 67.5.",
+      "es": "Guarda la puntuación promedio de cada curso en averages. Para este archivo: art 75.0, math 80.0 y music 67.5."
     },
     "works-with-another-file": {
-      "en": "Calculate the averages with groupby() instead of writing the numbers yourself. Your code must work with any file that has the same columns, including other courses."
+      "en": "Calculate the averages with groupby() instead of writing the numbers yourself. Your code must work with any file that has the same columns, including other courses.",
+      "es": "Calcula los promedios con groupby() en lugar de escribir los números directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas, incluso con otros cursos."
     },
     "prints-the-averages": {
-      "en": "Print averages once, and nothing else."
+      "en": "Print averages once, and nothing else.",
+      "es": "Muestra averages una vez, y nada más."
     }
   }
 }

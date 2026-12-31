@@ -1,37 +1,46 @@
 {
   "kind": "practice",
   "title": {
-    "en": "Fill gaps that have a meaning"
+    "en": "Fill gaps that have a meaning",
+    "es": "Rellenar huecos que tienen un significado"
   },
   "instructions": {
-    "en": "The file parcels.csv has the columns parcel, price, and insurance. The insurance is empty when the customer did not buy it, so an empty value means 0. Fill those gaps in the column insurance of parcels. Then add a column total with the price plus the insurance. Store the sum of the column total in income and print it."
+    "en": "The file parcels.csv has the columns parcel, price, and insurance. The insurance is empty when the customer did not buy it, so an empty value means 0. Fill those gaps in the column insurance of parcels. Then add a column total with the price plus the insurance. Store the sum of the column total in income and print it.",
+    "es": "El archivo parcels.csv tiene las columnas parcel (paquete), price (precio) e insurance (seguro). El seguro está vacío cuando el cliente no lo compró, así que un valor vacío significa 0. Rellena esos huecos en la columna insurance de parcels. Después añade una columna total con el precio más el seguro. Guarda la suma de la columna total en income y muéstrala."
   },
   "packages": [
     "pandas"
   ],
   "hints": [
     {
-      "en": "Fill the gaps of a column with parcels[\"insurance\"].fillna(0)."
+      "en": "Fill the gaps of a column with parcels[\"insurance\"].fillna(0).",
+      "es": "Rellena los huecos de una columna con parcels[\"insurance\"].fillna(0)."
     },
     {
-      "en": "Store the result back in the column, and then add the new column: parcels[\"total\"] = parcels[\"price\"] + parcels[\"insurance\"]."
+      "en": "Store the result back in the column, and then add the new column: parcels[\"total\"] = parcels[\"price\"] + parcels[\"insurance\"].",
+      "es": "Guarda el resultado en la columna y después añade la columna nueva: parcels[\"total\"] = parcels[\"price\"] + parcels[\"insurance\"]."
     },
     {
-      "en": "Add up the new column with parcels[\"total\"].sum()."
+      "en": "Add up the new column with parcels[\"total\"].sum().",
+      "es": "Suma la columna nueva con parcels[\"total\"].sum()."
     }
   ],
   "messages": {
     "fills-the-gaps": {
-      "en": "Put 0 in the empty values of the column insurance, and store the result back in parcels."
+      "en": "Put 0 in the empty values of the column insurance, and store the result back in parcels.",
+      "es": "Pon 0 en los valores vacíos de la columna insurance y guarda el resultado en parcels."
     },
     "adds-the-total": {
-      "en": "Add the column total to parcels, with price plus insurance. For this file the values are 11, 12, 7, 10, and 11."
+      "en": "Add the column total to parcels, with price plus insurance. For this file the values are 11, 12, 7, 10, and 11.",
+      "es": "Añade la columna total a parcels, con el precio más el seguro. Para este archivo, los valores son 11, 12, 7, 10 y 11."
     },
     "works-with-another-file": {
-      "en": "Calculate the results from parcels.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns."
+      "en": "Calculate the results from parcels.csv instead of writing the numbers yourself. Your code must work with any file that has the same columns.",
+      "es": "Calcula los resultados a partir de parcels.csv en lugar de escribir los números directamente. Tu código debe funcionar con cualquier archivo que tenga las mismas columnas."
     },
     "prints-the-income": {
-      "en": "Store the sum of the column total in income and print it once. For this file it is 51.0."
+      "en": "Store the sum of the column total in income and print it once. For this file it is 51.0.",
+      "es": "Guarda la suma de la columna total en income y muéstrala una vez. Para este archivo es 51.0."
     }
   }
 }
