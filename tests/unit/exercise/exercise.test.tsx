@@ -5,7 +5,7 @@ import Exercise, { type ExerciseData } from "../../../src/components/exercise/Ex
 import { saveCode } from "../../../src/progress/labs";
 import { progressStore } from "../../../src/progress/use-progress";
 import type { Outcome } from "../../../src/python/client";
-import type { CheckReport, CheckResult, Notice, PythonError, RunResult } from "../../../src/python/runtime";
+import type { CheckReport, CheckResult, Notice, PythonError, QueryTable, RunResult } from "../../../src/python/runtime";
 import { FakePython } from "./fake-python";
 
 const data: ExerciseData = {
@@ -335,4 +335,148 @@ test("reset asks first, restores the starter code, and keeps the pass", async ()
   const lab = progressStore.read().progress.labs.one!;
   expect(lab.code).toBeUndefined();
   expect(lab.passedAt).toBeDefined();
+});
+
+describe("SQL", () => {
+  const sql: Partial<ExerciseData> = {
+    language: "sql",
+    files: { "customers.csv": "customer_id,city\n1,\n" },
+    tables: [
+      {
+        name: "customers",
+        columns: [
+          { name: "customer_id", type: "INTEGER" },
+          { name: "city", type: "TEXT" },
+        ],
+        rows: [["1", null]],
+      },
+    ],
+    database: { file: null, columns: { customers: ["INTEGER", "TEXT"] } },
+  };
+  const table = (changes: Partial<QueryTable> = {}): QueryTable => ({
+    columns: ["name", "city"],
+    rows: [["Ana", "Lima"], ["Luis", null]],
+    count: 2,
+    more: false,
+    ...changes,
+  });
+  const returned = (result: QueryTable, checks?: CheckReport[]) =>
+    finish({ status: "finished", result: { error: null, notices: [], table: result, ...(checks && { checks }) } });
+  const texts = (element: HTMLElement, role: string) =>
+    within(element).getAllByRole(role).map((cell) => cell.textContent);
+
+  test("the tables are shown instead of the files, and given to the query", async () => {
+    show(sql);
+    expect(screen.queryByText(/Data file/)).toBeNull();
+    const region = screen.getByRole("region", { name: "Table customers: Title" });
+    expect(region.tabIndex).toBe(0);
+    expect(texts(region, "columnheader")).toEqual(["customer_id INTEGER", "city TEXT"]);
+    expect(texts(region, "cell")).toEqual(["1", "NULL"]);
+    for (const action of ["Run", "Check"]) {
+      await click(action);
+      expect(python.files).toEqual(sql.files);
+      expect(python.database).toEqual(sql.database);
+      await returned(table());
+    }
+  });
+
+  test.each([
+    ["en", "Run", "Result: Title", "Your query returned 2 rows."],
+    ["es", "Ejecutar", "Resultado: Title", "Tu consulta devolvió 2 filas."],
+  ] as const)("the result is a table, and the number of rows is announced (%s)", async (locale, run, name, message) => {
+    show(sql, locale);
+    await click(run);
+    await returned(table());
+    const region = screen.getByRole("region", { name });
+    expect(texts(region, "columnheader")).toEqual(["name", "city"]);
+    expect(texts(region, "cell")).toEqual(["Ana", "Lima", "Luis", "NULL"]);
+    expect(status()).toBe(message);
+    expect(screen.queryByText(/first 100/)).toBeNull();
+    await click(run);
+    expect(screen.queryByRole("region", { name })).toBeNull();
+    await finished();
+  });
+
+  test("a result can have one row, no rows, or too many", async () => {
+    show(sql);
+    const row = ["Ana", "Lima"];
+    for (const [result, message, cut] of [
+      [table({ rows: [row], count: 1 }), "Your query returned 1 row.", false],
+      [table({ rows: [], count: 0 }), "Your query returned no rows.", false],
+      [table({ rows: Array(100).fill(row), count: 100 }), "Your query returned 100 rows.", false],
+      [table({ rows: Array(100).fill(row), count: 101 }), "Your query returned 101 rows.", true],
+      [table({ rows: Array(100).fill(row), count: 1000, more: true }), "Your query returned more than 1,000 rows.", true],
+    ] as const) {
+      await click("Run");
+      await returned(result);
+      expect(status()).toBe(message);
+      expect(screen.queryAllByText("Only the first 100 rows are shown.")).toHaveLength(cut ? 1 : 0);
+      expect(screen.getByRole("region", { name: "Result: Title" })).toBeTruthy();
+    }
+  });
+
+  test("a check shows the result too, and passing completes the exercise", async () => {
+    show(sql);
+    await click("Check");
+    await returned(table(), [report("prints-hello", true)]);
+    expect(status()).toBe("All checks passed. You completed this exercise.");
+    expect(screen.getByRole("region", { name: "Result: Title" })).toBeTruthy();
+    expect(progressStore.read().progress.labs.one?.passedAt).toBeDefined();
+  });
+
+  test.each([
+    ["en", "Run", "Error on line 1", /columns shown in the exercise/],
+    ["es", "Ejecutar", "Error en la línea 1", /columnas que muestra el ejercicio/],
+  ] as const)("an error shows only the message of the database (%s)", async (locale, run, title, explanation) => {
+    show(sql, locale);
+    await click(run);
+    await finished({ type: "OperationalError", message: "no such column: nme", line: 1, sql: true });
+    expect(screen.getByText(title)).toBeTruthy();
+    expect(screen.getByText("no such column: nme")).toBeTruthy();
+    expect(screen.getByText(explanation)).toBeTruthy();
+  });
+
+  test("an empty query asks for one, without a message of the database", async () => {
+    show(sql);
+    await click("Run");
+    await finished({ type: "NoQuery", message: "", line: null, sql: true });
+    expect(screen.getByText(/Write a query first/)).toBeTruthy();
+    expect(screen.queryByText(/NoQuery/)).toBeNull();
+  });
+
+  test.each(["en", "es"] as const)("messages are about a query, not about Python (%s)", async (locale) => {
+    vi.useFakeTimers();
+    show(sql, locale);
+    const [run, stop] = locale === "en" ? ["Run", "Stop"] : ["Ejecutar", "Detener"];
+    const seen: (string | null)[] = [];
+    await click(run);
+    act(() => python.events.onLoading!());
+    seen.push(status());
+    act(() => python.events.onStart!());
+    seen.push(status());
+    act(() => vi.advanceTimersByTime(10_100));
+    seen.push(status());
+    await click(stop);
+    seen.push(status());
+    for (const outcome of ["load-failed", "crashed"] as const) {
+      await click(run);
+      await finish({ status: outcome });
+      seen.push(status());
+    }
+    expect(new Set(seen).size).toBe(6);
+    for (const message of seen) expect(message).not.toMatch(/Python|code|código|loop|bucle/);
+  });
+});
+
+test("a Python exercise with a database shows its tables and its printed output", async () => {
+  const files = { "sales.csv": "units\n1\n" };
+  const tables = [{ name: "sales", columns: [{ name: "units", type: "INTEGER" as const }], rows: [["1"]] }];
+  show({ files, tables, database: { file: "shop.db", columns: { sales: ["INTEGER"] } } });
+  expect(screen.queryByText(/Data file/)).toBeNull();
+  expect(screen.getByText("Database shop.db")).toBeTruthy();
+  expect(screen.getByRole("region", { name: "Table sales: Title" })).toBeTruthy();
+  await click("Run");
+  act(() => python.events.onOutput!("Hi", false));
+  await finished();
+  expect(screen.getByRole("region", { name: "Output: Title" })).toBeTruthy();
 });

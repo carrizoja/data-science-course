@@ -65,6 +65,8 @@ export const es: Dictionary = {
   practice: "Práctica",
   starterCode: "Código inicial",
   dataFile: (name) => `Archivo de datos ${name}`,
+  table: (name) => `Tabla ${name}`,
+  databaseFile: (name) => `Base de datos ${name}`,
   codeEditor: "Editor de código",
   editorHelp:
     "Pulsa Tab para salir del editor. Para añadir sangría a una línea, escribe cuatro espacios o pulsa Ctrl + ] (Cmd + ] en Mac).",
@@ -84,6 +86,22 @@ export const es: Dictionary = {
   loadFailed: "No se pudo cargar Python. Revisa tu conexión e inténtalo de nuevo. Tu código está a salvo.",
   crashed: "Python dejó de funcionar. Tu código está a salvo y puedes ejecutarlo de nuevo.",
   outputCut: "Tu código mostró mucho texto, así que solo se ven los primeros 10 000 caracteres.",
+  queryResult: "Resultado",
+  queryRows: (count, more) => {
+    if (count === 0) return "Tu consulta no devolvió ninguna fila.";
+    if (count === 1) return "Tu consulta devolvió 1 fila.";
+    return `Tu consulta devolvió ${more ? "más de " : ""}${count} filas.`;
+  },
+  queryRowsCut: (shown) => `Solo se muestran las primeras ${shown} filas.`,
+  query: {
+    loadingPython: "Cargando la base de datos. La primera vez puede tardar un poco.",
+    running: "Ejecutando tu consulta.",
+    runningLong: "Está tardando mucho. Es posible que tu consulta combine demasiadas filas. Pulsa Detener para terminarla.",
+    finishedWithError: "Tu consulta tiene un error.",
+    stopped: "Se detuvo tu consulta.",
+    loadFailed: "No se pudo cargar la base de datos. Revisa tu conexión e inténtalo de nuevo. Tu consulta está a salvo.",
+    crashed: "La base de datos dejó de funcionar. Tu consulta está a salvo y puedes ejecutarla de nuevo.",
+  },
   allChecksPassed: "Todas las comprobaciones están bien. Completaste este ejercicio.",
   checksPassed: (passed, total) => `${passed} de ${total} comprobaciones superadas.`,
   checkPassed: "Superada:",
@@ -126,6 +144,22 @@ export const es: Dictionary = {
     file: "No hay ningún archivo con este nombre. Compáralo con los nombres de los archivos que muestra el ejercicio, incluida la terminación, por ejemplo .csv.",
     attribute: "Este valor no tiene lo que aparece después del punto. Revisa la ortografía y que el valor sea del tipo que esperas. Por ejemplo, un texto tiene lower(), pero una lista no.",
     module: "Python no encuentra este módulo, o el nombre que importas de él. Revisa la ortografía después de import.",
+    sqlMissing: "Todavía no hay ninguna consulta. Escribe una consulta primero. Las líneas que empiezan con -- son comentarios, y la base de datos las ignora.",
+    sqlTable: "La base de datos no tiene ninguna tabla con este nombre. Compáralo con los nombres de las tablas que muestra el ejercicio.",
+    sqlColumn:
+      "Ninguna tabla de la consulta tiene una columna con este nombre. Compáralo con las columnas que muestra el ejercicio y revisa que la consulta tenga un FROM con la tabla correcta. Si querías escribir un texto, ponlo entre comillas simples, por ejemplo 'Lima'.",
+    sqlFunction: "La base de datos no conoce esta función. Revisa la ortografía. Por ejemplo, el promedio es AVG(), no AVERAGE().",
+    sqlAmbiguous:
+      "Más de una tabla tiene una columna con este nombre, así que la base de datos no sabe a cuál te refieres. Escribe antes el nombre de la tabla y un punto, por ejemplo customers.name.",
+    sqlSyntax:
+      "La base de datos no puede leer la consulta en esta palabra. El error suele estar justo antes: una palabra mal escrita como FORM, una coma que falta o que sobra, o partes de la consulta en el orden equivocado.",
+    sqlUnfinished: "La consulta termina demasiado pronto. Completa la última parte o quítala. Revisa también que todos los paréntesis estén cerrados.",
+    sqlQuote:
+      "La base de datos no puede leer esta parte. Muchas veces falta la comilla que cierra un texto. Pon una comilla simple recta antes del texto y otra después, por ejemplo 'Lima'.",
+    sqlSummary:
+      "WHERE mira una fila a la vez, así que no puede usar un resumen de muchas filas, como COUNT() o AVG(). Usa los resúmenes después de SELECT o en ORDER BY.",
+    sqlReadOnly: "Estos ejercicios solo leen datos, así que la consulta no puede cambiar las tablas. Empieza tu consulta con SELECT.",
+    sqlOneQuery: "Solo se puede ejecutar una consulta a la vez. Deja una sola y quita las demás o conviértelas en comentarios.",
     input: "Los ejercicios usan variables en lugar de input(). Dale un valor a la variable en tu código, por ejemplo nombre = \"Ana\".",
   },
   exerciseNeedsScript: "Activa JavaScript en tu navegador para ejecutar y comprobar este ejercicio.",

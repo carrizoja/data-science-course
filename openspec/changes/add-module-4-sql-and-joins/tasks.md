@@ -10,12 +10,12 @@
 
 ## 2. SQL exercises on the page
 
-- [ ] 2.1 Show the exercise tables with names, types, rows, and `NULL`, and verify tests cover keyboard scrolling, a page without JavaScript, and no violations in axe and at 320 pixels
-- [ ] 2.2 Add SQL highlighting to the editor on pages that need it, and verify a page with only Python exercises does not download it
-- [ ] 2.3 Show query results as a table with the number of rows, and verify component tests cover rows, no rows, more than 100 rows, and the announced status
-- [ ] 2.4 Add the explanations and lines from design decision 7 and the SQL versions of status messages in both languages, and verify a test triggers each error with the real SQLite, in an SQL exercise and through pandas
-- [ ] 2.5 Verify browser tests in Chromium and WebKit cover running, checking, stopping a slow query, saved queries, and an SQL exercise that downloads no data package
-- [ ] 2.6 Measure the page size of an SQL exercise, and verify the result is recorded in the README
+- [x] 2.1 Show the exercise tables with names, types, rows, and `NULL`, and verify tests cover keyboard scrolling, a page without JavaScript, and no violations in axe and at 320 pixels
+- [x] 2.2 Add SQL highlighting to the editor on pages that need it, and verify a page with only Python exercises does not download it
+- [x] 2.3 Show query results as a table with the number of rows, and verify component tests cover rows, no rows, more than 100 rows, and the announced status
+- [x] 2.4 Add the explanations and lines from design decision 7 and the SQL versions of status messages in both languages, and verify a test triggers each error with the real SQLite, in an SQL exercise and through pandas
+- [x] 2.5 Verify browser tests in Chromium and WebKit cover running, checking, stopping a slow query, saved queries, and an SQL exercise that downloads no data package
+- [x] 2.6 Measure the page size of an SQL exercise, and verify the result is recorded in the README
 
 ## 3. Module 4 in English
 

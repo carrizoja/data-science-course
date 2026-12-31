@@ -64,6 +64,8 @@ Exercises that use data packages download more on their first run. Measured on 2
 | NumPy | 52.8 s | 9.7 MB |
 | pandas | 79.9 s | 14.6 MB |
 
+SQL exercises need no data package, because Python includes SQLite. Their pages load 6 KB more compressed JavaScript for SQL highlighting. In the sample course on 2026-12-31, a lesson with SQL exercises loaded 238 KB of compressed JavaScript, and a lesson with only Python exercises loaded 232 KB.
+
 These are first-visit numbers. On later visits the browser cache serves the files without downloading them again.
 
 ## Project structure

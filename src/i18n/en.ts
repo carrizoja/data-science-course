@@ -63,6 +63,8 @@ export const en = {
   practice: "Practice",
   starterCode: "Starter code",
   dataFile: (name: string) => `Data file ${name}`,
+  table: (name: string) => `Table ${name}`,
+  databaseFile: (name: string) => `Database ${name}`,
   codeEditor: "Code editor",
   editorHelp: "Press Tab to leave the editor. To indent a line, type four spaces or press Ctrl + ] (Cmd + ] on a Mac).",
   run: "Run",
@@ -80,6 +82,23 @@ export const en = {
   loadFailed: "Python could not be loaded. Check your connection and try again. Your code is safe.",
   crashed: "Python stopped working. Your code is safe, and you can run it again.",
   outputCut: "Your code printed a lot of text, so only the first 10,000 characters are shown.",
+  queryResult: "Result",
+  queryRows: (count: number, more: boolean) => {
+    if (count === 0) return "Your query returned no rows.";
+    if (count === 1) return "Your query returned 1 row.";
+    return `Your query returned ${more ? "more than " : ""}${count.toLocaleString("en")} rows.`;
+  },
+  queryRowsCut: (shown: number) => `Only the first ${shown} rows are shown.`,
+  /** Replaces the messages with the same names in SQL exercises. */
+  query: {
+    loadingPython: "Loading the database. The first time can take a little while.",
+    running: "Running your query.",
+    runningLong: "This is taking a long time. Your query may combine too many rows. Press Stop to end it.",
+    finishedWithError: "Your query has an error.",
+    stopped: "Your query was stopped.",
+    loadFailed: "The database could not be loaded. Check your connection and try again. Your query is safe.",
+    crashed: "The database stopped working. Your query is safe, and you can run it again.",
+  },
   allChecksPassed: "All checks passed. You completed this exercise.",
   checksPassed: (passed: number, total: number) => `${passed} of ${total} checks passed.`,
   checkPassed: "Passed:",
@@ -122,6 +141,22 @@ export const en = {
     file: "There is no file with this name. Compare it with the names of the files shown in the exercise, including the ending, such as .csv.",
     attribute: "This value does not have what comes after the dot. Check the spelling, and check that the value has the type you expect. For example, text has lower(), but a list does not.",
     module: "Python cannot find this module, or the name you import from it. Check the spelling after import.",
+    sqlMissing: "There is no query yet. Write a query first. Lines that start with -- are comments, and the database skips them.",
+    sqlTable: "The database has no table with this name. Compare it with the names of the tables shown in the exercise.",
+    sqlColumn:
+      "No table in the query has a column with this name. Compare it with the columns shown in the exercise, and check that the query has a FROM with the right table. If you meant a text, put it in single quotes, such as 'Lima'.",
+    sqlFunction: "The database does not know this function. Check its spelling. For example, the average is AVG(), not AVERAGE().",
+    sqlAmbiguous:
+      "More than one table has a column with this name, so the database does not know which one you mean. Write the table name and a dot before it, such as customers.name.",
+    sqlSyntax:
+      "The database cannot read the query at this word. The mistake is often just before it: a misspelled word such as FORM, a missing or extra comma, or parts of the query in the wrong order.",
+    sqlUnfinished: "The query ends too early. Finish its last part, or remove it. Also check that every parenthesis is closed.",
+    sqlQuote:
+      "The database cannot read this part. Often a text has no closing quote. Put one straight single quote before the text and one after it, such as 'Lima'.",
+    sqlSummary:
+      "WHERE looks at one row at a time, so it cannot use a summary of many rows, such as COUNT() or AVG(). Use summaries after SELECT or in ORDER BY.",
+    sqlReadOnly: "These exercises only read data, so the query cannot change the tables. Start your query with SELECT.",
+    sqlOneQuery: "Only one query can run at a time. Keep one query, and remove or comment out the others.",
     input: "Exercises use variables instead of input(). Give the variable a value in your code, such as name = \"Ana\".",
   },
   exerciseNeedsScript: "Turn on JavaScript in your browser to run and check this exercise.",

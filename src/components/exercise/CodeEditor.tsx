@@ -1,7 +1,7 @@
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { python } from "@codemirror/lang-python";
 import { bracketMatching, HighlightStyle, indentOnInput, indentUnit, syntaxHighlighting } from "@codemirror/language";
-import { Annotation, EditorState } from "@codemirror/state";
+import { Annotation, Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { useEffect, useRef } from "react";
@@ -12,6 +12,7 @@ type Props = {
   label: string;
   /** ID of the text that explains how to indent and leave the editor. */
   describedBy: string;
+  language: "python" | "sql";
 };
 
 const highlighting = HighlightStyle.define([
@@ -32,7 +33,7 @@ const theme = EditorView.theme({
 const fromPage = Annotation.define<boolean>();
 
 /** Tab is not bound, so keyboard users can always leave the editor. */
-export default function CodeEditor({ value, onChange, label, describedBy }: Props) {
+export default function CodeEditor({ value, onChange, label, describedBy, language }: Props) {
   const parent = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView>(undefined);
   const latestOnChange = useRef(onChange);
@@ -41,7 +42,8 @@ export default function CodeEditor({ value, onChange, label, describedBy }: Prop
   });
 
   useEffect(() => {
-    view.current = new EditorView({
+    const highlighter = new Compartment();
+    const editor = new EditorView({
       parent: parent.current!,
       doc: value,
       extensions: [
@@ -51,7 +53,7 @@ export default function CodeEditor({ value, onChange, label, describedBy }: Prop
         indentUnit.of("    "),
         EditorState.tabSize.of(4),
         bracketMatching(),
-        python(),
+        highlighter.of(language === "python" ? python() : []),
         syntaxHighlighting(highlighting),
         keymap.of([...defaultKeymap, ...historyKeymap]),
         EditorView.contentAttributes.of({ "aria-label": label, "aria-describedby": describedBy, tabindex: "0" }),
@@ -63,7 +65,20 @@ export default function CodeEditor({ value, onChange, label, describedBy }: Prop
         }),
       ],
     });
-    return () => view.current?.destroy();
+    view.current = editor;
+    if (language === "sql") {
+      // Loaded only on pages that need it. Without it, the editor still works, only without colors.
+      import("@codemirror/lang-sql").then(
+        ({ sql, SQLite }) => {
+          if (view.current === editor) editor.dispatch({ effects: highlighter.reconfigure(sql({ dialect: SQLite })) });
+        },
+        (error) => console.error(error),
+      );
+    }
+    return () => {
+      view.current = undefined;
+      editor.destroy();
+    };
     // The editor is created once. Later values are applied below.
   }, []);
 

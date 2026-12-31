@@ -80,6 +80,7 @@ Instructions that need a certain column name say so. Otherwise checks compare va
 |---|---|
 | Unknown table | `no such table: …` |
 | Unknown column, or text without quotes or in double quotes | `no such column: …` |
+| Unknown function | `no such function: …` |
 | Column in both tables | `ambiguous column name: …` |
 | Syntax error | `near "…": syntax error` |
 | Unfinished query | `incomplete input` |

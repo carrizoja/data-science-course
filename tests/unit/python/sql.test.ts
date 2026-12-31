@@ -1,5 +1,7 @@
 import { beforeAll, describe, expect, test } from "vitest";
 import { columnTypes, parseTables } from "../../../src/course/tables";
+import { ui } from "../../../src/i18n";
+import { explainError } from "../../../src/python/explain";
 import type { Database, PythonRunner } from "../../../src/python/runtime";
 import { loadPython } from "./load";
 
@@ -107,6 +109,32 @@ test.each([
   expect(run(query)).toMatchObject({ error: { message, line, sql: true } });
 });
 
+const mistakes = [
+  ["sqlTable", "SELECT name FROM custmers"],
+  ["sqlColumn", "SELECT nme FROM customers"],
+  ["sqlColumn", "SELECT name FROM customers WHERE city = \"Lima\""],
+  ["sqlColumn", "SELECT name FROM customers WHERE city = Lima"],
+  ["sqlAmbiguous", "SELECT customer_id FROM customers JOIN orders ON customers.customer_id = orders.customer_id"],
+  ["sqlSyntax", "SELECT name FORM customers"],
+  ["sqlSyntax", "SELECT name, FROM customers"],
+  ["sqlUnfinished", "SELECT name FROM customers WHERE"],
+  ["sqlQuote", "SELECT name FROM customers WHERE city = 'Lima"],
+  ["sqlSummary", "SELECT name FROM customers WHERE COUNT(name) > 1"],
+  ["sqlSummary", "SELECT AVG(total) FROM orders WHERE AVG(total) > 1"],
+  ["sqlFunction", "SELECT AVERAGE(total) FROM orders"],
+  ["sqlReadOnly", "DELETE FROM customers"],
+  ["sqlOneQuery", "SELECT 1; SELECT 2"],
+  ["sqlMissing", "-- nothing"],
+] as const;
+
+test.each(mistakes)("a real %s mistake is explained in both languages: %s", (kind, query) => {
+  const { error } = run(query);
+  for (const text of [ui.en, ui.es]) {
+    expect(text.errors[kind]).toBeTruthy();
+    expect([error!.message, explainError(error!, text)]).toEqual([error!.message, text.errors[kind]]);
+  }
+});
+
 describe("checks", () => {
   const passed = (query: string, checks: string) => check(query, checks).checks.map((report) => report.passed);
 
@@ -211,6 +239,16 @@ describe("a database file in Python", () => {
     expect(error).toEqual({ type: "DatabaseError", message: "no such column: nme", line: 4, library: "pandas", sql: true });
     expect(runPython('connection.execute("SELEC 1")').error).toMatchObject({ message: 'near "SELEC": syntax error', line: 4, sql: true });
   });
+
+  test.each(mistakes.filter(([kind]) => !["sqlReadOnly", "sqlMissing", "sqlOneQuery"].includes(kind)))(
+    "a %s mistake has the same explanation through pandas: %s",
+    (kind, query) => {
+      // In Python, SQLite keeps accepting text in double quotes.
+      if (query.includes('"')) return;
+      const { error } = runPython(`pd.read_sql("""${query}""", connection)`);
+      expect(explainError(error!, ui.en)).toBe(ui.en.errors[kind]);
+    },
+  );
 
   test("checks run the code with other rows", () => {
     const code = `${start}names = list(pd.read_sql("SELECT name FROM customers", connection)["name"])`;

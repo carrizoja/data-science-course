@@ -29,8 +29,27 @@ const tableMistakes: [type: string, message: RegExp, kind: keyof Dictionary["err
   ["AttributeError", /^'DataFrame' object has no attribute/, "column"],
 ];
 
-/** Plain explanation of a Python error, if there is one for its type. */
+/** Mistakes in a query, by the message of the database. */
+const queryMistakes: [message: RegExp, kind: keyof Dictionary["errors"]][] = [
+  [/^no such table/, "sqlTable"],
+  [/^no such column/, "sqlColumn"],
+  [/^no such function/, "sqlFunction"],
+  [/^ambiguous column name/, "sqlAmbiguous"],
+  [/^near .*: syntax error$/s, "sqlSyntax"],
+  [/^incomplete input/, "sqlUnfinished"],
+  [/^unrecognized token/, "sqlQuote"],
+  [/^misuse of aggregate/, "sqlSummary"],
+  [/^not authorized/, "sqlReadOnly"],
+  [/^You can only execute one statement/, "sqlOneQuery"],
+];
+
+/** Plain explanation of a Python or database error, if there is one for it. */
 export function explainError(error: PythonError, text: Dictionary): string | undefined {
+  if (error.type === "NoQuery") return text.errors.sqlMissing;
+  if (error.sql) {
+    const kind = queryMistakes.find(([message]) => message.test(error.message))?.[1];
+    return kind && text.errors[kind];
+  }
   if (error.type === "KeyError" && error.library === "pandas") return text.errors.column;
   const mistake = tableMistakes.find(([type, message]) => type === error.type && message.test(error.message));
   if (mistake) return text.errors[mistake[2]];
