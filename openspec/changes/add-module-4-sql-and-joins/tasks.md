@@ -2,11 +2,11 @@
 
 ## 1. SQL in the runner and the lab format
 
-- [ ] 1.1 Add `language` and `database` to the lab format, turn CSV files into tables with column types, and verify tests cover whole numbers, decimals, text, missing values, a name that is a keyword, a row with a wrong number of values, and a lab without a language
-- [ ] 1.2 Run one read-only query against a new database in the runner, and verify runner tests cover rows, no rows, an empty query, a final semicolon, two queries, the row limit, and rejected attempts to change data or settings
-- [ ] 1.3 Give checks of SQL labs the query result and `same_rows`, and verify tests cover row order, decimals, `NULL`, other rows with the original column types, and a check that uses `variables`
-- [ ] 1.4 Create the database file for Python labs that declare one, and verify tests read it with pandas and find the original rows after an earlier run deleted them
-- [ ] 1.5 Let the lab test verify SQL labs, add fixture labs for an SQL exercise and a Python exercise with a database, document both in the authoring guide, and verify all existing labs still pass
+- [x] 1.1 Add `language` and `database` to the lab format, turn CSV files into tables with column types, and verify tests cover whole numbers, decimals, text, missing values, a name that is a keyword, a row with a wrong number of values, and a lab without a language
+- [x] 1.2 Run one read-only query against a new database in the runner, and verify runner tests cover rows, no rows, an empty query, a final semicolon, two queries, the row limit, and rejected attempts to change data or settings
+- [x] 1.3 Give checks of SQL labs the query result and `same_rows`, and verify tests cover row order, decimals, `NULL`, other rows with the original column types, and a check that uses `variables`
+- [x] 1.4 Create the database file for Python labs that declare one, and verify tests read it with pandas and find the original rows after an earlier run deleted them
+- [x] 1.5 Let the lab test verify SQL labs, add fixture labs for an SQL exercise and a Python exercise with a database, document both in the authoring guide, and verify all existing labs still pass
 
 ## 2. SQL exercises on the page
 

@@ -4,8 +4,9 @@ import { recordCheck, saveCode } from "../../progress/labs";
 import { progressStore, useProgress } from "../../progress/use-progress";
 import { python as sharedPython, type PythonClient } from "../../python/client";
 import { explainError } from "../../python/explain";
+import type { Table } from "../../course/tables";
 import type { PackageName } from "../../python/packages";
-import type { CheckReport, CheckResult, DataFiles, PythonError } from "../../python/runtime";
+import type { CheckReport, CheckResult, Database, DataFiles, PythonError } from "../../python/runtime";
 import ConfirmDialog from "../progress/ConfirmDialog";
 import CodeEditor from "./CodeEditor";
 import { usePythonTask, type Action, type TaskResult } from "./usePythonTask";
@@ -17,7 +18,12 @@ export type ExerciseData = {
   starter: string;
   solution: string;
   checks: string;
+  /** Language that the student writes. */
+  language: "python" | "sql";
   files: DataFiles;
+  /** Tables of the database, which are made from the files. Empty without a database. */
+  tables: Table[];
+  database?: Database;
   packages: PackageName[];
   hints: string[];
   messages: Record<string, string>;

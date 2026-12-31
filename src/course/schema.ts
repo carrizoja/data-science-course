@@ -36,18 +36,27 @@ export const lessonSchema = z.strictObject({
   goals: z.array(z.string().trim().min(1)).min(1),
 });
 
-export const labSchema = z.strictObject({
+const labFields = z.strictObject({
   kind: z.enum(["practice", "graded"]),
+  /** Language that the student writes. Without it, the exercise uses Python. */
+  language: z.enum(["python", "sql"]).optional(),
   title: localized,
   instructions: localized,
   /** Python packages that the exercise uses. They are downloaded when a student first runs it. */
   packages: z.array(z.enum(packageNames)).min(1).optional(),
+  /** Name of a database file that Python code can open. The lab's CSV files are its tables. */
+  database: z.string().regex(/^[a-z0-9_]+\.db$/, "Use lowercase letters, numbers, or underscores, and end the name in .db").optional(),
   hints: z.array(localized).min(1),
   /** Text shown for each check, keyed by the ID the check returns. */
   messages: z
     .record(z.string(), localized)
     .refine((value) => Object.keys(value).length > 0, "At least one message is required"),
 });
+
+export const labSchema = labFields.refine(
+  ({ language, packages, database }) => language !== "sql" || (!packages && !database),
+  "An SQL lab cannot have packages or a database file. Its CSV files are always its tables.",
+);
 
 export const quizSchema = z.strictObject({
   questions: z

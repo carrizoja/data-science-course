@@ -1,0 +1,23 @@
+{
+  "kind": "practice",
+  "title": {
+    "en": "Read a database with pandas"
+  },
+  "instructions": {
+    "en": "Store the products with more than 3 units in df."
+  },
+  "packages": [
+    "pandas"
+  ],
+  "database": "shop.db",
+  "hints": [
+    {
+      "en": "Use pd.read_sql."
+    }
+  ],
+  "messages": {
+    "reads-products": {
+      "en": "Read the products with a query."
+    }
+  }
+}

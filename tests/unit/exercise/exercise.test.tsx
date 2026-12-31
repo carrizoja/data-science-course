@@ -14,6 +14,8 @@ const data: ExerciseData = {
   starter: "# Start",
   solution: 'print("solved")',
   checks: "",
+  language: "python",
+  tables: [],
   files: {},
   packages: [],
   hints: ["First hint", "Second hint"],
