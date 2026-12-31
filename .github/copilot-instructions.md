@@ -2,7 +2,7 @@
 
 This project is a bilingual data science course site for people who have never programmed. You are the only agent working on it. Other tools, such as OpenCode, can follow these instructions too.
 
-Two OpenSpec changes are finished and archived in `openspec/changes/archive/`: `2026-12-30-add-course-platform-and-module-1` and `2026-12-30-add-module-2-python-for-data`. Run `openspec list` to find the active change. If there is none, ask the owner before you build anything.
+Three OpenSpec changes are finished and archived in `openspec/changes/archive/`: `2026-12-30-add-course-platform-and-module-1`, `2026-12-30-add-module-2-python-for-data`, and `2026-12-31-add-module-3-numpy-and-pandas`. Run `openspec list` to find the active change. If there is none, ask the owner before you build anything.
 
 ## Before you write code
 

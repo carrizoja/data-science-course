@@ -6,7 +6,7 @@ You are a coding agent taking over this project. The platform and Modules 1 to 3
 
 Build a bilingual (English and Spanish) data science course website for people who have **never programmed**. The full course goes from Python basics to deep learning, with labs and a final project.
 
-The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The second change, `add-module-2-python-for-data`, is also finished and archived: Module 2, plus data files and clearer check errors in exercises. The active change is `add-module-3-numpy-and-pandas`, which the owner approved on 2026-12-30.
+The first change, `add-course-platform-and-module-1`, is finished and archived: the site itself plus one complete module, Python Basics. The second change, `add-module-2-python-for-data`, is also finished and archived: Module 2, plus data files and clearer check errors in exercises. The third change, `add-module-3-numpy-and-pandas`, is finished and archived too: Module 3, plus NumPy and pandas in exercises. There is no active change.
 
 ## Current state
 
@@ -25,13 +25,13 @@ The first change, `add-course-platform-and-module-1`, is finished and archived: 
 
 ## What is left
 
-Modules 1 and 2 are published in English and Spanish, and Module 3 in English. All tasks of `add-module-3-numpy-and-pandas` are done. After its last pull request (Spanish and integration checks) is merged, archive the change. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
+Modules 1 to 3 are published in English and Spanish. The next step is a proposal for Module 4, which the owner must approve before any work starts. The owner follow-ups are listed under "Waiting on the owner" below. The first-run measurement in `README.md` was made on a local server, so measure again on the published site.
 
 Working rules and a list of existing code to reuse are in `.github/copilot-instructions.md`. They apply to every tool.
 
 ## Read these first
 
-Run `openspec list` to find the active change, and read its files in the order below. For background, the finished changes are under `openspec/changes/archive/`: `2026-12-30-add-course-platform-and-module-1` for the platform, and `2026-12-30-add-module-2-python-for-data` as the model for a new module.
+Run `openspec list` to find the active change, and read its files in the order below. For background, the finished changes are under `openspec/changes/archive/`: `2026-12-30-add-course-platform-and-module-1` for the platform, and `2026-12-31-add-module-3-numpy-and-pandas` as the model for a new module.
 
 | Order | File | What it tells you |
 |---|---|---|
@@ -122,6 +122,8 @@ None of these block implementation:
 ## Session notes
 
 Add a short entry before you stop: date, tool, tasks finished, checks run with results, problems, and next step. Put the newest entry first.
+
+- **2026-12-31, Claude Code:** The Spanish part of Module 3 is merged (pull request #10). Copied the requirements of `add-module-3-numpy-and-pandas` to `openspec/specs/` (2 added, 7 changed) and archived the change. Updated this file and `.github/copilot-instructions.md` to match. No code changes. `openspec validate --all --strict` passes. Next: owner follow-ups, then a proposal for Module 4.
 
 - **2026-12-30, Claude Code:** The English part of Module 3 is merged and live (pull request #9). Groups 4 and 5 done on `feat/module-3-spanish`, so all tasks of `add-module-3-numpy-and-pandas` are finished. A script copied the code blocks from the English lessons, so they are identical, and the texts explain the English column names. Every exercise was solved in a browser in both languages at a width of 320 pixels, and every page, quiz question, and a wide table passed axe and the overflow check. Unit tests (323) and browser suites (158, 112, and 6) pass. One pandas browser test needed a longer wait for the first load on a busy computer. Next: merge the Spanish part, and archive the change. Still open for the owner: a review by a fluent Spanish speaker, a trial with a beginner, and a pandas exercise on a real phone.
 
